@@ -35,6 +35,7 @@ input,select,button,textarea{font-family:inherit}
 @keyframes sa-vibrate{0%,100%{transform:none}15%{transform:translateX(-1.5px) rotate(-4deg)}30%{transform:translateX(1.5px) rotate(4deg)}45%{transform:translateX(-1px) rotate(-3deg)}60%{transform:translateX(1px) rotate(3deg)}80%{transform:translateX(-.5px) rotate(-1deg)}}
 @keyframes sa-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.25)}}
 @keyframes sa-spin{from{transform:rotate(0)}to{transform:rotate(720deg)}}
+@keyframes sa-rise{0%{transform:translateY(4px) scaleY(.8);opacity:.3}60%{transform:translateY(-2px) scaleY(1.06);opacity:1}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.sa-anim{animation:none!important}}
 @keyframes sa-blink{0%,100%{opacity:1}50%{opacity:.25}}
 html[data-theme="dark"]{filter:invert(1) hue-rotate(180deg) contrast(.82);background:#FFFFFF}
@@ -89,7 +90,7 @@ html{transition:filter .3s}
 
       <div>
         <p style="margin:0 0 10px;font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#646366">Show on the map</p>
-        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px;background:#EDEDED;border-radius:10px">
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:3px;background:#EDEDED;border-radius:10px">
           <sc-for list="{{ typeTabs }}" as="t" hint-placeholder-count="4">
             <button onClick="{{ t.onClick }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 9px;border:0;border-radius:8px;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};box-shadow:{{ t.sh }};font:500 12px/1 Inter,system-ui,sans-serif"><sc-if value="{{ t.eq }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;gap:.1em;width:1em;height:1em;font-size:22px;color:{{ t.ic }}"><i class="sa-anim" style="width:.1em;height:0.35em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.42s ease-in-out 0.00s 6"></i><i class="sa-anim" style="width:.1em;height:0.7em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.5s ease-in-out 0.05s 5"></i><i class="sa-anim" style="width:.1em;height:1em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.36s ease-in-out 0.10s 7"></i><i class="sa-anim" style="width:.1em;height:0.6em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.46s ease-in-out 0.15s 5"></i><i class="sa-anim" style="width:.1em;height:0.4em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.4s ease-in-out 0.20s 6"></i></span></sc-if><sc-if value="{{ t.noEq }}" hint-placeholder-val="{{ true }}"><i class="ph-fill sa-anim {{ t.icon }}" style="display:inline-block;font-size:22px;color:{{ t.ic }};animation:{{ t.anim }}"></i></sc-if>{{ t.name }}</button>
           </sc-for>
@@ -165,7 +166,7 @@ html{transition:filter .3s}
 
   <section id="measure" style="padding:52px max(24px,calc((100% - 1280px)/2)) 56px;background:#F3F3F3">
     <p style="margin:0 0 14px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">What we monitor</p>
-    <h2 style="margin:0 0 12px;font:600 40px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em;color:#2A2A2B">Four streams of evidence</h2>
+    <h2 style="margin:0 0 12px;font:600 40px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em;color:#2A2A2B">Five streams of evidence</h2>
     <p style="margin:0 0 32px;max-width:60ch;font:400 16px/1.6 Inter,system-ui,sans-serif;color:#424143">Low-cost, open-source sensors — deployed and hosted by citizens — turning invisible pollution into public record.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px">
       <sc-for list="{{ streams }}" as="s" hint-placeholder-count="4">
@@ -264,7 +265,7 @@ html{transition:filter .3s}
       <h1 style="margin:0;font:600 26px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#2A2A2B">{{ typeName }} across {{ typeCitiesLabel }}</h1>
       <p style="margin:8px 0 0;display:flex;align-items:center;gap:8px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#424143">{{ liveDot }}<span>{{ sensorsLine }} · <strong style="font-weight:600;color:#2A2A2B">{{ xSum.above }}</strong> above the {{ xSum.guide }}</span></p>
     </div>
-    <div role="tablist" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;padding:0 12px;border-bottom:1px solid #E6E6E6">
+    <div role="tablist" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:18px;padding:0 12px;border-bottom:1px solid #E6E6E6">
       <sc-for list="{{ xTabs }}" as="t" hint-placeholder-count="4"><button role="tab" onClick="{{ t.onClick }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 11px;margin-bottom:-1px;border:0;border-bottom:2px solid {{ t.bd }};background:transparent;cursor:pointer;color:{{ t.fg }};font:{{ t.fw }} 12px/1 Inter,system-ui,sans-serif" style-hover="color:#2A2A2B"><sc-if value="{{ t.eq }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;gap:.1em;width:1em;height:1em;font-size:19px"><i class="sa-anim" style="width:.1em;height:0.35em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.42s ease-in-out 0.00s 6"></i><i class="sa-anim" style="width:.1em;height:0.7em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.5s ease-in-out 0.05s 5"></i><i class="sa-anim" style="width:.1em;height:1em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.36s ease-in-out 0.10s 7"></i><i class="sa-anim" style="width:.1em;height:0.6em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.46s ease-in-out 0.15s 5"></i><i class="sa-anim" style="width:.1em;height:0.4em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.4s ease-in-out 0.20s 6"></i></span></sc-if><sc-if value="{{ t.noEq }}" hint-placeholder-val="{{ true }}"><i class="ph sa-anim {{ t.icon }}" style="display:inline-block;font-size:19px;animation:{{ t.anim }}"></i></sc-if>{{ t.name }}</button></sc-for>
     </div>
     <div style="padding:16px 24px 14px;display:grid;gap:14px;border-bottom:1px solid #E6E6E6">
@@ -317,10 +318,10 @@ html{transition:filter .3s}
 <sc-if value="{{ v.city }}" hint-placeholder-val="{{ false }}">
 <main data-screen-label="City detail">
   <section style="padding:28px max(24px,calc((100% - 1280px)/2)) 32px;border-bottom:1px solid #EBEBEB">
-    <div style="display:flex;flex-wrap:wrap;gap:8px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#646366;margin-bottom:18px"><span onClick="{{ nav.explore }}" style="cursor:pointer" style-hover="color:#2A2A2B">Explore</span><span>/</span><span>{{ sel.country }}</span><span>/</span><span style="color:#2A2A2B">{{ sel.name }}</span></div>
+    <nav aria-label="Breadcrumb" style="display:flex;flex-wrap:wrap;gap:8px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#646366;margin-bottom:18px"><span onClick="{{ nav.explore }}" style="cursor:pointer" style-hover="color:#2A2A2B">Explore</span><span>/</span><sc-if value="{{ isCity }}" hint-placeholder-val="{{ true }}"><span onClick="{{ openCountry }}" title="{{ countryTitle }}" style="cursor:pointer;text-decoration:underline;text-decoration-color:#C4C4C4;text-underline-offset:3px" style-hover="color:#2A2A2B">{{ sel.country }}</span><span>/</span></sc-if><span style="color:#2A2A2B">{{ sel.name }}</span></nav>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px">
-      <div><h1 style="margin:0;font:600 clamp(40px,5vw,56px)/1.04 Inter,system-ui,sans-serif;letter-spacing:-.03em">{{ sel.name }}</h1><p style="margin:10px 0 0;font:400 16px/1.5 Inter,system-ui,sans-serif;color:#424143">{{ sel.country }} · {{ cityTotalLabel }} hosted by citizens · {{ sel.updated }}</p></div>
-      <div style="display:flex;gap:10px"><span onClick="{{ nav.data }}" style="display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;border:1px solid #DADADA;border-radius:8px;cursor:pointer" style-hover="border-color:#2A2A2B"><i class="ph ph-download-simple" style="font-size:15px"></i>Download CSV</span><span onClick="{{ nav.explore }}" style="display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;background:#1A995B;color:#FFFFFF;border-radius:8px;cursor:pointer;white-space:nowrap" style-hover="opacity:.82"><i class="ph ph-map-trifold" style="font-size:15px"></i>See on map</span></div>
+      <div><h1 style="margin:0;font:600 clamp(40px,5vw,56px)/1.04 Inter,system-ui,sans-serif;letter-spacing:-.03em">{{ sel.name }}</h1><p style="margin:10px 0 0;font:400 16px/1.5 Inter,system-ui,sans-serif;color:#424143">{{ placeLine }}</p></div>
+      <div style="display:flex;gap:10px"><span onClick="{{ nav.data }}" style="display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;border:1px solid #DADADA;border-radius:8px;cursor:pointer" style-hover="border-color:#2A2A2B"><i class="ph ph-download-simple" style="font-size:15px"></i>Download CSV</span><span onClick="{{ seeOnMap }}" style="display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;background:#1A995B;color:#FFFFFF;border-radius:8px;cursor:pointer;white-space:nowrap" style-hover="opacity:.82"><i class="ph ph-map-trifold" style="font-size:15px"></i>See on map</span></div>
     </div>
   </section>
 
@@ -344,7 +345,7 @@ html{transition:filter .3s}
         </div>
         <sc-if value="{{ chart.has }}" hint-placeholder-val="{{ true }}">
           <div style="position:relative;height:260px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid #DADADA">
-            <sc-for list="{{ chart.bars }}" as="b" hint-placeholder-count="24"><div onMouseEnter="{{ b.enter }}" onMouseLeave="{{ b.leave }}" aria-label="{{ b.title }}" style="flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;position:relative;cursor:default"><div style="width:100%;height:{{ b.h }}%;background:{{ b.bg }};border-radius:3px 3px 0 0;opacity:{{ b.op }};outline:{{ b.ol }};transition:opacity .12s"></div><sc-if value="{{ b.on }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;bottom:calc({{ b.h }}% + 8px);left:{{ b.tl }};transform:translateX({{ b.tx }});z-index:3;pointer-events:none;background:#2A2A2B;color:#FFFFFF;border-radius:6px;padding:8px 10px;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:5px"><span style="font:500 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.time }}</span><span style="display:flex;align-items:center;gap:6px;font:600 14px/1 Inter,system-ui,sans-serif"><i style="width:8px;height:8px;border-radius:50%;background:{{ b.bg }};display:block"></i>{{ b.val }}</span><span style="font:400 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.band }}</span></div></sc-if></div></sc-for>
+            <sc-for list="{{ chart.bars }}" as="b" hint-placeholder-count="24"><div onMouseEnter="{{ b.enter }}" onMouseLeave="{{ b.leave }}" aria-label="{{ b.title }}" style="flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;position:relative;cursor:default"><div style="width:100%;height:{{ b.h }}%;background:{{ b.bg }};border-radius:3px 3px 0 0;opacity:{{ b.op }};outline:{{ b.ol }};transition:opacity .12s"></div><sc-if value="{{ b.on }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;bottom:calc({{ b.h }}% + 8px);left:{{ b.tl }};transform:translateX({{ b.tx }});z-index:3;pointer-events:none;background:#2A2A2B;color:#FFFFFF;border-radius:6px;padding:8px 10px;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:5px"><span style="font:500 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.time }}</span><span style="display:flex;align-items:center;gap:6px;font:600 14px/1 Inter,system-ui,sans-serif"><i style="width:8px;height:8px;border-radius:50%;background:{{ b.bg }};display:block"></i>{{ b.val }}</span><span style="font:400 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.band }}</span><sc-if value="{{ b.hasExtra }}" hint-placeholder-val="{{ false }}"><span style="font:400 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.extra }}</span></sc-if></div></sc-if></div></sc-for>
             <div style="position:absolute;left:0;right:0;bottom:{{ chart.gPos }}%;border-top:1.5px dashed #2A2A2B;pointer-events:none"><span style="position:absolute;right:0;bottom:4px;font:500 11px/1 Inter,system-ui,sans-serif;background:#FFFFFF;padding:2px 4px;border-radius:3px">{{ chart.gLabel }}</span></div>
           </div>
           <div style="display:flex;justify-content:space-between;margin-top:8px;font:400 11px/1 Inter,system-ui,sans-serif;color:#646366"><sc-for list="{{ chart.xl }}" as="x" hint-placeholder-count="5"><span>{{ x }}</span></sc-for></div>
@@ -370,6 +371,21 @@ html{transition:filter .3s}
     </div>
   </section>
 
+  <sc-if value="{{ isCountry }}" hint-placeholder-val="{{ false }}">
+  <section style="padding:0 max(24px,calc((100% - 1280px)/2)) 40px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin:0 0 20px;padding-top:16px;border-top:1px solid #DADADA"><p style="margin:0;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">Cities in {{ sel.name }}</p><span style="font:400 13px/1.4 Inter,system-ui,sans-serif;color:#646366">{{ typeName }} · {{ typeMetric }}, {{ typeUnit }}</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px">
+      <sc-for list="{{ countryCities }}" as="c" hint-placeholder-count="4">
+        <div onClick="{{ c.onClick }}" style="border:1px solid #E6E6E6;border-radius:8px;background:#FFFFFF;padding:16px 18px 14px;cursor:pointer;display:flex;flex-direction:column;gap:12px;opacity:{{ c.op }}" style-hover="border-color:#2A2A2B">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="flex:1;min-width:0;font:600 17px/1.2 Inter,system-ui,sans-serif">{{ c.name }}</div><span style="font:600 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:{{ c.band.bg }};color:{{ c.band.fg }};white-space:nowrap;flex:none">{{ c.chip }}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div style="display:flex;align-items:baseline;gap:6px"><span style="font:600 30px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em">{{ c.value }}</span><span style="font:400 11.5px/1 Inter,system-ui,sans-serif;color:#646366">{{ c.unit }}</span></div><svg width="96" height="30" viewBox="0 0 96 30" style="flex:none;overflow:visible"><polyline points="{{ c.spark }}" fill="none" stroke="{{ c.band.ink }}" style="stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"></polyline></svg></div>
+          <div style="font:400 12px/1.4 Inter,system-ui,sans-serif;color:#646366;padding-top:10px;border-top:1px solid #EBEBEB">{{ c.meta }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+
   <section style="padding:0 max(24px,calc((100% - 1280px)/2)) 56px">
     <p style="margin:0 0 20px;padding-top:16px;border-top:1px solid #DADADA;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">{{ typeName }} sensors in {{ sel.name }}</p>
     <div style="overflow-x:auto">
@@ -378,8 +394,8 @@ html{transition:filter .3s}
         <sc-for list="{{ sensorRows }}" as="s" hint-placeholder-count="6">
           <div style="display:grid;grid-template-columns:1.1fr 1.4fr 1fr 1.2fr 1fr;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #EBEBEB;font:400 14px/1.3 Inter,system-ui,sans-serif">
             <span style="font-family:'Roboto Mono',ui-monospace,monospace;font-size:12.5px;color:#424143">{{ s.id }}</span>
-            <span style="font-weight:500">{{ s.hood }}</span>
-            <span style="font-weight:600">{{ s.value }} <span style="font-weight:400;color:#646366;font-size:12px">{{ s.unit }}</span></span>
+            <span style="font-weight:500">{{ s.hood }}<sc-if value="{{ s.showCity }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:3px;font-weight:400;font-size:12px;color:#646366">{{ s.city }}</span></sc-if></span>
+            <span style="font-weight:600">{{ s.value }} <span style="font-weight:400;color:#646366;font-size:12px">{{ s.unit }}</span><sc-if value="{{ s.hasNote }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:3px;font-weight:400;font-size:12px;color:#646366">{{ s.note }}</span></sc-if></span>
             <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px"><i style="width:10px;height:10px;border-radius:50%;background:{{ s.band.bg }};display:block;flex:none"></i>{{ s.band.short }}</span>
             <span style="display:inline-flex;align-items:center;gap:7px;font-size:13px;color:{{ s.stFg }}"><i style="width:6px;height:6px;border-radius:50%;background:{{ s.stFg }};display:block"></i>{{ s.status }}</span>
           </div>
@@ -638,7 +654,7 @@ html{transition:filter .3s}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;defaultLayer&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Air&quot;,&quot;Sound&quot;,&quot;Water&quot;,&quot;Radiation&quot;],&quot;default&quot;:&quot;Air&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;mapTiles&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Light&quot;,&quot;Street&quot;],&quot;default&quot;:&quot;Light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;headerGradient&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;defaultLayer&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Air&quot;,&quot;Weather&quot;,&quot;Sound&quot;,&quot;Water&quot;,&quot;Radiation&quot;],&quot;default&quot;:&quot;Air&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;mapTiles&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Light&quot;,&quot;Street&quot;],&quot;default&quot;:&quot;Light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;headerGradient&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
   state = { view: 'home', type: null, cityId: 'nairobi', range: '24h', q: '', xq: '', country: 'All', sent: false, faq: 0, storyTag: 'All', site: 'Home', measure: { air: true }, live: null, liveState: 'loading', liveAt: 0, theme: (() => { try { return localStorage.getItem('sa-theme') || 'light'; } catch (e) { return 'light'; } })() };
   mapRef = React.createRef();
@@ -652,7 +668,7 @@ class Component extends DCLogic {
     { bg: '#7A1F2B', fg: '#FFFFFF', ink: '#7A1F2B' }
   ];
 
-  ANIM = { air: 'sa-blow .9s ease-in-out 2', water: 'sa-drop .7s cubic-bezier(0.2,0.6,0.2,1)', sound: 'sa-vibrate .45s linear 3', radiation: 'sa-spin 1.4s cubic-bezier(0.2,0.6,0.2,1)' };
+  ANIM = { air: 'sa-blow .9s ease-in-out 2', water: 'sa-drop .7s cubic-bezier(0.2,0.6,0.2,1)', sound: 'sa-vibrate .45s linear 3', radiation: 'sa-spin 1.4s cubic-bezier(0.2,0.6,0.2,1)', weather: 'sa-rise .8s cubic-bezier(0.2,0.6,0.2,1) 2' };
 
   TYPES = {
     air: { id: 'air', name: 'Air', color: '#1A995B', icon: 'ph-wind', metric: 'PM2.5', unit: 'µg/m³', dp: 1, guide: 15, guideLabel: 'WHO 24-hour guideline (15 µg/m³)',
@@ -678,13 +694,21 @@ class Component extends DCLogic {
       title: 'Background radiation', tail: 'checked independently, every minute.',
       bandsTitle: 'Four bands for dose rate', bandsBody: 'Everyone receives natural radiation from soil, rock and space. Sensors watch for readings above that background near mines, ports and hospitals.',
       hw: 'Geiger–Müller counter', hwBody: 'A Geiger–Müller tube counts ionising events and converts them to a dose rate in microsieverts per hour.',
-      bands: [[0.3, 'Normal background', 'Normal', 0, 'Typical natural background from soil, rock and cosmic rays.'], [1, 'Elevated', 'Elevated', 2, 'Above typical background. Worth checking the sensor and the site.'], [10, 'High', 'High', 3, 'Unusual for a public place. Report to the national regulator.'], [Infinity, 'Very high', 'Very high', 5, 'Follow official guidance and move away from the source.']] }
+      bands: [[0.3, 'Normal background', 'Normal', 0, 'Typical natural background from soil, rock and cosmic rays.'], [1, 'Elevated', 'Elevated', 2, 'Above typical background. Worth checking the sensor and the site.'], [10, 'High', 'High', 3, 'Unusual for a public place. Report to the national regulator.'], [Infinity, 'Very high', 'Very high', 5, 'Follow official guidance and move away from the source.']] },
+    // Temperature is compared with the heat-stress threshold by difference (diff), not as a ratio.
+    weather: { id: 'weather', name: 'Weather', color: '#0B7A75', icon: 'ph-thermometer-simple', metric: 'Temperature', unit: '°C', dp: 1, guide: 27, guideLabel: 'Heat-stress threshold (27 °C)', diff: true,
+      desc: 'Air temperature and humidity from the same street-level sensors, with how hot it feels.',
+      title: 'Heat and humidity', tail: 'measured where people live.',
+      bandsTitle: 'Five bands for heat stress', bandsBody: 'Heat strains the body more when the air is humid, because sweat evaporates more slowly. The bands follow the US National Weather Service heat-stress categories, and each reading also shows the heat index: how hot it feels once humidity is counted. Sensors sit in small housings, so in direct sun they can read a few degrees warmer than an official thermometer in the shade.',
+      hw: 'DHT22 temperature and humidity sensor', hwBody: 'A small digital sensor in the same housing as the particulate sensor logs air temperature and relative humidity with every reading.',
+      bands: [[27, 'Comfortable', 'Comfortable', 0, 'Little or no heat stress for most people.'], [32, 'Caution', 'Caution', 1, 'Fatigue is possible with long exposure and physical activity. Drink water and rest in the shade.'], [39, 'Extreme caution', 'Extreme caution', 2, 'Heat cramps and heat exhaustion are possible with long exposure and activity. Limit hard work outdoors.'], [51, 'Danger', 'Danger', 3, 'Heat cramps and heat exhaustion are likely, and heat stroke is possible with long exposure. Avoid hard work in the heat.'], [Infinity, 'Extreme danger', 'Extreme danger', 5, 'Heat stroke is highly likely. Stay in the shade or indoors and keep cool.']] }
   };
-  ORDER = ['air', 'sound', 'water', 'radiation'];
+  ORDER = ['air', 'weather', 'sound', 'water', 'radiation'];
 
   // Readings come from data/live.json, which the Pages workflow fetches from the
   // sensors.AFRICA Grafana every hour (.github/scripts/grafana-data.mjs).
   get CITIES() { return this.state.live ? this.state.live.cities : []; }
+  get COUNTRIES() { return this.state.live ? this.state.live.countries : []; }
 
   DATA_URL = 'data/live.json';
   ONLINE_HOURS = 24;
@@ -699,37 +723,87 @@ class Component extends DCLogic {
   }
 
   // Each city keeps one block per measure in c.m (air from PM sensors, sound from noise
-  // sensors), since a city's air and noise sensors report at different times.
-  MEASURES = { air: { value: r => r.p2, extra: r => r.p1 }, sound: { value: r => r.leq, extra: () => null } };
+  // sensors, weather from temperature and humidity sensors), since they report at
+  // different times. Extras are averaged alongside the value: PM10 beside PM2.5, and
+  // humidity and heat index beside temperature.
+  MEASURES = {
+    air: { value: r => r.p2, extras: { pm10: r => r.p1 } },
+    sound: { value: r => r.leq, extras: {} },
+    weather: { value: r => r.temp, extras: { hum: r => r.hum, hi: r => r.hi } }
+  };
+  mean(a) { return a.length ? a.reduce((s, x) => s + x, 0) / a.length : null; }
   buildLive(d) {
     const now = Date.now(), online = at => now - at < this.ONLINE_HOURS * 3600e3;
-    const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
     const cities = (d.cities || []).map(c => {
       const m = {};
       Object.keys(this.MEASURES).forEach(t => {
         const M = this.MEASURES[t];
         // v is null for a sensor whose readings in its last hour were all invalid.
-        const nodes = c.nodes.filter(n => n[t]).map(n => ({ id: n.id, hood: n.location, lat: n.lat, lng: n.lng, v: M.value(n[t]), pm10: M.extra(n[t]), at: n[t].at, online: online(n[t].at) }));
-        if (!nodes.length) return;
-        const valid = nodes.filter(x => x.v != null), on = valid.some(x => x.online);
-        const lastAt = valid.length ? Math.max(...valid.map(x => x.at)) : Math.max(...nodes.map(x => x.at));
-        // A city's value: its online sensors if any, else the readings from its last day of data.
-        const pool = valid.filter(x => on ? x.online : lastAt - x.at < 864e5);
-        m[t] = { nodes, v: mean(pool.map(x => x.v)), pm10: mean(pool.map(x => x.pm10).filter(x => x != null)), lastAt, online: on, hourly: (c.hourly || {})[t] || [] };
+        const nodes = c.nodes.filter(n => n[t]).map(n => { const r = n[t], x = { id: n.id, hood: n.location, city: c.name, lat: n.lat, lng: n.lng, v: M.value(r), at: r.at, online: online(r.at) };
+          Object.keys(M.extras).forEach(k => { x[k] = M.extras[k](r); }); return x; });
+        const b = this.measureBlock(t, nodes, (c.hourly || {})[t] || []); if (b) m[t] = b;
       });
-      const ms = Object.values(m);
-      return { id: c.id, name: c.name, country: c.country, code: c.id.slice(0, 3).toUpperCase(), lat: c.lat, lng: c.lng, tz: this.TZ[c.country] || null, m,
-        v: { air: m.air ? m.air.v : null, water: null, sound: m.sound ? m.sound.v : null, radiation: null },
-        n: c.nodes.length, lastAt: Math.max(0, ...ms.map(x => x.lastAt)), online: ms.some(x => x.online), live: true };
+      return this.place({ id: c.id, name: c.name, country: c.country, lat: c.lat, lng: c.lng, n: c.nodes.length }, m);
     });
-    return { cities, at: Date.parse(d.generatedAt) || 0, lastAt: cities.reduce((a, c) => Math.max(a, c.lastAt), 0) };
+    // A country pools its cities' sensors, so its value is the mean over all of them.
+    const countries = [...new Set(cities.map(c => c.country).filter(Boolean))].map(name => {
+      const cs = cities.filter(c => c.country === name), m = {};
+      Object.keys(this.MEASURES).forEach(t => {
+        const withT = cs.filter(c => c.m[t]);
+        const b = this.measureBlock(t, withT.flatMap(c => c.m[t].nodes), this.mergeHourly(withT.map(c => c.m[t].hourly))); if (b) m[t] = b;
+      });
+      const pts = cs.flatMap(c => Object.values(c.m).flatMap(x => x.nodes)).filter(x => x.lat != null && x.lng != null);
+      const lat = pts.map(x => x.lat), lng = pts.map(x => x.lng);
+      return Object.assign(this.place({ id: name, name, country: name, lat: this.mean(lat), lng: this.mean(lng), n: cs.reduce((a, c) => a + c.n, 0) }, m),
+        { isCountry: true, cities: cs, bounds: pts.length ? [[Math.min(...lat), Math.min(...lng)], [Math.max(...lat), Math.max(...lng)]] : null });
+    });
+    return { cities, countries, at: Date.parse(d.generatedAt) || 0, lastAt: cities.reduce((a, c) => Math.max(a, c.lastAt), 0) };
+  }
+  measureBlock(t, nodes, hourly) {
+    if (!nodes.length) return null;
+    const M = this.MEASURES[t], valid = nodes.filter(x => x.v != null), on = valid.some(x => x.online);
+    const lastAt = valid.length ? Math.max(...valid.map(x => x.at)) : Math.max(...nodes.map(x => x.at));
+    // A place's value: its online sensors if any, else the readings from its last day of data.
+    const pool = valid.filter(x => on ? x.online : lastAt - x.at < 864e5);
+    const b = { nodes, v: this.mean(pool.map(x => x.v)), lastAt, online: on, hourly };
+    Object.keys(M.extras).forEach(k => { b[k] = this.mean(pool.map(x => x[k]).filter(x => x != null)); });
+    return b;
+  }
+  place(base, m) {
+    const ms = Object.values(m), v = {};
+    this.ORDER.forEach(t => { v[t] = m[t] ? m[t].v : null; });
+    return Object.assign(base, { code: base.id.slice(0, 3).toUpperCase(), tz: this.TZ[base.country] || null, m, v,
+      lastAt: Math.max(0, ...ms.map(x => x.lastAt)), online: ms.some(x => x.online), live: true });
+  }
+  // A country's hourly series: each city's hourly values weighted by its number of sensors.
+  mergeHourly(lists) {
+    const by = {};
+    lists.forEach(l => l.forEach(h => {
+      const a = by[h.t] || (by[h.t] = { t: h.t, nodes: 0, sums: {} });
+      a.nodes += h.nodes;
+      Object.keys(h).forEach(k => { if (k === 't' || k === 'nodes' || h[k] == null) return; const q = a.sums[k] || (a.sums[k] = [0, 0]); q[0] += h[k] * h.nodes; q[1] += h.nodes; });
+    }));
+    return Object.values(by).sort((a, b) => a.t - b.t).map(a => {
+      const o = { t: a.t, v: null, nodes: a.nodes };
+      Object.keys(a.sums).forEach(k => { o[k] = Math.round(a.sums[k][0] / a.sums[k][1] * 10) / 10; });
+      return o;
+    });
   }
 
   // Stands in for a city while readings load, or if they can't be loaded.
   emptyCity() {
+    const v = {}; this.ORDER.forEach(t => { v[t] = null; });
     return { id: '', name: this.state.liveState === 'error' ? 'No readings' : 'Loading…', country: '', code: '', lat: 2, lng: 22, tz: null,
-      m: {}, v: { air: null, water: null, sound: null, radiation: null }, n: 0, lastAt: 0, online: false, live: true };
+      m: {}, v, n: 0, lastAt: 0, online: false, live: true };
   }
+
+  // Humidity and heat index beside a temperature (weather only): o is a sensor, a
+  // place's measure block or an hourly point.
+  feels(t, o) {
+    if (t !== 'weather' || !o) return '';
+    return o.hum == null ? 'No valid humidity reading' : 'Humidity ' + Math.round(o.hum) + '% · feels like ' + this.fmt('weather', o.hi) + ' °C';
+  }
+  guideText(T) { return T.guideLabel.replace(/\s*\(.*\)$/, '').replace(/^(Typical|Heat)/, w => w.toLowerCase()); }
 
   ago(t) {
     if (!t) return 'never';
@@ -755,14 +829,14 @@ class Component extends DCLogic {
   componentDidMount() { this._pv = this.state.view; this._pc = this.state.cityId; this._pt = this.state.theme; this.applyTheme(); this.syncMap(); this.loadLive(); this._liveTimer = setInterval(() => this.loadLive(), 15 * 60 * 1000); this._dayTimer = setInterval(() => { if (!this._dayHold && this.state.view === 'home' && !document.hidden && this._dayNext) this._dayNext(); }, 6000); }
   componentDidUpdate() {
     const s = this.state;
-    if (this._pv !== s.view || (s.view === 'city' && this._pc !== s.cityId)) window.scrollTo(0, 0);
+    if (this._pv !== s.view || (s.view === 'city' && this._pc !== s.cityId) || (s.view === 'country' && this._pk !== s.countryName)) window.scrollTo(0, 0);
     if (this._pt !== s.theme) this.applyTheme();
-    this._pv = s.view; this._pc = s.cityId; this._pt = s.theme;
+    this._pv = s.view; this._pc = s.cityId; this._pk = s.countryName; this._pt = s.theme;
     this.syncMap();
   }
   componentWillUnmount() { clearInterval(this._dayTimer); clearInterval(this._liveTimer); document.documentElement.removeAttribute('data-theme'); clearTimeout(this._t); this.destroyMap(); }
 
-  typeId() { return this.state.type || ({ Air: 'air', Water: 'water', Sound: 'sound', Radiation: 'radiation' })[this.props.defaultLayer] || 'air'; }
+  typeId() { return this.state.type || ({ Air: 'air', Water: 'water', Sound: 'sound', Radiation: 'radiation', Weather: 'weather' })[this.props.defaultLayer] || 'air'; }
   sensorCount(c, t) { return c.m[t] ? c.m[t].nodes.length : 0; }
   NO_BAND = { label: 'No valid reading', short: '—', def: '', bg: '#DADADA', fg: '#646366', ink: '#646366', idx: -1 };
   band(t, v) { const T = this.TYPES[t]; const b = T.bands.find(b => v <= b[0]) || T.bands[T.bands.length - 1]; const p = this.PAL[b[3]]; return { label: b[1], short: b[2], def: b[4], bg: p.bg, fg: p.fg, ink: p.ink, idx: T.bands.indexOf(b) }; }
@@ -777,7 +851,7 @@ class Component extends DCLogic {
     if (range !== '24h' || !lv || !m || !m.hourly.length) return [];
     const end = Math.floor(lv.at / 36e5) * 36e5, by = {};
     m.hourly.forEach(h => { by[h.t] = h; });
-    const out = Array.from({ length: 24 }, (_, i) => { const at = end - (23 - i) * 36e5, h = by[at]; return { at, v: h ? h.v : null, n: h ? h.nodes : 0 }; });
+    const out = Array.from({ length: 24 }, (_, i) => { const at = end - (23 - i) * 36e5, h = by[at]; return { at, v: h ? h.v : null, n: h ? h.nodes : 0, hum: h ? h.hum : null, hi: h ? h.hi : null }; });
     return out.some(p => p.v != null) ? out : [];
   }
   hourLabel(c, at) {
@@ -811,7 +885,8 @@ class Component extends DCLogic {
       title: T.metric + ' over the last 24 hours — ' + c.name,
       sub: T.unit + (t === 'sound' ? ' · hourly levels' : ' · hourly means') + (c.tz ? ', local time' : '') + ' · peak ' + this.fmt(t, peak.v) + ' at ' + lbl(peak),
       bars: pts.map((p, i) => { const on = hb === i, b = p.v != null ? this.band(t, p.v) : null;
-        return { h: b ? (p.v / max * 100).toFixed(2) : '0', bg: b ? b.bg : 'transparent', title: lbl(p) + ': ' + (b ? this.fmt(t, p.v) + ' ' + T.unit + ' (' + b.short + ')' : 'no reading'),
+        const extra = b ? this.feels(t, p) : '';
+        return { h: b ? (p.v / max * 100).toFixed(2) : '0', bg: b ? b.bg : 'transparent', title: lbl(p) + ': ' + (b ? this.fmt(t, p.v) + ' ' + T.unit + ' (' + b.short + ')' + (extra ? ', ' + extra.toLowerCase() : '') : 'no reading'), extra, hasExtra: !!extra,
           on, op: any && !on ? 0.4 : 1, ol: on && b ? '1.5px solid #2A2A2B' : 'none',
           time: lbl(p), val: b ? this.fmt(t, p.v) + ' ' + T.unit : 'No reading', band: b ? b.short + ' · ' + p.n + (p.n === 1 ? ' sensor' : ' sensors') : '',
           tl: i < 3 ? '0' : i > n - 4 ? '100%' : '50%', tx: i < 3 ? '0' : i > n - 4 ? '-100%' : '-50%',
@@ -835,6 +910,18 @@ class Component extends DCLogic {
     if (fly && this.map && c) this.map.flyTo([c.lat, c.lng], 10, { duration: 0.8 });
   }
   openCity(id) { this.setState({ view: 'city', cityId: id, q: '' }); }
+  openCountry(name) { if (name) this.setState({ view: 'country', countryName: name, q: '' }); }
+  // "See on map" from a city or country page: the explore map, zoomed to that place.
+  seeOnMap(p) {
+    if (p.isCountry) {
+      const t = this.typeId(), first = p.cities.find(c => c.v[t] != null) || p.cities[0];
+      this._fit = p.bounds ? { bounds: p.bounds } : null;
+      this.setState(Object.assign({ view: 'explore', country: p.name, xBand: null, q: '' }, first ? { cityId: first.id } : {}));
+    } else {
+      this._fit = p.id ? { center: [p.lat, p.lng], zoom: 10 } : null;
+      this.setState({ view: 'explore', country: 'All', xBand: null, q: '' });
+    }
+  }
 
   destroyMap() { if (this.map) { try { this.map.off(); this.map.remove(); } catch (e) {} this.map = null; this.mapEl = null; this._sig = null; this.layer = null; this.cluster = null; this.tiles = null; this.labels = null; } }
   zoomLevel() { const z = this.map.getZoom(); return z >= 11 ? 2 : z >= 6 ? 1 : 0; }
@@ -882,6 +969,10 @@ class Component extends DCLogic {
     if (this._tileUrl !== tileUrl) { this._tileUrl = tileUrl; this.tiles.setUrl(tileUrl); if (street) this.labels.remove(); else this.labels.addTo(this.map); }
     const sig = this.typeId() + '|' + this.state.cityId + '|' + this.state.liveAt;
     if (sig !== this._sig) { this._sig = sig; this.drawMarkers(); }
+    if (this._fit) {
+      const f = this._fit; this._fit = null;
+      setTimeout(() => { const map = this.map; if (!map) return; map.invalidateSize(); if (f.bounds) map.fitBounds(f.bounds, { padding: [60, 60], maxZoom: 11 }); else map.setView(f.center, f.zoom); }, 300);
+    }
   }
   sensorPopup(c, s, t) {
     const T = this.TYPES[t], ok = s.v != null, b = ok ? this.band(t, s.v) : this.NO_BAND, d = document.createElement('div');
@@ -889,6 +980,7 @@ class Component extends DCLogic {
       '<div style="font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#646366">' + s.id + ' · ' + c.name + '</div>' +
       '<div style="font:600 16px/1.2 Inter,system-ui,sans-serif;color:#2A2A2B;letter-spacing:-.01em">' + s.hood + '</div>' +
       '<div style="display:flex;align-items:baseline;gap:6px"><span style="font:600 30px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#2A2A2B">' + (ok ? this.fmt(t, s.v) : '—') + '</span><span>' + (ok ? T.unit + ' · ' + T.metric : 'No valid reading') + '</span></div>' +
+      (ok && t === 'weather' ? '<div>' + this.feels(t, s) + '</div>' : '') +
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:' + b.bg + ';color:' + b.fg + '">' + b.short + '</span>' +
       '<span style="display:inline-flex;align-items:center;gap:5px;color:' + (s.online ? '#164B3E' : '#646366') + '"><i style="width:6px;height:6px;border-radius:50%;display:block;background:' + (s.online ? '#1A995B' : '#A3A2A5') + '"></i>' + (s.online ? 'Online · ' + this.ago(s.at) : 'Offline · last reading ' + this.ago(s.at)) + '</span></div>' +
       '<div style="padding-top:8px;border-top:1px solid #EBEBEB"><a href="#" style="font-weight:500;color:#1A995B">Open ' + c.name + ' city page →</a></div></div>';
@@ -944,7 +1036,10 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state, t = this.typeId(), T = this.TYPES[t];
-    const city = this.CITIES.find(c => c.id === s.cityId) || this.CITIES[0] || this.emptyCity();
+    // On a country page, "city" is the country: it has the same shape, pooled from its cities.
+    const isCountry = s.view === 'country';
+    const city = isCountry ? (this.COUNTRIES.find(c => c.name === s.countryName) || Object.assign(this.emptyCity(), { name: s.countryName || 'Country', country: s.countryName || '' }))
+      : this.CITIES.find(c => c.id === s.cityId) || this.CITIES[0] || this.emptyCity();
     const ready = !!s.live, failed = !ready && s.liveState === 'error';
     const withT = this.CITIES.filter(c => c.v[t] != null);
     const sensorsTotal = withT.reduce((a, c) => a + this.sensorCount(c, t), 0);
@@ -959,13 +1054,14 @@ class Component extends DCLogic {
     const sel = {
       name: city.name, country: city.country, has, none: !has, value: has ? this.fmt(t, cv) : '', unit: T.unit, metric: T.metric, band: b, pos,
       scale: T.bands.map(x => ({ bg: this.PAL[x[3]].bg })), lo: T.bands[0][1], hi: T.bands[T.bands.length - 1][1],
-      secondary: t === 'air' && has && city.m.air.pm10 != null ? 'PM10 ' + this.fmt('air', city.m.air.pm10) + ' µg/m³' : T.metric + ' · ' + T.unit,
+      secondary: t === 'air' && has && city.m.air.pm10 != null ? 'PM10 ' + this.fmt('air', city.m.air.pm10) + ' µg/m³' : t === 'weather' && has ? this.feels(t, city.m.weather) : T.metric + ' · ' + T.unit,
       sensors: this.sensorsLabel(city, t), updated: this.statusText(city, t),
       sub: ready ? city.country + ' · ' + (this.stale(city, t) ? 'Last reading' : 'Live reading') : '',
       pill: !ready ? (failed ? 'Unavailable' : 'Loading') : this.stale(city, t) ? this.updated(city, t) : this.statusText(city, t), stFg: ready && !this.stale(city, t) ? '#164B3E' : '#646366', stBg: ready && !this.stale(city, t) ? '#EAF5EF' : '#F3F3F3',
       noneText: !ready ? (failed ? 'Readings could not be loaded. Please try again in a few minutes.' : 'Loading the latest readings…') : city.m[t] ? 'None of the ' + T.name.toLowerCase() + ' sensors in ' + city.name + ' sent a valid reading in their last hour of data.' : 'No ' + T.name + ' sensors in ' + city.name + ' yet. Host one and put your street on the map.',
       noneShort: !ready ? (failed ? 'Readings could not be loaded.' : 'Loading readings…') : city.m[t] ? 'No valid reading.' : 'No ' + T.name + ' sensors here yet.',
-      vsGuide: has ? (ratio >= 1.05 ? 'This is ' + ratio.toFixed(1) + '× the ' + T.guideLabel + '.' : 'This is within the ' + T.guideLabel + '.') : ''
+      vsGuide: !has ? '' : T.diff ? (cv > T.guide ? 'This is ' + this.fmt(t, cv - T.guide) + ' ' + T.unit + ' above the ' + T.guideLabel.replace(/^Heat/, 'heat') + '.' : 'This is within the ' + T.guideLabel.replace(/^Heat/, 'heat') + '.') + (t === 'weather' ? ' ' + this.feels(t, city.m.weather) + '.' : '')
+        : ratio >= 1.05 ? 'This is ' + ratio.toFixed(1) + '× the ' + T.guideLabel + '.' : 'This is within the ' + T.guideLabel + '.'
     };
 
     const typeTabs = this.ORDER.map(id => { const on = id === t; const X = this.TYPES[id]; return { name: X.name, icon: X.icon, eq: on && id === 'sound', noEq: !(on && id === 'sound'), anim: on ? this.ANIM[id] : 'none', ic: on ? X.color : 'currentColor', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2A2A2B' : '#424143', sh: on ? '0 1px 2px rgba(0,0,0,.08),0 0 0 1px rgba(42,42,43,.08)' : 'none', onClick: () => this.setType(id) }; });
@@ -1001,14 +1097,26 @@ class Component extends DCLogic {
       return { n, bg: P.bg, fg: P.fg, label: bd[2], title: n + ' ' + (n === 1 ? 'city' : 'cities') + ' · ' + bd[1], op: xBand && xBand !== bd[2] ? 0.3 : 1, onClick: () => this.setState({ xBand: xBand === bd[2] ? null : bd[2] }) }; }).filter(d => d.n > 0);
     const xSorts = [['high', 'Highest'], ['low', 'Lowest'], ['az', 'A–Z']].map(([k, label]) => { const on = k === xSort; return { label, bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2A2A2B' : '#646366', sh: on ? '0 1px 2px rgba(0,0,0,.08)' : 'none', onClick: () => this.setState({ xSort: k }) }; });
     const xTabs = this.ORDER.map(id => { const X = this.TYPES[id], on = id === t; return { name: X.name, eq: on && id === 'sound', noEq: !(on && id === 'sound'), anim: on ? this.ANIM[id] : 'none', icon: (on ? 'ph-fill ' : '') + X.icon, bd: on ? X.color : 'transparent', fg: on ? X.color : '#646366', fw: on ? 700 : 500, onClick: () => this.setState({ type: id, xBand: null }) }; });
-    const xSum = { above: withT.filter(c => c.v[t] > T.guide).length + ' of ' + withT.length, guide: T.guideLabel.replace(/\s*\(.*\)$/, '').replace(/^Typical/, 'typical') };
+    const xSum = { above: withT.filter(c => c.v[t] > T.guide).length + ' of ' + withT.length, guide: this.guideText(T) };
 
     const cityTypes = this.ORDER.map(id => { const X = this.TYPES[id]; const v = city.v[id]; const on = id === t; const bb = v != null ? this.band(id, v) : null;
       return { name: X.name, icon: X.icon, value: v != null ? this.fmt(id, v) : '—', unit: v != null ? X.unit : 'No sensor yet', chip: bb ? bb.short : 'Not covered', chipBg: bb ? bb.bg : '#F3F3F3', chipFg: bb ? bb.fg : '#646366', bd: on ? '#2A2A2B' : '#E6E6E6', bw: on ? '2px' : '1px', op: v != null ? 1 : 0.7, onClick: () => this.setType(id) }; });
     const ranges = ['24h', '7d', '30d'].map(r => { const on = r === s.range; return { label: r === '24h' ? '24 hours' : r === '7d' ? '7 days' : '30 days', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2A2A2B' : '#424143', sh: on ? '0 1px 2px rgba(0,0,0,.08)' : 'none', onClick: () => this.setState({ range: r }) }; });
-    const sensorRows = this.sensors(city, t).map(x => { const ok = x.v != null;
-      return { id: x.id, hood: x.hood, value: ok ? this.fmt(t, x.v) : 'No valid reading', unit: ok ? T.unit : '', band: ok ? this.band(t, x.v) : this.NO_BAND, status: x.online ? 'Online' : 'Offline · last reading ' + this.ago(x.at), stFg: x.online ? '#164B3E' : '#646366' }; });
-    const cityTotal = this.ORDER.reduce((a, id) => a + this.sensorCount(city, id), 0);
+    const sensorRows = this.sensors(city, t).map(x => { const ok = x.v != null, note = ok ? this.feels(t, x) : '';
+      return { id: x.id, hood: x.hood, city: x.city, showCity: isCountry, value: ok ? this.fmt(t, x.v) : 'No valid reading', unit: ok ? T.unit : '', note, hasNote: !!note, band: ok ? this.band(t, x.v) : this.NO_BAND, status: x.online ? 'Online' : 'Offline · last reading ' + this.ago(x.at), stFg: x.online ? '#164B3E' : '#646366' }; });
+    // Sensor nodes, not sensors per measure: one node can log air and weather.
+    const cityTotal = city.n;
+    const cityTotalLabel = this.count(cityTotal, 'sensor', 'sensors');
+    const placeLine = !ready ? (failed ? 'Readings could not be loaded.' : 'Loading readings…')
+      : (isCountry ? this.count((city.cities || []).length, 'city', 'cities') : city.country) + ' · ' + cityTotalLabel + ' hosted by citizens · ' + sel.updated;
+    // A country page lists its cities: live readings for this measure first (highest first),
+    // then cities whose sensors have gone quiet, then those without this measure.
+    const liveRank = c => c.v[t] == null ? 0 : this.stale(c, t) ? 1 : 2;
+    const countryCities = isCountry ? (city.cities || []).slice().sort((a, c) => liveRank(c) - liveRank(a) || (c.v[t] || 0) - (a.v[t] || 0) || a.name.localeCompare(c.name)).map(c => {
+      const v = c.v[t], ok = v != null, bb = ok ? this.band(t, v) : null;
+      return { name: c.name, value: ok ? this.fmt(t, v) : '—', unit: ok ? T.unit : c.m[t] ? 'No valid reading' : 'No ' + T.name.toLowerCase() + ' sensors', chip: bb ? bb.short : c.m[t] ? 'No reading' : 'Not covered',
+        band: bb || { bg: '#F3F3F3', fg: '#646366', ink: '#A3A2A5' }, spark: ok ? this.spark(c, t) : '', op: ok ? 1 : 0.7,
+        meta: this.count(c.n, 'sensor', 'sensors') + ' · ' + (ok ? (this.stale(c, t) ? 'last reading ' : 'updated ') + this.updated(c, t) : 'last reading ' + this.ago(c.lastAt)), onClick: () => this.openCity(c.id) }; }) : [];
 
     const dmax = maxV * 1.2, pct = v => +Math.min(100, Math.max(0, v / dmax * 100)).toFixed(2);
     const isRad = t === 'radiation', gTag = isRad ? 'background' : 'WHO';
@@ -1016,17 +1124,18 @@ class Component extends DCLogic {
       return { l: pct(lo), w: +(pct(hi) - pct(lo)).toFixed(2), r: pct(hi), bg: P.bg, tint: P.bg + '1A', ink: P.ink, label: pct(hi) - pct(lo) > 9 ? b[2] : '', tick: isFinite(b[0]) && b[0] < dmax ? this.fmt(t, b[0]).replace(/\.0+$/, '') : '' }; }).filter(Boolean);
     const topicRank = withT.slice().sort((a, c) => c.v[t] - a.v[t]).map((c, i) => { const row = cityRow(c), ratio = c.v[t] / T.guide;
       return Object.assign(row, { rank: i + 1, p: pct(c.v[t]), gp: pct(T.guide), zones: rankZones, ink: (this.PAL[row.band.idx] || {}).ink || '#424143',
-        ratio: ratio >= 1.05 ? ratio.toFixed(1) + '× ' + gTag : '', onClick: () => this.openCity(c.id) }); });
+        ratio: T.diff ? (c.v[t] > T.guide ? '+' + this.fmt(t, c.v[t] - T.guide) + ' ' + T.unit : '') : ratio >= 1.05 ? ratio.toFixed(1) + '× ' + gTag : '', onClick: () => this.openCity(c.id) }); });
     const nAbove = withT.filter(c => c.v[t] > T.guide).length;
-    const rankSum = { above: nAbove + ' of ' + withT.length, text: 'cities are above the ' + T.guideLabel.replace(/\s*\(.*\)$/, '').replace(/^Typical/, 'typical'), unit: T.metric + ', ' + T.unit, guide: T.guideLabel };
+    const rankSum = { above: nAbove + ' of ' + withT.length, text: 'cities are above the ' + this.guideText(T), unit: T.metric + ', ' + T.unit, guide: T.guideLabel };
     const bandRows = T.bands.map((x, i) => { const lo = i ? T.bands[i - 1][0] : 0; const d = T.dp; const f = v => v.toLocaleString('en-GB', { maximumFractionDigits: d }); return { bg: this.PAL[x[3]].bg, label: x[1], def: x[4], range: isFinite(x[0]) ? (i ? '> ' + f(lo) + ' – ' : '≤ ') + f(x[0]) : '> ' + f(lo) }; });
     const legend = T.bands.map((x, i) => ({ bg: this.PAL[x[3]].bg, label: x[2], range: isFinite(x[0]) ? '≤ ' + x[0] : '> ' + T.bands[i - 1][0] }));
 
-    const navDefs = [['Air', 'air'], ['Sound', 'sound'], ['Water', 'water'], ['Radiation', 'radiation'], ['Explore data', 'explore'], ['Stories', 'stories'], ['About', 'about'], ['Open data', 'data']];
+    const nT = this.ORDER.length;
+    const navDefs = this.ORDER.map(k => [this.TYPES[k].name, k]).concat([['Explore data', 'explore'], ['Stories', 'stories'], ['About', 'about'], ['Open data', 'data']]);
     const typeNav = this.ORDER.map(k => { const on = ['topic', 'explore', 'home'].includes(s.view) && t === k, col = this.TYPES[k].color; return { label: this.TYPES[k].name, eq: on && k === 'sound', noEq: !(on && k === 'sound'), anim: on ? this.ANIM[k] : 'none', icon: (on ? 'ph-fill ' : '') + this.TYPES[k].icon, bd: on ? col : 'transparent', fg: on ? col : '#424143', fw: on ? 700 : 500, onClick: () => this.setState({ view: 'topic', type: k }) }; });
-    const navItems = navDefs.slice(4).map(([label, k]) => { const on = s.view === k;
+    const navItems = navDefs.slice(nT).map(([label, k]) => { const on = s.view === k;
       return { label, bd: on ? '#1A995B' : 'transparent', fg: on ? '#1A995B' : '#424143', fw: on ? 700 : 500, onClick: () => this.setState({ view: k }) }; });
-    const footLinks = navDefs.map(([label, k], i) => ({ label, onClick: i < 4 ? () => this.setState({ view: 'topic', type: k }) : () => this.setState({ view: k }) })).concat([{ label: 'Host a sensor', onClick: () => this.setState({ view: 'host' }) }]);
+    const footLinks = navDefs.map(([label, k], i) => ({ label, onClick: i < nT ? () => this.setState({ view: 'topic', type: k }) : () => this.setState({ view: k }) })).concat([{ label: 'Host a sensor', onClick: () => this.setState({ view: 'host' }) }]);
 
     const steps = [
       { n: 1, ph: 'Illustration: a small sensor unit', title: 'Get a sensor', body: 'We use open-source Luftdaten technology built around the SDS011 particulate sensor — cheap enough for a household, accurate enough for a newsroom.' },
@@ -1042,7 +1151,7 @@ class Component extends DCLogic {
     const chip = (on) => ({ bd: on ? '#2A2A2B' : '#DADADA', bg: on ? '#2A2A2B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#2A2A2B' });
     const siteChips = ['Home', 'School', 'Office', 'Clinic'].map(l => Object.assign({ label: l, onClick: () => this.setState({ site: l }) }, chip(s.site === l)));
     const measureChips = this.ORDER.map(id => Object.assign({ label: this.TYPES[id].name, icon: this.TYPES[id].icon, onClick: () => this.setState({ measure: Object.assign({}, s.measure, { [id]: !s.measure[id] }) }) }, chip(!!s.measure[id])));
-    const storyChips = ['All', 'Air', 'Sound', 'Water', 'Radiation'].map(l => Object.assign({ label: l, onClick: () => this.setState({ storyTag: l }) }, chip(s.storyTag === l)));
+    const storyChips = ['All'].concat(this.ORDER.map(k => this.TYPES[k].name)).map(l => Object.assign({ label: l, onClick: () => this.setState({ storyTag: l }) }, chip(s.storyTag === l)));
     const storiesShown = this.STORIES.filter(x => s.storyTag === 'All' || x.tag === s.storyTag);
 
     const datasets = this.ORDER.map(id => { const X = this.TYPES[id]; const cs = this.CITIES.filter(c => c.v[id] != null); return { icon: X.icon, title: X.title + ' readings', meta: X.metric + ' in ' + X.unit + ' · ' + this.count(cs.length, 'city', 'cities') + ' · ' + this.count(cs.reduce((a, c) => a + this.sensorCount(c, id), 0), 'sensor', 'sensors') }; });
@@ -1055,7 +1164,7 @@ class Component extends DCLogic {
       : { show: false, icon: '', text: '' };
 
     return {
-      v: { home: s.view === 'home', explore: s.view === 'explore', city: s.view === 'city', topic: s.view === 'topic', host: s.view === 'host', stories: s.view === 'stories', about: s.view === 'about', data: s.view === 'data' },
+      v: { home: s.view === 'home', explore: s.view === 'explore', city: s.view === 'city' || isCountry, topic: s.view === 'topic', host: s.view === 'host', stories: s.view === 'stories', about: s.view === 'about', data: s.view === 'data' },
       spectrum: this.props.headerGradient ?? true,
       logoPing: this._ping || (this._ping = React.createElement('span', { 'aria-hidden': true, style: { position: 'absolute', left: 13.5, top: 14, width: 0, height: 0, pointerEvents: 'none' } },
         [0, 1.1].map(d => React.createElement('span', { key: d, style: { position: 'absolute', left: 0, top: 0, width: 46, height: 46, borderRadius: '50%', border: '1.5px solid #164B3E', transform: 'translate(-50%,-50%) scale(.3)', opacity: 0, animationFillMode: 'backwards', animation: 'sa-ping 2.2s cubic-bezier(.2,.6,.3,1) ' + d + 's infinite' } })))),
@@ -1077,7 +1186,9 @@ class Component extends DCLogic {
       resetMap: () => this.map && this.map.flyTo([2, 22], 3, { duration: 0.8 }),
       tiles, streams, day, dayCity: ready ? dayC.name : 'Your city', dayNav, steps,
       storiesAll: this.STORIES, storiesShown, storyChips, storiesEmpty: storiesShown.length === 0,
-      cityTypes, ranges, chart: this.chartModel(city, t, s.range, s.hb), sensorRows, sensorsNone: sensorRows.length === 0, cityTotal, cityTotalLabel: cityTotal + (cityTotal === 1 ? ' sensor' : ' sensors'),
+      cityTypes, ranges, chart: this.chartModel(city, t, s.range, s.hb), sensorRows, sensorsNone: sensorRows.length === 0, cityTotal, cityTotalLabel,
+      isCountry, isCity: !isCountry, placeLine, countryCities, seeOnMap: () => this.seeOnMap(city),
+      openCountry: () => this.openCountry(city.country), countryTitle: city.country ? 'All sensors in ' + city.country : '',
       topic: { title: T.title, tail: T.tail, desc: T.desc, metric: T.metric, bandsTitle: T.bandsTitle, bandsBody: T.bandsBody, hw: T.hw, hwBody: T.hwBody },
       topicRank, rankZones, rankSum, bandRows,
       faqs, siteChips, measureChips, sent: s.sent, notSent: !s.sent,
