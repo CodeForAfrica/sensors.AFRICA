@@ -85,7 +85,7 @@ html{transition:filter .3s}
       <div>
         <p style="margin:0 0 16px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#646366">Citizen science · {{ heroStats }}</p>
         <h1 style="margin:0 0 16px;font:600 44px/1.04 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#2A2A2B;text-wrap:balance">Know your city's environment.</h1>
-        <p style="margin:0;font:400 15.5px/1.6 Inter,system-ui,sans-serif;color:#424143">sensors.AFRICA is a pan-African citizen science initiative that uses low-cost sensors to monitor air, sound and water pollution — giving citizens actionable, open data about their cities.</p>
+        <p style="margin:0;font:400 15.5px/1.6 Inter,system-ui,sans-serif;color:#424143">sensors.AFRICA is a pan-African citizen science initiative that uses low-cost sensors to monitor air, sound and water pollution, giving citizens actionable, open data about their cities.</p>
       </div>
 
       <div>
@@ -167,7 +167,7 @@ html{transition:filter .3s}
   <section id="measure" style="padding:52px max(24px,calc((100% - 1280px)/2)) 56px;background:#F3F3F3">
     <p style="margin:0 0 14px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">What we monitor</p>
     <h2 style="margin:0 0 12px;font:600 40px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em;color:#2A2A2B">Five streams of evidence</h2>
-    <p style="margin:0 0 32px;max-width:60ch;font:400 16px/1.6 Inter,system-ui,sans-serif;color:#424143">Low-cost, open-source sensors — deployed and hosted by citizens — turning invisible pollution into public record.</p>
+    <p style="margin:0 0 32px;max-width:60ch;font:400 16px/1.6 Inter,system-ui,sans-serif;color:#424143">Low-cost, open-source sensors — deployed and hosted by citizens.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px">
       <sc-for list="{{ streams }}" as="s" hint-placeholder-count="4">
         <div onClick="{{ s.onClick }}" style="background:#FFFFFF;border:1px solid #E6E6E6;border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:14px;cursor:pointer;transition:border-color .2s ease,transform .2s ease" style-hover="border-color:#2A2A2B;transform:translateY(-2px)">
@@ -390,13 +390,12 @@ html{transition:filter .3s}
     <p style="margin:0 0 20px;padding-top:16px;border-top:1px solid #DADADA;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">{{ typeName }} sensors in {{ sel.name }}</p>
     <div style="overflow-x:auto">
       <div style="min-width:640px">
-        <div style="display:grid;grid-template-columns:1.1fr 1.4fr 1fr 1.2fr 1fr;gap:12px;padding:0 0 10px;border-bottom:1px solid #DADADA;font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#646366"><span>Sensor</span><span>Neighbourhood</span><span>{{ typeMetric }}</span><span>Band</span><span>Status</span></div>
+        <div style="display:grid;grid-template-columns:1.5fr 1.4fr 1.4fr 1fr;gap:12px;padding:0 0 10px;border-bottom:1px solid #DADADA;font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#646366"><span>Neighbourhood</span><span>{{ typeMetric }}</span><span>{{ extraCol }}</span><span>Status</span></div>
         <sc-for list="{{ sensorRows }}" as="s" hint-placeholder-count="6">
-          <div style="display:grid;grid-template-columns:1.1fr 1.4fr 1fr 1.2fr 1fr;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #EBEBEB;font:400 14px/1.3 Inter,system-ui,sans-serif">
-            <span style="font-family:'Roboto Mono',ui-monospace,monospace;font-size:12.5px;color:#424143">{{ s.id }}</span>
+          <div style="display:grid;grid-template-columns:1.5fr 1.4fr 1.4fr 1fr;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #EBEBEB;font:400 14px/1.3 Inter,system-ui,sans-serif">
             <span style="font-weight:500">{{ s.hood }}<sc-if value="{{ s.showCity }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:3px;font-weight:400;font-size:12px;color:#646366">{{ s.city }}</span></sc-if></span>
-            <span style="font-weight:600">{{ s.value }} <span style="font-weight:400;color:#646366;font-size:12px">{{ s.unit }}</span><sc-if value="{{ s.hasNote }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:3px;font-weight:400;font-size:12px;color:#646366">{{ s.note }}</span></sc-if></span>
-            <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px"><i style="width:10px;height:10px;border-radius:50%;background:{{ s.band.bg }};display:block;flex:none"></i>{{ s.band.short }}</span>
+            <span style="font-weight:600">{{ s.value }} <span style="font-weight:400;color:#646366;font-size:12px">{{ s.unit }}</span><sc-if value="{{ s.hasBand }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-weight:500;font-size:12.5px;color:{{ s.band.ink }};white-space:nowrap"><i style="width:8px;height:8px;border-radius:50%;background:{{ s.band.bg }};display:block;flex:none"></i>{{ s.band.short }}</span></sc-if><sc-if value="{{ s.hasNote }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:3px;font-weight:400;font-size:12px;color:#646366">{{ s.note }}</span></sc-if></span>
+            <span style="font-weight:600">{{ s.extra }} <span style="font-weight:400;color:#646366;font-size:12px">{{ s.extraUnit }}</span><sc-if value="{{ s.hasExtraBand }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-weight:500;font-size:12.5px;color:{{ s.extraBand.ink }};white-space:nowrap"><i style="width:8px;height:8px;border-radius:50%;background:{{ s.extraBand.bg }};display:block;flex:none"></i>{{ s.extraBand.short }}</span></sc-if></span>
             <span style="display:inline-flex;align-items:center;gap:7px;font-size:13px;color:{{ s.stFg }}"><i style="width:6px;height:6px;border-radius:50%;background:{{ s.stFg }};display:block"></i>{{ s.status }}</span>
           </div>
         </sc-for>
@@ -635,7 +634,7 @@ html{transition:filter .3s}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 64px;align-items:start">
     <div>
     <img src="assets/sensors-africa-logo.png" alt="sensors.AFRICA" style="height:34px;width:auto;display:block">
-    <p style="margin:16px 0 0;max-width:560px;font:400 14px/1.7 Inter,system-ui,sans-serif;color:#424143">sensors.AFRICA is a pan-African citizen science initiative that uses low-cost sensors to monitor air, sound and water pollution — giving citizens actionable, open data about their cities. All data is released under a Creative Commons Attribution Licence.</p>
+    <p style="margin:16px 0 0;max-width:560px;font:400 14px/1.7 Inter,system-ui,sans-serif;color:#424143">sensors.AFRICA is a pan-African citizen science initiative that uses low-cost sensors to monitor air, sound and water pollution, giving citizens actionable, open data about their cities. All data is released under a Creative Commons Attribution Licence.</p>
     </div>
     <div>
       <p style="margin:0 0 12px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#646366">Who we are part of</p>
@@ -672,19 +671,19 @@ class Component extends DCLogic {
 
   TYPES = {
     air: { id: 'air', name: 'Air', color: '#1A995B', icon: 'ph-wind', metric: 'PM2.5', unit: 'µg/m³', dp: 1, guide: 15, guideLabel: 'WHO 24-hour guideline (15 µg/m³)',
-      desc: 'PM2.5 and PM10 particulate readings from Luftdaten-based SDS011 sensors, updated around the clock.',
+      desc: 'PM2.5 and PM10 particulate readings from low-cost IoT sensors, updated around the clock.',
       title: 'Air quality', tail: 'measured street by street.',
       bandsTitle: 'Six health bands for PM2.5', bandsBody: 'Fine particles smaller than 2.5 micrometres reach deep into the lungs and bloodstream. Each band says who is at risk and what to do, so a reading becomes a decision.',
       hw: 'SDS011 particulate sensor', hwBody: 'We use open-source Luftdaten technology built around the SDS011 particulate sensor — cheap enough for a household, accurate enough for a newsroom.',
       bands: [[12, 'Good', 'Good', 0, 'Air quality is satisfactory and poses little or no risk.'], [35.4, 'Moderate', 'Moderate', 1, 'Acceptable. Unusually sensitive people should consider reducing long or heavy outdoor exertion.'], [55.4, 'Unhealthy for sensitive groups', 'Sensitive', 2, 'Children, older adults and people with heart or lung disease should reduce long or heavy outdoor exertion.'], [150.4, 'Unhealthy', 'Unhealthy', 3, 'Everyone may begin to feel health effects. Sensitive groups should avoid long outdoor exertion.'], [250.4, 'Very unhealthy', 'Very unhealthy', 4, 'Health alert. Everyone should avoid long or heavy outdoor exertion.'], [Infinity, 'Hazardous', 'Hazardous', 5, 'Emergency conditions. Everyone should stay indoors and keep activity low.']] },
     water: { id: 'water', name: 'Water', color: '#4972B8', icon: 'ph-drop', metric: 'Turbidity', unit: 'NTU', dp: 1, guide: 1, guideLabel: 'WHO ideal for drinking water (1 NTU)',
-      desc: 'Quality and safety indicators for the water that African cities drink, wash with and fish from.',
+      desc: 'Quality and safety indicators for the water consumed in African cities (drink, wash with and fish from).',
       title: 'Water quality', tail: 'from the rivers, taps and lakes cities depend on.',
       bandsTitle: 'Five bands for turbidity', bandsBody: 'Turbidity measures how cloudy water is. Cloudy water can carry sediment, sewage and germs, and makes disinfection less effective.',
       hw: 'Optical turbidity probe', hwBody: 'A submerged probe measures how much light the water scatters, logged every 15 minutes at rivers, lakes, boreholes and treatment outflows.',
       bands: [[1, 'Clear', 'Clear', 0, 'Meets the WHO ideal for drinking water. Disinfection works well.'], [5, 'Acceptable', 'Acceptable', 1, 'Below the level most people notice. Treat before drinking.'], [10, 'Cloudy', 'Cloudy', 2, 'Visibly cloudy. Particles can shield germs from disinfection.'], [50, 'Poor', 'Poor', 3, 'Not suitable for drinking without filtration and treatment.'], [Infinity, 'Very poor', 'Very poor', 4, 'Heavy sediment or run-off. Avoid contact where possible.']] },
     sound: { id: 'sound', name: 'Sound', color: '#B64598', icon: 'ph-waveform', metric: 'Noise level', unit: 'dB(A)', dp: 0, guide: 55, guideLabel: 'WHO daytime outdoor guideline (55 dB)',
-      desc: 'Noise-pollution levels near flight paths, highways, markets and construction — mapped block by block.',
+      desc: 'Noise-pollution levels near flight paths, highways, markets and construction.',
       title: 'Noise pollution', tail: 'mapped block by block.',
       bandsTitle: 'Five bands for noise', bandsBody: 'Long exposure to traffic, industry and construction noise disturbs sleep and raises stress. Readings are A-weighted decibels, the scale closest to how people hear.',
       hw: 'Calibrated MEMS microphone', hwBody: 'A weatherproof microphone records sound levels every minute. It measures loudness only and never records conversations.',
@@ -697,7 +696,7 @@ class Component extends DCLogic {
       bands: [[0.3, 'Normal background', 'Normal', 0, 'Typical natural background from soil, rock and cosmic rays.'], [1, 'Elevated', 'Elevated', 2, 'Above typical background. Worth checking the sensor and the site.'], [10, 'High', 'High', 3, 'Unusual for a public place. Report to the national regulator.'], [Infinity, 'Very high', 'Very high', 5, 'Follow official guidance and move away from the source.']] },
     // Temperature is compared with the heat-stress threshold by difference (diff), not as a ratio.
     weather: { id: 'weather', name: 'Weather', color: '#0B7A75', icon: 'ph-thermometer-simple', metric: 'Temperature', unit: '°C', dp: 1, guide: 27, guideLabel: 'Heat-stress threshold (27 °C)', diff: true,
-      desc: 'Air temperature and humidity from the same street-level sensors, with how hot it feels.',
+      desc: 'Air temperature and humidity from the same low-cost IoT sensors.',
       title: 'Heat and humidity', tail: 'measured where people live.',
       bandsTitle: 'Five bands for heat stress', bandsBody: 'Heat strains the body more when the air is humid, because sweat evaporates more slowly. The bands follow the US National Weather Service heat-stress categories, and each reading also shows the heat index: how hot it feels once humidity is counted. Sensors sit in small housings, so in direct sun they can read a few degrees warmer than an official thermometer in the shade.',
       hw: 'DHT22 temperature and humidity sensor', hwBody: 'A small digital sensor in the same housing as the particulate sensor logs air temperature and relative humidity with every reading.',
@@ -741,6 +740,7 @@ class Component extends DCLogic {
         // v is null for a sensor whose readings in its last hour were all invalid.
         const nodes = c.nodes.filter(n => n[t]).map(n => { const r = n[t], x = { id: n.id, hood: n.location, city: c.name, lat: n.lat, lng: n.lng, v: M.value(r), at: r.at, online: online(r.at) };
           Object.keys(M.extras).forEach(k => { x[k] = M.extras[k](r); }); return x; });
+        this.numberSameNames(nodes);
         const b = this.measureBlock(t, nodes, (c.hourly || {})[t] || []); if (b) m[t] = b;
       });
       return this.place({ id: c.id, name: c.name, country: c.country, lat: c.lat, lng: c.lng, n: c.nodes.length }, m);
@@ -758,6 +758,13 @@ class Component extends DCLogic {
         { isCountry: true, cities: cs, bounds: pts.length ? [[Math.min(...lat), Math.min(...lng)], [Math.max(...lat), Math.max(...lng)]] : null });
     });
     return { cities, countries, at: Date.parse(d.generatedAt) || 0, lastAt: cities.reduce((a, c) => Math.max(a, c.lastAt), 0) };
+  }
+  // Several sensors at one site share its name ("GeoHealth UoN"): number them by sensor ID,
+  // so each keeps its number from hour to hour ("GeoHealth UoN (2)").
+  numberSameNames(nodes) {
+    const byName = {};
+    nodes.forEach(x => { (byName[x.hood] = byName[x.hood] || []).push(x); });
+    Object.values(byName).forEach(g => { if (g.length > 1) g.slice().sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0).forEach((x, i) => { x.hood += ' (' + (i + 1) + ')'; }); });
   }
   measureBlock(t, nodes, hourly) {
     if (!nodes.length) return null;
@@ -1102,8 +1109,20 @@ class Component extends DCLogic {
     const cityTypes = this.ORDER.map(id => { const X = this.TYPES[id]; const v = city.v[id]; const on = id === t; const bb = v != null ? this.band(id, v) : null;
       return { name: X.name, icon: X.icon, value: v != null ? this.fmt(id, v) : '—', unit: v != null ? X.unit : 'No sensor yet', chip: bb ? bb.short : 'Not covered', chipBg: bb ? bb.bg : '#F3F3F3', chipFg: bb ? bb.fg : '#646366', bd: on ? '#2A2A2B' : '#E6E6E6', bw: on ? '2px' : '1px', op: v != null ? 1 : 0.7, onClick: () => this.setType(id) }; });
     const ranges = ['24h', '7d', '30d'].map(r => { const on = r === s.range; return { label: r === '24h' ? '24 hours' : r === '7d' ? '7 days' : '30 days', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2A2A2B' : '#424143', sh: on ? '0 1px 2px rgba(0,0,0,.08)' : 'none', onClick: () => this.setState({ range: r }) }; });
-    const sensorRows = this.sensors(city, t).map(x => { const ok = x.v != null, note = ok ? this.feels(t, x) : '';
-      return { id: x.id, hood: x.hood, city: x.city, showCity: isCountry, value: ok ? this.fmt(t, x.v) : 'No valid reading', unit: ok ? T.unit : '', note, hasNote: !!note, band: ok ? this.band(t, x.v) : this.NO_BAND, status: x.online ? 'Online' : 'Offline · last reading ' + this.ago(x.at), stFg: x.online ? '#164B3E' : '#646366' }; });
+    // Beside each sensor's reading: the temperature its node logs, or on the Weather tab
+    // the humidity (with "feels like" under the temperature).
+    const wxById = {}; this.sensors(city, 'weather').forEach(x => { wxById[x.id] = x; });
+    const extraCol = t === 'weather' ? 'Humidity' : 'Temperature';
+    // Listed by city (on a country page), then place name, so numbered names run in order.
+    const byPlace = (a, b) => (a.city || '').localeCompare(b.city || '') || a.hood.localeCompare(b.hood, 'en', { numeric: true });
+    const sensorRows = this.sensors(city, t).slice().sort(byPlace).map(x => { const ok = x.v != null, w = wxById[x.id];
+      const note = ok && t === 'weather' && x.hi != null ? 'Feels like ' + this.fmt('weather', x.hi) + ' °C' : '';
+      // Each reading carries its band label; humidity has no bands.
+      const hum = t === 'weather' && ok && x.hum != null, temp = t !== 'weather' && w && w.v != null;
+      const extraBand = temp ? this.band('weather', w.v) : null;
+      return { hood: x.hood, city: x.city, showCity: isCountry, value: ok ? this.fmt(t, x.v) : 'No valid reading', unit: ok ? T.unit : '', note, hasNote: !!note,
+        band: ok ? this.band(t, x.v) : this.NO_BAND, hasBand: ok,
+        extra: hum ? Math.round(x.hum) + '%' : temp ? this.fmt('weather', w.v) : '—', extraUnit: temp ? '°C' : '', extraBand: extraBand || this.NO_BAND, hasExtraBand: !!extraBand, status: x.online ? 'Online' : 'Offline · last reading ' + this.ago(x.at), stFg: x.online ? '#164B3E' : '#646366' }; });
     // Sensor nodes, not sensors per measure: one node can log air and weather.
     const cityTotal = city.n;
     const cityTotalLabel = this.count(cityTotal, 'sensor', 'sensors');
@@ -1186,7 +1205,7 @@ class Component extends DCLogic {
       resetMap: () => this.map && this.map.flyTo([2, 22], 3, { duration: 0.8 }),
       tiles, streams, day, dayCity: ready ? dayC.name : 'Your city', dayNav, steps,
       storiesAll: this.STORIES, storiesShown, storyChips, storiesEmpty: storiesShown.length === 0,
-      cityTypes, ranges, chart: this.chartModel(city, t, s.range, s.hb), sensorRows, sensorsNone: sensorRows.length === 0, cityTotal, cityTotalLabel,
+      cityTypes, ranges, chart: this.chartModel(city, t, s.range, s.hb), sensorRows, extraCol, sensorsNone: sensorRows.length === 0, cityTotal, cityTotalLabel,
       isCountry, isCity: !isCountry, placeLine, countryCities, seeOnMap: () => this.seeOnMap(city),
       openCountry: () => this.openCountry(city.country), countryTitle: city.country ? 'All sensors in ' + city.country : '',
       topic: { title: T.title, tail: T.tail, desc: T.desc, metric: T.metric, bandsTitle: T.bandsTitle, bandsBody: T.bandsBody, hw: T.hw, hwBody: T.hwBody },
