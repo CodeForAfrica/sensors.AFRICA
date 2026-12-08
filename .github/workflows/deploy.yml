@@ -3,7 +3,7 @@ name: Deploy redesign to Pages
 on:
   push:
     branches: [2026-redesign]
-    paths: [redesign/**, .github/workflows/deploy.yml, .github/scripts/grafana-data.mjs]
+    paths: [redesign/**, .github/workflows/deploy.yml, .github/scripts/grafana-data.mjs, .github/scripts/build-site.mjs]
   # Refreshes the Grafana readings every hour. GitHub runs schedules only from the
   # default branch, so a copy of this file must also be on main.
   schedule:
@@ -38,8 +38,15 @@ jobs:
         env:
           GRAFANA_TOKEN: ${{ secrets.GRAFANA_TOKEN }}
       - uses: actions/configure-pages@v6
+        id: pages
+      # One page per address (/air/, /explore/kenya/nairobi/ ...), redirects from the
+      # old sensors.africa addresses, a 404 fallback and sitemap.xml, in _site/.
+      - name: Build the site
+        run: node .github/scripts/build-site.mjs redesign _site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: redesign          # <-- only this folder gets published
+          path: _site             # <-- only this folder gets published
       - id: deployment
         uses: actions/deploy-pages@v5

@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="./">
+<script>(function (b) { b.href = b.href; })(document.querySelector('base'));</script>
+<title>sensors.AFRICA · Open citizen data</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -678,7 +681,7 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;defaultLayer&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Air&quot;,&quot;Weather&quot;,&quot;Sound&quot;,&quot;Water&quot;,&quot;Radiation&quot;],&quot;default&quot;:&quot;Air&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;mapTiles&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Light&quot;,&quot;Street&quot;],&quot;default&quot;:&quot;Light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;headerGradient&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = { view: 'home', type: null, cityId: 'nairobi', range: '24h', q: '', xq: '', country: 'All', sent: false, faq: 0, storyTag: 'All', site: 'Home', measure: { air: true }, live: null, liveState: 'loading', liveAt: 0, theme: (() => { try { return localStorage.getItem('sa-theme') || 'light'; } catch (e) { return 'light'; } })() };
+  state = Object.assign({ view: 'home', type: null, cityId: 'nairobi', range: '24h', q: '', xq: '', country: 'All', sent: false, faq: 0, storyTag: 'All', site: 'Home', measure: { air: true }, live: null, liveState: 'loading', liveAt: 0, theme: (() => { try { return localStorage.getItem('sa-theme') || 'light'; } catch (e) { return 'light'; } })() }, this.parseRoute());
   mapRef = React.createRef();
 
   PAL = [
@@ -856,17 +859,18 @@ class Component extends DCLogic {
   ];
 
   applyTheme() { document.documentElement.setAttribute('data-theme', this.state.theme); }
-  componentDidMount() { this._pv = this.state.view; this._pc = this.state.cityId; this._pt = this.state.theme; this.applyTheme(); this.syncMap(); this.loadLive(); this._liveTimer = setInterval(() => this.loadLive(), 15 * 60 * 1000); this._dayTimer = setInterval(() => { if (!this._dayHold && this.state.view === 'home' && !document.hidden && this._dayNext) this._dayNext(); }, 6000); }
+  componentDidMount() { this._pv = this.state.view; this._pc = this.state.cityId; this._pt = this.state.theme; this.applyTheme(); this.syncMap(); this.loadLive(); this._onPop = () => this.setState(Object.assign({ q: '' }, this.parseRoute())); window.addEventListener('popstate', this._onPop); this.syncUrl(); this._liveTimer = setInterval(() => this.loadLive(), 15 * 60 * 1000); this._dayTimer = setInterval(() => { if (!this._dayHold && this.state.view === 'home' && !document.hidden && this._dayNext) this._dayNext(); }, 6000); }
   componentDidUpdate() {
     const s = this.state;
     if (this._pv !== s.view || (s.view === 'city' && this._pc !== s.cityId) || (s.view === 'country' && this._pk !== s.countryName)) window.scrollTo(0, 0);
     if (this._pt !== s.theme) this.applyTheme();
     this._pv = s.view; this._pc = s.cityId; this._pk = s.countryName; this._pt = s.theme;
     this.syncMap();
+    this.syncUrl();
   }
-  componentWillUnmount() { clearInterval(this._dayTimer); clearInterval(this._liveTimer); document.documentElement.removeAttribute('data-theme'); clearTimeout(this._t); this.destroyMap(); }
+  componentWillUnmount() { window.removeEventListener('popstate', this._onPop); clearInterval(this._dayTimer); clearInterval(this._liveTimer); document.documentElement.removeAttribute('data-theme'); clearTimeout(this._t); this.destroyMap(); }
 
-  typeId() { return this.state.type || ({ Air: 'air', Water: 'water', Sound: 'sound', Radiation: 'radiation', Weather: 'weather' })[this.props.defaultLayer] || 'air'; }
+  typeId() { return this.state.type || this.defaultType(); }
   sensorCount(c, t) { return c.m[t] ? c.m[t].nodes.length : 0; }
   NO_BAND = { label: 'No valid reading', short: '—', def: '', bg: '#DADADA', fg: '#646366', ink: '#646366', idx: -1 };
   band(t, v) { const T = this.TYPES[t]; const b = T.bands.find(b => v <= b[0]) || T.bands[T.bands.length - 1]; const p = this.PAL[b[3]]; return { label: b[1], short: b[2], def: b[4], bg: p.bg, fg: p.fg, ink: p.ink, idx: T.bands.indexOf(b) }; }
@@ -932,6 +936,54 @@ class Component extends DCLogic {
     return pts.map(([i, x]) => (i * 96 / 23).toFixed(1) + ',' + (28 - (x - mn) / sp * 26).toFixed(1)).join(' ');
   }
 
+  // Every view has its own address: /air/, /explore/kenya/nairobi/?measure=sound, /about/ and so on.
+  // The build writes a copy of this page at each address; the page reads the address on load and keeps it in step after that.
+  slug(x) { return String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  routeBase() { return new URL(document.baseURI).pathname.replace(/[^/]*$/, ''); }
+  defaultType() { return ({ Air: 'air', Water: 'water', Sound: 'sound', Radiation: 'radiation', Weather: 'weather' })[this.props.defaultLayer] || 'air'; }
+  findCountry(x) { return this.COUNTRIES.find(k => k.name === x || this.slug(k.name) === x); }
+  parseRoute() {
+    const measures = ['air', 'weather', 'sound', 'water', 'radiation'], pages = { stories: 'stories', about: 'about', data: 'data', 'host-a-sensor': 'host' };
+    const base = this.routeBase(), path = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname.replace(/^\/+/, '');
+    const [a, b, c, d] = path.replace(/index\.html$/, '').split('/').filter(Boolean).map(x => decodeURIComponent(x).toLowerCase());
+    const m = new URLSearchParams(location.search).get('measure'), type = measures.includes(m) ? m : null;
+    if (!a) return { view: 'home' };
+    if (measures.includes(a) && !b) return { view: 'topic', type: a };
+    if (a === 'explore' && !d) return c ? { view: 'city', cityId: c, countryName: b, type } : b ? { view: 'country', countryName: b, type } : { view: 'explore', type };
+    if (pages[a] && !b) return { view: pages[a] };
+    if (a === 'air') {  // addresses from the old sensors.africa site
+      if (b === 'city' && c) return { view: 'city', cityId: c === 'kano-city' ? 'kano' : c, type: 'air' };
+      return ({ about: { view: 'about' }, data: { view: 'data' }, 'join-network': { view: 'host' } })[b] || { view: 'topic', type: 'air' };
+    }
+    return { view: 'home' };
+  }
+  routeFor(s) {
+    const t = this.typeId(), q = t !== this.defaultType() ? '?measure=' + t : '';
+    if (s.view === 'home') return '';
+    if (s.view === 'topic') return t + '/';
+    if (s.view === 'explore') return 'explore/' + q;
+    if (s.view === 'country') { const k = this.findCountry(s.countryName); return k ? 'explore/' + this.slug(k.name) + '/' + q : null; }
+    if (s.view === 'city') { const c = this.CITIES.find(x => x.id === s.cityId); return c ? 'explore/' + this.slug(c.country) + '/' + c.id + '/' + q : null; }
+    return (s.view === 'host' ? 'host-a-sensor' : s.view) + '/';
+  }
+  pageTitle() {
+    const s = this.state, c = s.view === 'city' && this.CITIES.find(x => x.id === s.cityId), k = s.view === 'country' && this.findCountry(s.countryName);
+    const name = ({ topic: this.TYPES[this.typeId()].name, explore: 'Explore data', stories: 'Stories', about: 'About', data: 'Open data', host: 'Host a sensor' })[s.view] || (c ? c.name + ', ' + c.country : k ? k.name : '');
+    return name ? name + ' · sensors.AFRICA' : 'sensors.AFRICA · Open citizen data';
+  }
+  // A new view adds a history entry; a measure switch on the same page, or tidying the address on first load, replaces it.
+  syncUrl() {
+    const s = this.state;
+    // An address for a city or country with no sensors in the data: show its country, or the map.
+    if (s.live && s.view === 'city' && !this.CITIES.some(c => c.id === s.cityId)) return this.setState(this.findCountry(s.countryName) ? { view: 'country' } : { view: 'explore' });
+    if (s.live && s.view === 'country' && !this.findCountry(s.countryName)) return this.setState({ view: 'explore' });
+    const r = this.routeFor(s);
+    if (r == null) return;
+    const url = this.routeBase() + r;
+    if (url !== location.pathname + location.search) history[this._urlReady && url.split('?')[0] !== location.pathname ? 'pushState' : 'replaceState'](null, '', url);
+    this._urlReady = true;
+    document.title = this.pageTitle();
+  }
   go(view, extra) { return () => this.setState(Object.assign({ view, q: '' }, extra || {})); }
   setType(t) { this.setState({ type: t }); }
   selectCity(id, fly) {
@@ -1070,7 +1122,7 @@ class Component extends DCLogic {
     const s = this.state, t = this.typeId(), T = this.TYPES[t];
     // On a country page, "city" is the country: it has the same shape, pooled from its cities.
     const isCountry = s.view === 'country';
-    const city = isCountry ? (this.COUNTRIES.find(c => c.name === s.countryName) || Object.assign(this.emptyCity(), { name: s.countryName || 'Country', country: s.countryName || '' }))
+    const city = isCountry ? (this.findCountry(s.countryName) || Object.assign(this.emptyCity(), { name: s.countryName || 'Country', country: s.countryName || '' }))
       : this.CITIES.find(c => c.id === s.cityId) || this.CITIES[0] || this.emptyCity();
     const ready = !!s.live, failed = !ready && s.liveState === 'error';
     const withT = this.CITIES.filter(c => c.v[t] != null);

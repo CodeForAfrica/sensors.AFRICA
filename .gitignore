@@ -333,3 +333,6 @@ $RECYCLE.BIN/
 .yarn
 # Readings fetched from Grafana by the Pages workflow
 redesign/data/
+
+# Built by .github/scripts/build-site.mjs for GitHub Pages
+_site/
