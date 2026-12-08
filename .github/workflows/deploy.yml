@@ -3,7 +3,11 @@ name: Deploy redesign to Pages
 on:
   push:
     branches: [2026-redesign]
-    paths: [redesign/**, .github/workflows/deploy.yml]
+    paths: [redesign/**, .github/workflows/deploy.yml, .github/scripts/grafana-data.mjs]
+  # Refreshes the Grafana readings every hour. GitHub runs schedules only from the
+  # default branch, so a copy of this file must also be on main.
+  schedule:
+    - cron: '7 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +27,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: 2026-redesign    # scheduled runs start on main; always publish the redesign
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # If Grafana can't be read, the job stops here and the last deployment stays up.
+      - name: Fetch readings from Grafana
+        run: node .github/scripts/grafana-data.mjs redesign/data/live.json
+        env:
+          GRAFANA_TOKEN: ${{ secrets.GRAFANA_TOKEN }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

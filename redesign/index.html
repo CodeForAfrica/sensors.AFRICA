@@ -74,6 +74,7 @@ html{transition:filter .3s}
     </div>
   </div>
 </header>
+<sc-if value="{{ dataNote.show }}" hint-placeholder-val="{{ false }}"><div role="status" style="display:flex;align-items:center;gap:10px;padding:10px max(24px,calc((100% - 1280px)/2));background:#F3F3F3;border-bottom:1px solid #DADADA;font:400 13px/1.5 Inter,system-ui,sans-serif;color:#2A2A2B"><i class="ph {{ dataNote.icon }}" style="font-size:16px;flex:none;color:#424143"></i><span>{{ dataNote.text }}</span></div></sc-if>
 
 <sc-if value="{{ v.home }}" hint-placeholder-val="{{ true }}">
 <main data-screen-label="Home">
@@ -81,7 +82,7 @@ html{transition:filter .3s}
     <div style="flex:0 0 auto;width:min(100%,460px);box-sizing:border-box;padding:36px 32px 28px max(24px,min(64px,calc((100vw - 1280px)/2)));display:flex;flex-direction:column;gap:22px;border-right:1px solid #DADADA;position:relative;isolation:isolate;overflow:hidden">
       <sc-if value="{{ spectrum }}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;background:linear-gradient(200deg,rgba(255,255,255,0) 62%,rgba(41,154,92,.16) 74%,rgba(206,142,78,.2) 82%,rgba(212,95,75,.16) 89%,rgba(183,32,37,.12) 95%,rgba(255,255,255,0) 100%)"></div></sc-if>
       <div>
-        <p style="margin:0 0 16px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#646366">Citizen science · 16 cities · 6 countries</p>
+        <p style="margin:0 0 16px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#646366">Citizen science · {{ heroStats }}</p>
         <h1 style="margin:0 0 16px;font:600 44px/1.04 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#2A2A2B;text-wrap:balance">Know your city's environment.</h1>
         <p style="margin:0;font:400 15.5px/1.6 Inter,system-ui,sans-serif;color:#424143">sensors.AFRICA is a pan-African citizen science initiative that uses low-cost sensors to monitor air, water and sound pollution — giving citizens actionable, open data about their cities.</p>
       </div>
@@ -111,8 +112,8 @@ html{transition:filter .3s}
 
       <div style="border:1px solid #DADADA;border-radius:10px;background:#FFFFFF;padding:20px 20px 18px">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
-          <div><div style="font:600 20px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em">{{ sel.name }}</div><div style="font:500 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#646366;margin-top:5px">{{ sel.country }} · Live reading</div></div>
-          <span style="display:inline-flex;align-items:center;gap:6px;font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#164B3E;padding:6px 8px;background:#EAF5EF;border-radius:6px;white-space:nowrap"><i style="width:6px;height:6px;border-radius:50%;background:#164B3E;display:block"></i>{{ sel.updated }}</span>
+          <div><div style="font:600 20px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em">{{ sel.name }}</div><div style="font:500 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#646366;margin-top:5px">{{ sel.sub }}</div></div>
+          <span style="display:inline-flex;align-items:center;gap:6px;font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:{{ sel.stFg }};padding:6px 8px;background:{{ sel.stBg }};border-radius:6px;white-space:nowrap"><i style="width:6px;height:6px;border-radius:50%;background:{{ sel.stFg }};display:block"></i>{{ sel.pill }}</span>
         </div>
         <sc-if value="{{ sel.has }}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;align-items:baseline;gap:8px;margin:18px 0 10px"><span style="font:600 52px/.95 Inter,system-ui,sans-serif;letter-spacing:-.035em">{{ sel.value }}</span><span style="font:500 13px/1.3 Inter,system-ui,sans-serif;color:#424143;white-space:nowrap">{{ sel.unit }}<br><span style="color:#646366">{{ sel.metric }}</span></span></div>
@@ -126,14 +127,14 @@ html{transition:filter .3s}
           <div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px solid #EBEBEB;font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:#424143;white-space:nowrap"><span>{{ sel.secondary }}</span><span>{{ sel.sensors }}</span></div>
         </sc-if>
         <sc-if value="{{ sel.none }}" hint-placeholder-val="{{ false }}">
-          <p style="margin:16px 0 0;font:400 14px/1.6 Inter,system-ui,sans-serif;color:#424143">No {{ typeName }} sensors in {{ sel.name }} yet. Host one and put your street on the map.</p>
+          <p style="margin:16px 0 0;font:400 14px/1.6 Inter,system-ui,sans-serif;color:#424143">{{ sel.noneText }}</p>
         </sc-if>
         <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px">
           <span onClick="{{ openSelCity }}" style="display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;background:#1A995B;color:#FFFFFF;border-radius:8px;cursor:pointer;white-space:nowrap" style-hover="opacity:.82">Open city page<i class="ph ph-arrow-right" style="font-size:14px"></i></span>
           <span onClick="{{ nav.explore }}" style="font:500 12.5px/1.5 Inter,system-ui,sans-serif;color:#1A995B;letter-spacing:.03em;cursor:pointer;white-space:nowrap" style-hover="opacity:.7">Explore the data →</span>
         </div>
       </div>
-      <p style="margin:auto 0 0;font:400 11px/1.5 Inter,system-ui,sans-serif;color:#8F8E91">Prototype · illustrative data</p>
+      <p style="margin:auto 0 0;font:400 11px/1.5 Inter,system-ui,sans-serif;color:#8F8E91">{{ sourceNote }}</p>
     </div>
 
     <div style="flex:1 1 520px;min-height:560px;position:relative;background:#EFEFEF">
@@ -148,7 +149,7 @@ html{transition:filter .3s}
 
   <section style="padding:44px max(24px,calc((100% - 1280px)/2)) 52px">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:22px">
-      <p style="margin:0;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">{{ typeName }} right now</p>
+      <p style="margin:0;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">{{ typeName }} {{ nowLabel }}</p>
       <span onClick="{{ nav.explore }}" style="font:500 12.5px/1.5 Inter,system-ui,sans-serif;color:#1A995B;letter-spacing:.03em;cursor:pointer;white-space:nowrap" style-hover="opacity:.7">All {{ typeCities }} cities on the map →</span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1px;border-radius:8px;overflow:hidden">
@@ -191,11 +192,14 @@ html{transition:filter .3s}
     <p style="margin:0 0 28px;max-width:62ch;font:400 16px/1.6 Inter,system-ui,sans-serif;color:#424143">Rush hours leave fingerprints. PM2.5 climbs with the morning commute, eases at midday, and peaks again as the city drives home.</p>
     <div style="border:1px solid #DADADA;border-radius:8px;padding:22px 22px 16px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:22px"><div><div style="font:600 15px/1.3 Inter,system-ui,sans-serif">{{ day.title }}</div><div style="font:400 12px/1.5 Inter,system-ui,sans-serif;color:#646366;margin-top:2px">{{ day.sub }}</div></div><div style="display:flex;flex-wrap:wrap;gap:6px 14px"><sc-for list="{{ day.keys }}" as="k" hint-placeholder-count="4"><span style="display:inline-flex;align-items:center;gap:6px;font:400 11.5px/1 Inter,system-ui,sans-serif;color:#424143"><i style="width:10px;height:10px;border-radius:3px;background:{{ k.bg }};display:block"></i>{{ k.label }}</span></sc-for></div></div>
+      <sc-if value="{{ day.has }}" hint-placeholder-val="{{ true }}">
       <div style="position:relative;height:240px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid #DADADA">
         <sc-for list="{{ day.bars }}" as="b" hint-placeholder-count="24"><div title="{{ b.title }}" style="flex:1;min-width:0;height:{{ b.h }}%;background:{{ b.bg }};border-radius:3px 3px 0 0;transition:height .55s cubic-bezier(.2,.7,.2,1),background-color .3s"></div></sc-for>
         <div style="position:absolute;left:0;right:0;bottom:{{ day.gPos }}%;border-top:1.5px dashed #2A2A2B;pointer-events:none"><span style="position:absolute;right:0;bottom:4px;font:500 11px/1 Inter,system-ui,sans-serif;background:#FFFFFF;padding:2px 4px;border-radius:3px">{{ day.gLabel }}</span></div>
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:8px;font:400 11px/1 Inter,system-ui,sans-serif;color:#646366"><sc-for list="{{ day.xl }}" as="x" hint-placeholder-count="5"><span>{{ x }}</span></sc-for></div>
+      </sc-if>
+      <sc-if value="{{ day.none }}" hint-placeholder-val="{{ false }}"><div style="height:240px;display:flex;align-items:center;justify-content:center;background:#F3F3F3;border-radius:8px;text-align:center;padding:24px"><p style="margin:0;max-width:44ch;font:400 14px/1.6 Inter,system-ui,sans-serif;color:#424143">{{ day.noneText }}</p></div></sc-if>
     </div>
     <div style="display:flex;gap:6px;margin-top:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px">
       <sc-for list="{{ dayNav.chips }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.onClick }}" style="flex:none;position:relative;overflow:hidden;font:500 12.5px/1 Inter,system-ui,sans-serif;padding:9px 13px;border-radius:999px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;white-space:nowrap" style-hover="border-color:#2A2A2B">{{ c.label }}</button></sc-for>
@@ -258,7 +262,7 @@ html{transition:filter .3s}
     <div style="padding:24px 24px 0">
       <p style="margin:0 0 10px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#646366">Explore the data</p>
       <h1 style="margin:0;font:600 26px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#2A2A2B">{{ typeName }} across {{ typeCities }} cities</h1>
-      <p style="margin:8px 0 0;display:flex;align-items:center;gap:8px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#424143">{{ liveDot }}<span>{{ typeSensors }} sensors live · <strong style="font-weight:600;color:#2A2A2B">{{ xSum.above }}</strong> above the {{ xSum.guide }}</span></p>
+      <p style="margin:8px 0 0;display:flex;align-items:center;gap:8px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#424143">{{ liveDot }}<span>{{ sensorsLine }} · <strong style="font-weight:600;color:#2A2A2B">{{ xSum.above }}</strong> above the {{ xSum.guide }}</span></p>
     </div>
     <div role="tablist" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;padding:0 12px;border-bottom:1px solid #E6E6E6">
       <sc-for list="{{ xTabs }}" as="t" hint-placeholder-count="4"><button role="tab" onClick="{{ t.onClick }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 11px;margin-bottom:-1px;border:0;border-bottom:2px solid {{ t.bd }};background:transparent;cursor:pointer;color:{{ t.fg }};font:{{ t.fw }} 12px/1 Inter,system-ui,sans-serif" style-hover="color:#2A2A2B"><sc-if value="{{ t.eq }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;gap:.1em;width:1em;height:1em;font-size:19px"><i class="sa-anim" style="width:.1em;height:0.35em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.42s ease-in-out 0.00s 6"></i><i class="sa-anim" style="width:.1em;height:0.7em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.5s ease-in-out 0.05s 5"></i><i class="sa-anim" style="width:.1em;height:1em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.36s ease-in-out 0.10s 7"></i><i class="sa-anim" style="width:.1em;height:0.6em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.46s ease-in-out 0.15s 5"></i><i class="sa-anim" style="width:.1em;height:0.4em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.4s ease-in-out 0.20s 6"></i></span></sc-if><sc-if value="{{ t.noEq }}" hint-placeholder-val="{{ true }}"><i class="ph sa-anim {{ t.icon }}" style="display:inline-block;font-size:19px;animation:{{ t.anim }}"></i></sc-if>{{ t.name }}</button></sc-for>
@@ -298,7 +302,7 @@ html{transition:filter .3s}
     <div style="position:absolute;top:16px;right:16px;z-index:500;width:min(300px,calc(100% - 32px));background:#FFFFFF;border:1px solid #DADADA;border-radius:10px;padding:18px;box-shadow:0 16px 32px -20px rgba(0,0,0,.3)">
       <div style="display:flex;justify-content:space-between;gap:10px"><div><div style="font:600 18px/1.2 Inter,system-ui,sans-serif">{{ sel.name }}</div><div style="font:500 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#646366;margin-top:4px">{{ sel.country }}</div></div><sc-if value="{{ sel.has }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-start;font:600 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:{{ sel.band.bg }};color:{{ sel.band.fg }}">{{ sel.band.short }}</span></sc-if></div>
       <sc-if value="{{ sel.has }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;gap:6px;margin:14px 0 4px"><span style="font:600 40px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em">{{ sel.value }}</span><span style="font:400 12px/1 Inter,system-ui,sans-serif;color:#646366;white-space:nowrap">{{ sel.unit }} {{ sel.metric }}</span></div><div style="font:400 12.5px/1.5 Inter,system-ui,sans-serif;color:#424143">{{ sel.sensors }} · {{ sel.updated }}</div></sc-if>
-      <sc-if value="{{ sel.none }}" hint-placeholder-val="{{ false }}"><p style="margin:12px 0 0;font:400 13px/1.55 Inter,system-ui,sans-serif;color:#424143">No {{ typeName }} sensors here yet.</p></sc-if>
+      <sc-if value="{{ sel.none }}" hint-placeholder-val="{{ false }}"><p style="margin:12px 0 0;font:400 13px/1.55 Inter,system-ui,sans-serif;color:#424143">{{ sel.noneShort }}</p></sc-if>
       <span onClick="{{ openSelCity }}" style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;background:#1A995B;color:#FFFFFF;border-radius:8px;cursor:pointer" style-hover="opacity:.82">Open city page<i class="ph ph-arrow-right" style="font-size:14px"></i></span>
     </div>
     <div style="position:absolute;left:16px;bottom:16px;z-index:500;background:rgba(255,255,255,.96);border:1px solid #DADADA;border-radius:8px;padding:12px 14px;max-width:calc(100% - 100px)">
@@ -315,7 +319,7 @@ html{transition:filter .3s}
   <section style="padding:28px max(24px,calc((100% - 1280px)/2)) 32px;border-bottom:1px solid #EBEBEB">
     <div style="display:flex;flex-wrap:wrap;gap:8px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#646366;margin-bottom:18px"><span onClick="{{ nav.explore }}" style="cursor:pointer" style-hover="color:#2A2A2B">Explore</span><span>/</span><span>{{ sel.country }}</span><span>/</span><span style="color:#2A2A2B">{{ sel.name }}</span></div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px">
-      <div><h1 style="margin:0;font:600 clamp(40px,5vw,56px)/1.04 Inter,system-ui,sans-serif;letter-spacing:-.03em">{{ sel.name }}</h1><p style="margin:10px 0 0;font:400 16px/1.5 Inter,system-ui,sans-serif;color:#424143">{{ sel.country }} · {{ cityTotal }} sensors hosted by citizens · {{ sel.updated }}</p></div>
+      <div><h1 style="margin:0;font:600 clamp(40px,5vw,56px)/1.04 Inter,system-ui,sans-serif;letter-spacing:-.03em">{{ sel.name }}</h1><p style="margin:10px 0 0;font:400 16px/1.5 Inter,system-ui,sans-serif;color:#424143">{{ sel.country }} · {{ cityTotalLabel }} hosted by citizens · {{ sel.updated }}</p></div>
       <div style="display:flex;gap:10px"><span onClick="{{ nav.data }}" style="display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;border:1px solid #DADADA;border-radius:8px;cursor:pointer" style-hover="border-color:#2A2A2B"><i class="ph ph-download-simple" style="font-size:15px"></i>Download CSV</span><span onClick="{{ nav.explore }}" style="display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;background:#1A995B;color:#FFFFFF;border-radius:8px;cursor:pointer;white-space:nowrap" style-hover="opacity:.82"><i class="ph ph-map-trifold" style="font-size:15px"></i>See on map</span></div>
     </div>
   </section>
@@ -345,7 +349,7 @@ html{transition:filter .3s}
           </div>
           <div style="display:flex;justify-content:space-between;margin-top:8px;font:400 11px/1 Inter,system-ui,sans-serif;color:#646366"><sc-for list="{{ chart.xl }}" as="x" hint-placeholder-count="5"><span>{{ x }}</span></sc-for></div>
         </sc-if>
-        <sc-if value="{{ chart.none }}" hint-placeholder-val="{{ false }}"><div style="height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#F3F3F3;border-radius:8px;text-align:center;padding:24px"><i class="ph {{ typeIcon }}" style="font-size:30px;color:#646366"></i><p style="margin:0;max-width:40ch;font:400 14px/1.6 Inter,system-ui,sans-serif;color:#424143">No {{ typeName }} sensors in {{ sel.name }} yet. Host one and this chart starts filling in within the hour.</p><span onClick="{{ nav.host }}" style="font:500 12.5px/1.5 Inter,system-ui,sans-serif;color:#1A995B;cursor:pointer">Host a sensor →</span></div></sc-if>
+        <sc-if value="{{ chart.none }}" hint-placeholder-val="{{ false }}"><div style="height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#F3F3F3;border-radius:8px;text-align:center;padding:24px"><i class="ph {{ typeIcon }}" style="font-size:30px;color:#646366"></i><p style="margin:0;max-width:40ch;font:400 14px/1.6 Inter,system-ui,sans-serif;color:#424143">{{ chart.noneText }}</p><sc-if value="{{ chart.noneHost }}" hint-placeholder-val="{{ false }}"><span onClick="{{ nav.host }}" style="font:500 12.5px/1.5 Inter,system-ui,sans-serif;color:#1A995B;cursor:pointer">Host a sensor →</span></sc-if></div></sc-if>
       </div>
       <aside style="flex:1 1 280px;display:flex;flex-direction:column;gap:12px">
         <div style="background:#F3F3F3;border-radius:8px;padding:22px">
@@ -452,7 +456,7 @@ html{transition:filter .3s}
   <section style="padding:48px max(24px,calc((100% - 1280px)/2)) 56px">
     <div style="display:flex;flex-wrap:wrap;gap:32px 56px">
       <div style="flex:1 1 380px"><p style="margin:0 0 20px;padding-top:16px;border-top:1px solid #DADADA;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">The sensor</p><h3 style="margin:0 0 10px;font:600 24px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.015em">{{ topic.hw }}</h3><p style="margin:0;font:400 15px/1.65 Inter,system-ui,sans-serif;color:#424143">{{ topic.hwBody }}</p></div>
-      <div style="flex:1 1 380px"><p style="margin:0 0 20px;padding-top:16px;border-top:1px solid #DADADA;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">Put your street on the map</p><h3 style="margin:0 0 10px;font:600 24px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.015em">Host a {{ typeLower }} sensor</h3><p style="margin:0 0 18px;font:400 15px/1.65 Inter,system-ui,sans-serif;color:#424143">Homes, schools, clinics and newsrooms already host sensors in {{ typeCities }} cities. We help with set-up and keep the data open.</p><span onClick="{{ nav.host }}" style="font:500 12.5px/1.5 Inter,system-ui,sans-serif;color:#1A995B;letter-spacing:.03em;cursor:pointer">Get started — join the network →</span></div>
+      <div style="flex:1 1 380px"><p style="margin:0 0 20px;padding-top:16px;border-top:1px solid #DADADA;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase">Put your street on the map</p><h3 style="margin:0 0 10px;font:600 24px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.015em">Host a {{ typeLower }} sensor</h3><p style="margin:0 0 18px;font:400 15px/1.65 Inter,system-ui,sans-serif;color:#424143">{{ hostLine }} We help with set-up and keep the data open.</p><span onClick="{{ nav.host }}" style="font:500 12.5px/1.5 Inter,system-ui,sans-serif;color:#1A995B;letter-spacing:.03em;cursor:pointer">Get started — join the network →</span></div>
     </div>
   </section>
 </main>
@@ -636,7 +640,7 @@ html{transition:filter .3s}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;defaultLayer&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Air&quot;,&quot;Water&quot;,&quot;Sound&quot;,&quot;Radiation&quot;],&quot;default&quot;:&quot;Air&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;mapTiles&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Light&quot;,&quot;Street&quot;],&quot;default&quot;:&quot;Light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;headerGradient&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = { view: 'home', type: null, cityId: 'nairobi', range: '24h', q: '', xq: '', country: 'All', sent: false, faq: 0, storyTag: 'All', site: 'Home', measure: { air: true }, theme: (() => { try { return localStorage.getItem('sa-theme') || 'light'; } catch (e) { return 'light'; } })() };
+  state = { view: 'home', type: null, cityId: 'nairobi', range: '24h', q: '', xq: '', country: 'All', sent: false, faq: 0, storyTag: 'All', site: 'Home', measure: { air: true }, live: null, liveState: 'loading', liveAt: 0, theme: (() => { try { return localStorage.getItem('sa-theme') || 'light'; } catch (e) { return 'light'; } })() };
   mapRef = React.createRef();
 
   PAL = [
@@ -678,24 +682,54 @@ class Component extends DCLogic {
   };
   ORDER = ['air', 'water', 'sound', 'radiation'];
 
-  CITIES = [
-    ['nairobi', 'Nairobi', 'Kenya', 'NBO', -1.286, 36.817, 38.4, 3.2, 68, 0.14, 42, ['Kibera', 'Mathare', 'Westlands', 'Kilimani', 'Eastleigh', 'Industrial Area']],
-    ['nakuru', 'Nakuru', 'Kenya', 'NAK', -0.303, 36.08, 29.1, 4.8, 61, null, 14, ['Kaptembwo', 'Section 58', 'Milimani', 'Lanet']],
-    ['mombasa', 'Mombasa', 'Kenya', 'MBA', -4.043, 39.668, 21.7, 6.1, 64, 0.11, 12, ['Likoni', 'Nyali', 'Kisauni', 'Changamwe']],
-    ['kisumu', 'Kisumu', 'Kenya', 'KIS', -0.092, 34.768, 24.3, 12.4, null, null, 9, ['Nyalenda', 'Manyatta', 'Milimani', 'Kondele']],
-    ['eldoret', 'Eldoret', 'Kenya', 'EDL', 0.514, 35.27, 16.2, null, null, null, 6, ['Langas', 'Huruma', 'Elgon View']],
-    ['lagos', 'Lagos', 'Nigeria', 'LOS', 6.524, 3.379, 52.6, 8.9, 74, 0.12, 31, ['Ikeja', 'Yaba', 'Surulere', 'Lekki', 'Apapa']],
-    ['abuja', 'Abuja', 'Nigeria', 'ABV', 9.076, 7.399, 33.8, null, 66, 0.16, 15, ['Garki', 'Wuse', 'Maitama', 'Dutse']],
-    ['portharcourt', 'Port Harcourt', 'Nigeria', 'PHC', 4.815, 7.049, 61.2, 18.3, null, null, 11, ['Rumuola', 'Diobu', 'Trans-Amadi', 'GRA']],
-    ['kano', 'Kano', 'Nigeria', 'KAN', 12.002, 8.592, 78.4, null, 63, null, 8, ['Sabon Gari', 'Fagge', 'Nassarawa']],
-    ['dar', 'Dar es Salaam', 'Tanzania', 'DAR', -6.792, 39.208, 27.5, 5.4, 69, null, 18, ['Kariakoo', 'Mikocheni', 'Ubungo', 'Temeke']],
-    ['arusha', 'Arusha', 'Tanzania', 'ARK', -3.387, 36.683, 14.9, null, null, null, 5, ['Kaloleni', 'Sekei', 'Njiro']],
-    ['kampala', 'Kampala', 'Uganda', 'KLA', 0.347, 32.582, 47.1, null, 71, null, 16, ['Nakawa', 'Kawempe', 'Rubaga', 'Makindye']],
-    ['jinja', 'Jinja', 'Uganda', 'JIN', 0.424, 33.204, 19.8, 2.1, null, null, 4, ['Walukuba', 'Mpumudde', 'Masese']],
-    ['addis', 'Addis Ababa', 'Ethiopia', 'ADD', 9.03, 38.74, 31.0, null, 65, 0.21, 10, ['Bole', 'Arada', 'Kirkos', 'Yeka']],
-    ['johannesburg', 'Johannesburg', 'South Africa', 'JNB', -26.204, 28.047, 26.4, null, null, 0.18, 13, ['Soweto', 'Braamfontein', 'Alexandra', 'Sandton']],
-    ['capetown', 'Cape Town', 'South Africa', 'CPT', -33.925, 18.424, 11.3, 0.8, 58, null, 9, ['Khayelitsha', 'Woodstock', 'Bellville', 'Sea Point']]
-  ].map(a => ({ id: a[0], name: a[1], country: a[2], code: a[3], lat: a[4], lng: a[5], v: { air: a[6], water: a[7], sound: a[8], radiation: a[9] }, n: a[10], hoods: a[11] }));
+  // Readings come from data/live.json, which the Pages workflow fetches from the
+  // sensors.AFRICA Grafana every hour (.github/scripts/grafana-data.mjs).
+  get CITIES() { return this.state.live ? this.state.live.cities : []; }
+
+  DATA_URL = 'data/live.json';
+  ONLINE_HOURS = 24;
+  STALE_HOURS = 3; // the file is refreshed hourly; older than this means the refresh has stopped
+  TZ = { Kenya: 'Africa/Nairobi', Nigeria: 'Africa/Lagos', Ghana: 'Africa/Accra', Zambia: 'Africa/Lusaka', Tanzania: 'Africa/Dar_es_Salaam', Uganda: 'Africa/Kampala', Ethiopia: 'Africa/Addis_Ababa', 'South Africa': 'Africa/Johannesburg', Malawi: 'Africa/Blantyre', Rwanda: 'Africa/Kigali', Zimbabwe: 'Africa/Harare', Mozambique: 'Africa/Maputo', Senegal: 'Africa/Dakar', Cameroon: 'Africa/Douala', Morocco: 'Africa/Casablanca', Egypt: 'Africa/Cairo' };
+
+  loadLive() {
+    fetch(this.DATA_URL, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(this.DATA_URL + ' answered ' + r.status); return r.json(); })
+      .then(d => this.setState({ live: this.buildLive(d), liveState: 'ok', liveAt: Date.now() }))
+      .catch(e => { console.warn('sensors.AFRICA readings:', e); this.setState(st => ({ liveState: st.live ? 'ok' : 'error' })); });
+  }
+
+  buildLive(d) {
+    const now = Date.now();
+    const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+    const cities = (d.cities || []).map(c => {
+      const nodes = c.nodes.map(n => ({ id: n.id, hood: n.location, lat: n.lat, lng: n.lng, v: n.p2, pm10: n.p1, at: n.lastSeen, online: now - n.lastSeen < this.ONLINE_HOURS * 3600e3 }));
+      const online = nodes.some(x => x.online), lastAt = c.lastSeen;
+      // A city's value: its online nodes if any, else the readings from its last day of data.
+      const pool = nodes.filter(x => online ? x.online : lastAt - x.at < 864e5);
+      return { id: c.id, name: c.name, country: c.country, code: c.id.slice(0, 3).toUpperCase(), lat: c.lat, lng: c.lng, tz: this.TZ[c.country] || null,
+        v: { air: mean(pool.map(x => x.v)), water: null, sound: null, radiation: null }, pm10: mean(pool.map(x => x.pm10).filter(x => x != null)),
+        n: nodes.length, nodes, hourly: c.hourly || [], lastAt, online, live: true };
+    });
+    return { cities, at: Date.parse(d.generatedAt) || 0, lastAt: cities.reduce((a, c) => Math.max(a, c.lastAt), 0), online: cities.filter(c => c.online).length };
+  }
+
+  // Stands in for a city while readings load, or if they can't be loaded.
+  emptyCity() {
+    return { id: '', name: this.state.liveState === 'error' ? 'No readings' : 'Loading…', country: '', code: '', lat: 2, lng: 22, tz: null,
+      v: { air: null, water: null, sound: null, radiation: null }, pm10: null, n: 0, nodes: [], hourly: [], lastAt: 0, online: false, live: true };
+  }
+
+  ago(t) {
+    if (!t) return 'never';
+    const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (m < 60) return m + ' min ago';
+    const h = Math.round(m / 60); if (h < 48) return h + ' h ago';
+    const d = Math.round(h / 24); if (d < 14) return d + ' days ago';
+    if (d < 60) return Math.round(d / 7) + ' weeks ago';
+    return 'on ' + new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  stale(c) { return !!c.live && !c.online; }
+  sensorsLabel(c, t) { const n = this.sensorCount(c, t); return n + (n === 1 ? ' sensor' : ' sensors'); }
 
   STORIES = [
     { id: 'nakuru', img: 'https://images.unsplash.com/photo-1664181220898-ad6a29e87525?w=1200&q=70&auto=format&fit=crop', credit: 'Michael Njoroge', creditHref: 'https://unsplash.com/photos/bHOOp42Od3o', tag: 'Air', date: '4 July 2025', title: 'A breath of data: how Nakuru is tackling its air pollution problem', dek: 'A blend of low-cost sensors, citizen science and AI is giving Nakuru the tools to fight a growing urban air pollution crisis.', ph: 'Photo — Nakuru air-pollution story (to be supplied)', href: 'https://medium.com/@sensors.AFRICA' },
@@ -704,7 +738,7 @@ class Component extends DCLogic {
   ];
 
   applyTheme() { document.documentElement.setAttribute('data-theme', this.state.theme); }
-  componentDidMount() { this._pv = this.state.view; this._pc = this.state.cityId; this._pt = this.state.theme; this.applyTheme(); this.syncMap(); this._dayTimer = setInterval(() => { if (!this._dayHold && this.state.view === 'home' && !document.hidden && this._dayNext) this._dayNext(); }, 6000); }
+  componentDidMount() { this._pv = this.state.view; this._pc = this.state.cityId; this._pt = this.state.theme; this.applyTheme(); this.syncMap(); this.loadLive(); this._liveTimer = setInterval(() => this.loadLive(), 15 * 60 * 1000); this._dayTimer = setInterval(() => { if (!this._dayHold && this.state.view === 'home' && !document.hidden && this._dayNext) this._dayNext(); }, 6000); }
   componentDidUpdate() {
     const s = this.state;
     if (this._pv !== s.view || (s.view === 'city' && this._pc !== s.cityId)) window.scrollTo(0, 0);
@@ -712,72 +746,68 @@ class Component extends DCLogic {
     this._pv = s.view; this._pc = s.cityId; this._pt = s.theme;
     this.syncMap();
   }
-  componentWillUnmount() { clearInterval(this._dayTimer); document.documentElement.removeAttribute('data-theme'); clearTimeout(this._t); this.destroyMap(); }
+  componentWillUnmount() { clearInterval(this._dayTimer); clearInterval(this._liveTimer); document.documentElement.removeAttribute('data-theme'); clearTimeout(this._t); this.destroyMap(); }
 
   typeId() { return this.state.type || ({ Air: 'air', Water: 'water', Sound: 'sound', Radiation: 'radiation' })[this.props.defaultLayer] || 'air'; }
-  sensorCount(c, t) { if (c.v[t] == null) return 0; return t === 'air' ? c.n : t === 'water' ? Math.ceil(c.n / 4) : t === 'sound' ? Math.ceil(c.n / 3) : Math.ceil(c.n / 6); }
-  rng(s) { let h = 1779033703; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; }
+  sensorCount(c, t) { return c.v[t] == null ? 0 : t === 'air' ? c.nodes.length : 0; }
   band(t, v) { const T = this.TYPES[t]; const b = T.bands.find(b => v <= b[0]) || T.bands[T.bands.length - 1]; const p = this.PAL[b[3]]; return { label: b[1], short: b[2], def: b[4], bg: p.bg, fg: p.fg, ink: p.ink, idx: T.bands.indexOf(b) }; }
   fmt(t, v) { const d = this.TYPES[t].dp; return v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  updated(c) { return ((c.n * 7) % 9 + 1) + ' min ago'; }
+  updated(c) { return this.ago(c.lastAt); }
+  statusText(c) { return (this.stale(c) ? 'Last reading ' : 'Updated ') + this.updated(c); }
 
+  // The last 24 hours of hourly PM2.5 means, one slot per hour, null where no node reported.
+  // Only air has hourly data, and only for the 24-hour range.
   series(c, t, range) {
-    const base = c.v[t]; if (base == null) return [];
-    const n = range === '24h' ? 24 : range === '7d' ? 28 : 30;
-    const r = this.rng(c.id + t + range);
-    const g = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
-    const out = [];
-    for (let i = 0; i < n; i++) {
-      const h = range === '24h' ? i : range === '7d' ? (i % 4) * 6 + 3 : null;
-      let d = 1;
-      if (h != null && t === 'air') d = 0.62 + 0.55 * g(h, 8, 1.8) + 0.75 * g(h, 19, 2) - 0.12 * g(h, 13, 3);
-      if (h != null && t === 'sound') d = 0.82 + 0.2 * g(h, 10, 4) + 0.16 * g(h, 18, 3) - 0.14 * g(h, 2, 3);
-      if (h != null && t === 'water') d = 0.9 + 0.2 * g(h, 15, 5);
-      const noise = 1 + (r() - 0.5) * (t === 'radiation' ? 0.22 : 0.28);
-      const long = range === '30d' ? 1 + 0.22 * Math.sin(i / 4.3) : 1;
-      out.push(base * d * noise * long);
-    }
-    if (range === '24h') { const k = base / out[out.length - 1]; return out.map((v, i) => i === out.length - 1 ? base : v * (0.85 + 0.15 * k)); }
-    return out;
+    const lv = this.state.live;
+    if (t !== 'air' || range !== '24h' || !lv || !c.hourly || !c.hourly.length) return [];
+    const end = Math.floor(lv.at / 36e5) * 36e5, by = {};
+    c.hourly.forEach(h => { by[h.t] = h; });
+    const out = Array.from({ length: 24 }, (_, i) => { const at = end - (23 - i) * 36e5, h = by[at]; return { at, v: h ? h.p2 : null, n: h ? h.nodes : 0 }; });
+    return out.some(p => p.v != null) ? out : [];
+  }
+  hourLabel(c, at) {
+    const d = new Date(at);
+    try { return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: c.tz || 'UTC' }) + (c.tz ? '' : ' UTC'); }
+    catch (e) { return d.toISOString().slice(11, 16) + ' UTC'; }
   }
 
-  sensors(c, t) {
-    const n = this.sensorCount(c, t); if (!n) return [];
-    const r = this.rng(c.id + t + 's');
-    return Array.from({ length: n }, (_, i) => {
-      const v = c.v[t] * (0.7 + r() * 0.6);
-      return { id: 'SA-' + c.code + '-' + String(i * 3 + 11).padStart(3, '0'), hood: c.hoods[i % c.hoods.length], v, lat: c.lat + (r() - 0.5) * 0.12, lng: c.lng + (r() - 0.5) * 0.12, online: r() > 0.1 };
-    });
-  }
+  sensors(c, t) { return t === 'air' ? c.nodes.filter(x => x.v != null) : []; }
 
   chartModel(c, t, range, hb) {
-    const T = this.TYPES[t]; const vals = this.series(c, t, range);
-    if (!vals.length) return { has: false, none: true, bars: [], xl: [], title: T.metric + ' in ' + c.name, sub: '' };
+    const T = this.TYPES[t], s = this.state, pts = this.series(c, t, range), vals = pts.filter(p => p.v != null).map(p => p.v);
+    if (!vals.length) {
+      const noneText = !s.live ? (s.liveState === 'error' ? 'Readings could not be loaded.' : 'Loading readings…')
+        : c.v[t] == null ? 'No ' + T.name + ' sensors in ' + c.name + ' yet. Host one and this chart starts filling in within the hour.'
+        : range !== '24h' ? '7-day and 30-day history isn’t available yet. The 24-hour view shows hourly readings.'
+        : 'No readings from ' + c.name + ' in the last 24 hours. Its sensors last reported ' + this.ago(c.lastAt) + '.';
+      return { has: false, none: true, noneText, noneHost: !!s.live && c.v[t] == null, bars: [], xl: [], keys: [], title: s.live ? T.metric + ' in ' + c.name : T.metric + ' by the hour', sub: '' };
+    }
     const max = Math.max(...vals, T.guide) * 1.15;
-    const peakI = vals.indexOf(Math.max(...vals));
-    const lbl = i => range === '24h' ? String(i).padStart(2, '0') + ':00' : range === '7d' ? 'Day ' + (Math.floor(i / 4) + 1) : 'Day ' + (i + 1);
-    const xl = range === '24h' ? ['00:00', '06:00', '12:00', '18:00', '23:00'] : range === '7d' ? ['7 days ago', '', 'Midweek', '', 'Today'] : ['30 days ago', '', '15 days ago', '', 'Today'];
-    const span = range === '24h' ? 'over 24 hours' : range === '7d' ? 'over 7 days, 6-hourly means' : 'over 30 days, daily means';
+    const peak = pts.reduce((a, p) => p.v != null && (!a || p.v > a.v) ? p : a, null);
+    const lbl = p => this.hourLabel(c, p.at);
     const seen = {}; const keys = [];
     vals.forEach(v => { const b = this.band(t, v); if (!seen[b.label]) { seen[b.label] = 1; keys.push({ bg: b.bg, label: b.short, idx: b.idx }); } });
     keys.sort((a, b) => a.idx - b.idx);
+    const n = pts.length, any = hb != null && hb < n;
     return {
-      has: true, none: false, keys,
-      title: T.metric + ' ' + span + ' — ' + c.name,
-      sub: T.unit + ' · illustrative data · peak ' + this.fmt(t, vals[peakI]) + ' at ' + lbl(peakI),
-      bars: vals.map((v, i) => { const b = this.band(t, v); const n = vals.length, on = hb === i, any = hb != null && hb < n;
-        return { h: (v / max * 100).toFixed(2), bg: b.bg, title: lbl(i) + ': ' + this.fmt(t, v) + ' ' + T.unit + ' (' + b.short + ')',
-          on, op: any && !on ? 0.4 : 1, ol: on ? '1.5px solid #2A2A2B' : 'none',
-          time: lbl(i), val: this.fmt(t, v) + ' ' + T.unit, band: b.short,
+      has: true, none: false, noneText: '', noneHost: false, keys,
+      title: T.metric + ' over the last 24 hours — ' + c.name,
+      sub: T.unit + ' · hourly means' + (c.tz ? ', local time' : '') + ' · peak ' + this.fmt(t, peak.v) + ' at ' + lbl(peak),
+      bars: pts.map((p, i) => { const on = hb === i, b = p.v != null ? this.band(t, p.v) : null;
+        return { h: b ? (p.v / max * 100).toFixed(2) : '0', bg: b ? b.bg : 'transparent', title: lbl(p) + ': ' + (b ? this.fmt(t, p.v) + ' ' + T.unit + ' (' + b.short + ')' : 'no reading'),
+          on, op: any && !on ? 0.4 : 1, ol: on && b ? '1.5px solid #2A2A2B' : 'none',
+          time: lbl(p), val: b ? this.fmt(t, p.v) + ' ' + T.unit : 'No reading', band: b ? b.short + ' · ' + p.n + (p.n === 1 ? ' sensor' : ' sensors') : '',
           tl: i < 3 ? '0' : i > n - 4 ? '100%' : '50%', tx: i < 3 ? '0' : i > n - 4 ? '-100%' : '-50%',
           enter: () => this.setState({ hb: i }), leave: () => this.setState({ hb: null }) }; }),
-      gPos: (T.guide / max * 100).toFixed(2), gLabel: T.guideLabel, xl
+      gPos: (T.guide / max * 100).toFixed(2), gLabel: T.guideLabel, xl: [0, 6, 12, 18, 23].map(i => lbl(pts[i]))
     };
   }
 
   spark(c, t) {
-    const v = this.series(c, t, '24h'); const mn = Math.min(...v), mx = Math.max(...v), sp = mx - mn || 1;
-    return v.map((x, i) => (i * 96 / 23).toFixed(1) + ',' + (28 - (x - mn) / sp * 26).toFixed(1)).join(' ');
+    const pts = this.series(c, t, '24h').map((p, i) => [i, p.v]).filter(p => p[1] != null);
+    if (pts.length < 2) return '';
+    const v = pts.map(p => p[1]), mn = Math.min(...v), mx = Math.max(...v), sp = mx - mn || 1;
+    return pts.map(([i, x]) => (i * 96 / 23).toFixed(1) + ',' + (28 - (x - mn) / sp * 26).toFixed(1)).join(' ');
   }
 
   go(view, extra) { return () => this.setState(Object.assign({ view, q: '' }, extra || {})); }
@@ -833,7 +863,7 @@ class Component extends DCLogic {
       setTimeout(() => this.map && this.map.invalidateSize(), 250);
     }
     if (this._tileUrl !== tileUrl) { this._tileUrl = tileUrl; this.tiles.setUrl(tileUrl); if (street) this.labels.remove(); else this.labels.addTo(this.map); }
-    const sig = this.typeId() + '|' + this.state.cityId;
+    const sig = this.typeId() + '|' + this.state.cityId + '|' + this.state.liveAt;
     if (sig !== this._sig) { this._sig = sig; this.drawMarkers(); }
   }
   sensorPopup(c, s, t) {
@@ -843,7 +873,7 @@ class Component extends DCLogic {
       '<div style="font:600 16px/1.2 Inter,system-ui,sans-serif;color:#2A2A2B;letter-spacing:-.01em">' + s.hood + '</div>' +
       '<div style="display:flex;align-items:baseline;gap:6px"><span style="font:600 30px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#2A2A2B">' + this.fmt(t, s.v) + '</span><span>' + T.unit + ' · ' + T.metric + '</span></div>' +
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:' + b.bg + ';color:' + b.fg + '">' + b.short + '</span>' +
-      '<span style="display:inline-flex;align-items:center;gap:5px;color:' + (s.online ? '#164B3E' : '#646366') + '"><i style="width:6px;height:6px;border-radius:50%;display:block;background:' + (s.online ? '#1A995B' : '#A3A2A5') + '"></i>' + (s.online ? 'Online · ' + this.updated(c) : 'Offline for 2 h') + '</span></div>' +
+      '<span style="display:inline-flex;align-items:center;gap:5px;color:' + (s.online ? '#164B3E' : '#646366') + '"><i style="width:6px;height:6px;border-radius:50%;display:block;background:' + (s.online ? '#1A995B' : '#A3A2A5') + '"></i>' + (s.online ? 'Online · ' + this.ago(s.at) : 'Offline · last reading ' + this.ago(s.at)) + '</span></div>' +
       '<div style="padding-top:8px;border-top:1px solid #EBEBEB"><a href="#" style="font-weight:500;color:#1A995B">Open ' + c.name + ' city page →</a></div></div>';
     d.querySelector('a').addEventListener('click', e => { e.preventDefault(); this.openCity(c.id); });
     return d;
@@ -877,18 +907,18 @@ class Component extends DCLogic {
     }));
     this.CITIES.forEach(c => {
       const v = c.v[t]; if (v == null) return;
-      const b = this.band(t, v), on = c.id === this.state.cityId;
+      const b = this.band(t, v), on = c.id === this.state.cityId, off = this.stale(c), fill = off ? '#A3A2A5' : b.bg;
       if (!on && !lvl) {
-        batch.push(L.marker([c.lat, c.lng], { icon: this.dotIcon(b.bg, 8), val: v, kind: 'city' })
-          .bindTooltip(c.name + ' · ' + this.fmt(t, v) + ' ' + T.unit, { direction: 'top', offset: [0, -8] })
+        batch.push(L.marker([c.lat, c.lng], { icon: this.dotIcon(fill, 8), val: v, online: !off, kind: 'city' })
+          .bindTooltip(c.name + ' · ' + this.fmt(t, v) + ' ' + T.unit + (off ? ' · last reading ' + this.updated(c) : ''), { direction: 'top', offset: [0, -8] })
           .on('click', () => this.selectCity(c.id, true)));
         return;
       }
       const ink = on ? '#2A2A2B' : '#8F8E91';
       const html = '<div style="position:absolute;left:0;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center"><div style="display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 4px;border-radius:999px;white-space:nowrap;font:600 12px/1 Inter,system-ui,sans-serif;cursor:pointer;' +
         (on ? 'background:#2A2A2B;color:#fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)' : 'background:#fff;color:#2A2A2B;box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 1px rgba(42,42,43,.14)') +
-        '"><i style="width:16px;height:16px;border-radius:50%;background:' + b.bg + ';display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)"></i>' + (on || lvl === 2 ? c.name + ' · ' : '') + this.fmt(t, v) + (lvl === 2 ? ' avg' : '') + '</div>' + (lvl ? '<i style="height:24px;display:block;pointer-events:none"></i>' : '<i style="width:2px;height:16px;background:' + ink + ';display:block;pointer-events:none"></i><i style="width:8px;height:8px;margin-bottom:-4px;border-radius:50%;background:' + ink + ';box-shadow:0 0 0 2px #fff;display:block;pointer-events:none"></i>') + '</div>';
-      const pm = L.marker([c.lat, c.lng], { icon: L.divIcon({ className: '', html, iconSize: [0, 0] }), zIndexOffset: lvl ? (on ? -500 : -1000) : 1000, keyboard: true, title: c.name, val: v, kind: 'city', sel: on, name: c.name })
+        '"><i style="width:16px;height:16px;border-radius:50%;background:' + fill + ';display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)"></i>' + (on || lvl === 2 ? c.name + ' · ' : '') + this.fmt(t, v) + (lvl === 2 ? ' avg' : '') + '</div>' + (lvl ? '<i style="height:24px;display:block;pointer-events:none"></i>' : '<i style="width:2px;height:16px;background:' + ink + ';display:block;pointer-events:none"></i><i style="width:8px;height:8px;margin-bottom:-4px;border-radius:50%;background:' + ink + ';box-shadow:0 0 0 2px #fff;display:block;pointer-events:none"></i>') + '</div>';
+      const pm = L.marker([c.lat, c.lng], { icon: L.divIcon({ className: '', html, iconSize: [0, 0] }), zIndexOffset: lvl ? (on ? -500 : -1000) : 1000, keyboard: true, title: c.name, val: v, online: !off, kind: 'city', sel: on, name: c.name })
         .on('click', () => lvl === 2 ? this.openCity(c.id) : this.selectCity(c.id, true));
       if (lvl) pm.addTo(this.layer); else batch.push(pm);
     });
@@ -897,7 +927,8 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state, t = this.typeId(), T = this.TYPES[t];
-    const city = this.CITIES.find(c => c.id === s.cityId) || this.CITIES[0];
+    const city = this.CITIES.find(c => c.id === s.cityId) || this.CITIES[0] || this.emptyCity();
+    const ready = !!s.live, failed = !ready && s.liveState === 'error';
     const withT = this.CITIES.filter(c => c.v[t] != null);
     const sensorsTotal = withT.reduce((a, c) => a + this.sensorCount(c, t), 0);
     const cityRow = (c) => { const v = c.v[t]; const b = this.band(t, v); return { id: c.id, name: c.name, country: c.country, value: this.fmt(t, v), unit: T.unit, band: b, raw: v }; };
@@ -911,8 +942,12 @@ class Component extends DCLogic {
     const sel = {
       name: city.name, country: city.country, has, none: !has, value: has ? this.fmt(t, cv) : '', unit: T.unit, metric: T.metric, band: b, pos,
       scale: T.bands.map(x => ({ bg: this.PAL[x[3]].bg })), lo: T.bands[0][1], hi: T.bands[T.bands.length - 1][1],
-      secondary: t === 'air' && has ? 'PM10 ' + this.fmt('air', cv * 1.33) + ' µg/m³' : T.metric + ' · ' + T.unit,
-      sensors: this.sensorCount(city, t) + ' sensors', updated: 'Updated ' + this.updated(city),
+      secondary: t === 'air' && has && city.pm10 != null ? 'PM10 ' + this.fmt('air', city.pm10) + ' µg/m³' : T.metric + ' · ' + T.unit,
+      sensors: this.sensorsLabel(city, t), updated: this.statusText(city),
+      sub: ready ? city.country + ' · ' + (this.stale(city) ? 'Last reading' : 'Live reading') : '',
+      pill: !ready ? (failed ? 'Unavailable' : 'Loading') : this.stale(city) ? this.updated(city) : this.statusText(city), stFg: ready && !this.stale(city) ? '#164B3E' : '#646366', stBg: ready && !this.stale(city) ? '#EAF5EF' : '#F3F3F3',
+      noneText: !ready ? (failed ? 'Readings could not be loaded. Please try again in a few minutes.' : 'Loading the latest readings…') : 'No ' + T.name + ' sensors in ' + city.name + ' yet. Host one and put your street on the map.',
+      noneShort: !ready ? (failed ? 'Readings could not be loaded.' : 'Loading readings…') : 'No ' + T.name + ' sensors here yet.',
       vsGuide: has ? (ratio >= 1.05 ? 'This is ' + ratio.toFixed(1) + '× the ' + T.guideLabel + '.' : 'This is within the ' + T.guideLabel + '.') : ''
     };
 
@@ -921,15 +956,16 @@ class Component extends DCLogic {
     const qq = s.q.trim().toLowerCase();
     const results = qq ? this.CITIES.filter(c => (c.name + ' ' + c.country).toLowerCase().includes(qq)).slice(0, 6).map(c => ({ name: c.name, country: c.country, reading: c.v[t] != null ? this.fmt(t, c.v[t]) + ' ' + T.unit : 'No ' + T.name.toLowerCase() + ' sensors', onClick: () => this.selectCity(c.id, true) })) : [];
 
-    const tiles = withT.slice().sort((a, c) => c.n - a.n).slice(0, 8).map(c => Object.assign(cityRow(c), { spark: this.spark(c, t), meta: this.sensorCount(c, t) + ' sensors · ' + this.updated(c), onClick: () => this.openCity(c.id) }));
+    const tiles = withT.slice().sort((a, c) => c.n - a.n).slice(0, 8).map(c => Object.assign(cityRow(c), { spark: this.spark(c, t), meta: this.sensorsLabel(c, t) + ' · ' + (this.stale(c) ? 'last reading ' : 'updated ') + this.updated(c), onClick: () => this.openCity(c.id) }));
 
     const streams = this.ORDER.map(id => { const X = this.TYPES[id]; const cs = this.CITIES.filter(c => c.v[id] != null); return { name: X.name, icon: X.icon, color: X.color, desc: X.desc, cities: cs.length, sensors: cs.reduce((a, c) => a + this.sensorCount(c, id), 0), onClick: () => this.setState({ view: 'topic', type: id }) }; });
 
-    const airCities = this.CITIES.filter(c => c.v.air != null);
+    // "A day in the air" cycles through the cities with hourly readings in the last 24 hours.
+    const airCities = this.CITIES.filter(c => this.series(c, 'air', '24h').length);
     let di = airCities.findIndex(c => c.id === (s.dayId || city.id)); if (di < 0) di = 0;
-    const dayC = airCities[di];
-    const goDay = k => this.setState({ dayId: airCities[(k + airCities.length) % airCities.length].id });
-    const dayNav = { pos: (di + 1) + ' / ' + airCities.length, prev: () => goDay(di - 1), next: () => goDay(di + 1),
+    const dayC = airCities[di] || city;
+    const goDay = k => { if (airCities.length) this.setState({ dayId: airCities[(k + airCities.length) % airCities.length].id }); };
+    const dayNav = { pos: airCities.length ? (di + 1) + ' / ' + airCities.length : '', prev: () => goDay(di - 1), next: () => goDay(di + 1),
       pause: () => { this._dayHold = true; }, resume: () => { this._dayHold = false; },
       chips: airCities.map((c, i) => { const on = i === di; return { label: c.name, bd: on ? '#2A2A2B' : '#DADADA', bg: on ? '#2A2A2B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#424143', onClick: () => goDay(i) }; }) };
     this._dayNext = dayNav.next;
@@ -953,7 +989,7 @@ class Component extends DCLogic {
     const cityTypes = this.ORDER.map(id => { const X = this.TYPES[id]; const v = city.v[id]; const on = id === t; const bb = v != null ? this.band(id, v) : null;
       return { name: X.name, icon: X.icon, value: v != null ? this.fmt(id, v) : '—', unit: v != null ? X.unit : 'No sensor yet', chip: bb ? bb.short : 'Not covered', chipBg: bb ? bb.bg : '#F3F3F3', chipFg: bb ? bb.fg : '#646366', bd: on ? '#2A2A2B' : '#E6E6E6', bw: on ? '2px' : '1px', op: v != null ? 1 : 0.7, onClick: () => this.setType(id) }; });
     const ranges = ['24h', '7d', '30d'].map(r => { const on = r === s.range; return { label: r === '24h' ? '24 hours' : r === '7d' ? '7 days' : '30 days', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2A2A2B' : '#424143', sh: on ? '0 1px 2px rgba(0,0,0,.08)' : 'none', onClick: () => this.setState({ range: r }) }; });
-    const sensorRows = this.sensors(city, t).slice(0, 10).map(x => ({ id: x.id, hood: x.hood, value: this.fmt(t, x.v), band: this.band(t, x.v), status: x.online ? 'Online' : 'Offline · 2 h', stFg: x.online ? '#164B3E' : '#646366' }));
+    const sensorRows = this.sensors(city, t).slice(0, 10).map(x => ({ id: x.id, hood: x.hood, value: this.fmt(t, x.v), band: this.band(t, x.v), status: x.online ? 'Online' : 'Offline · ' + (x.at ? 'last reading ' + this.ago(x.at) : '2 h'), stFg: x.online ? '#164B3E' : '#646366' }));
     const cityTotal = this.ORDER.reduce((a, id) => a + this.sensorCount(city, id), 0);
 
     const dmax = maxV * 1.2, pct = v => +Math.min(100, Math.max(0, v / dmax * 100)).toFixed(2);
@@ -991,7 +1027,14 @@ class Component extends DCLogic {
     const storyChips = ['All', 'Air', 'Water', 'Sound', 'Radiation'].map(l => Object.assign({ label: l, onClick: () => this.setState({ storyTag: l }) }, chip(s.storyTag === l)));
     const storiesShown = this.STORIES.filter(x => s.storyTag === 'All' || x.tag === s.storyTag);
 
-    const datasets = this.ORDER.map(id => { const X = this.TYPES[id]; const cs = this.CITIES.filter(c => c.v[id] != null); return { icon: X.icon, title: X.title + ' readings', meta: X.metric + ' in ' + X.unit + ' · ' + cs.length + ' cities · ' + cs.reduce((a, c) => a + this.sensorCount(c, id), 0) + ' sensors · updated every 5 minutes' }; });
+    const datasets = this.ORDER.map(id => { const X = this.TYPES[id]; const cs = this.CITIES.filter(c => c.v[id] != null); return { icon: X.icon, title: X.title + ' readings', meta: X.metric + ' in ' + X.unit + ' · ' + cs.length + ' cities · ' + cs.reduce((a, c) => a + this.sensorCount(c, id), 0) + ' sensors' }; });
+
+    const airC = this.CITIES.filter(c => c.v.air != null);
+    const lv = s.live;
+    const heroStats = lv ? airC.length + ' cities · ' + new Set(airC.map(c => c.country)).size + ' countries' : failed ? 'readings unavailable' : 'loading readings';
+    const dataNote = !lv ? (failed ? { show: true, icon: 'ph-warning', text: 'Readings could not be loaded. Please try again in a few minutes.' } : { show: true, icon: 'ph-hourglass-medium', text: 'Loading the latest readings…' })
+      : Date.now() - lv.at > this.STALE_HOURS * 3600e3 ? { show: true, icon: 'ph-clock-counter-clockwise', text: 'Readings were last updated ' + this.ago(lv.at) + '. The hourly update may have stopped, so the newest readings may be missing.' }
+      : { show: false, icon: '', text: '' };
 
     return {
       v: { home: s.view === 'home', explore: s.view === 'explore', city: s.view === 'city', topic: s.view === 'topic', host: s.view === 'host', stories: s.view === 'stories', about: s.view === 'about', data: s.view === 'data' },
@@ -1006,6 +1049,7 @@ class Component extends DCLogic {
       nav: { home: this.go('home'), explore: this.go('explore'), host: this.go('host'), stories: this.go('stories'), about: this.go('about'), data: this.go('data') },
       navItems, typeNav, footLinks, typeTabs,
       typeName: T.name, typeLower: T.name.toLowerCase(), typeIcon: T.icon, typeAnim: this.ANIM[t], typeEq: t === 'sound', typeNoEq: t !== 'sound', typeColor: T.color, typeMetric: T.metric, typeUnit: T.unit, typeCities: withT.length, typeSensors: sensorsTotal,
+      hostLine: withT.length ? 'Homes, schools, clinics and newsrooms already host sensors in ' + withT.length + (withT.length === 1 ? ' city.' : ' cities.') : 'No ' + T.name.toLowerCase() + ' sensors are hosted yet, so yours would be among the first.',
       legendTitle: T.metric + ' (' + T.unit + ')', legend,
       q: s.q, onQ: e => this.setState({ q: e.target.value }), results, hasResults: results.length > 0,
       xq: s.xq, onXq: e => this.setState({ xq: e.target.value }), countryChips, xlist, xEmpty: xlist.length === 0, xDist, xSorts, xTabs, xSum, xBandOn: !!xBand, clearBand: () => this.setState({ xBand: null }),
@@ -1013,9 +1057,9 @@ class Component extends DCLogic {
       countryOpts: countries.map(c => ({ v: c, label: c === 'All' ? 'All countries' : c })),
       sel, openSelCity: () => this.openCity(city.id),
       resetMap: () => this.map && this.map.flyTo([2, 22], 3, { duration: 0.8 }),
-      tiles, streams, day, dayCity: dayC.name, dayNav, steps,
+      tiles, streams, day, dayCity: ready ? dayC.name : 'Your city', dayNav, steps,
       storiesAll: this.STORIES, storiesShown, storyChips, storiesEmpty: storiesShown.length === 0,
-      cityTypes, ranges, chart: this.chartModel(city, t, s.range, s.hb), sensorRows, sensorsNone: sensorRows.length === 0, cityTotal,
+      cityTypes, ranges, chart: this.chartModel(city, t, s.range, s.hb), sensorRows, sensorsNone: sensorRows.length === 0, cityTotal, cityTotalLabel: cityTotal + (cityTotal === 1 ? ' sensor' : ' sensors'),
       topic: { title: T.title, tail: T.tail, desc: T.desc, metric: T.metric, bandsTitle: T.bandsTitle, bandsBody: T.bandsBody, hw: T.hw, hwBody: T.hwBody },
       topicRank, rankZones, rankSum, bandRows,
       faqs, siteChips, measureChips, sent: s.sent, notSent: !s.sent,
@@ -1030,7 +1074,10 @@ class Component extends DCLogic {
         { icon: 'ph-code', title: 'Query the API', body: 'A free REST API with readings for every sensor, updated every five minutes.', cta: 'Read the API docs' },
         { icon: 'ph-archive', title: 'Use the archive', body: 'Full historical archives are published on openAFRICA for long-term research.', cta: 'Open openAFRICA' }
       ],
-      datasets
+      datasets, heroStats, dataNote,
+      sourceNote: lv ? 'Source: sensors.AFRICA sensor network · updated ' + this.ago(lv.at) : '',
+      nowLabel: lv && !lv.online ? '· last known readings' : 'right now',
+      sensorsLine: lv ? sensorsTotal + ' sensors · ' + withT.reduce((a, c) => a + (t === 'air' ? c.nodes.filter(x => x.online).length : 0), 0) + ' live' : failed ? 'Readings unavailable' : 'Loading sensors'
     };
   }
 }

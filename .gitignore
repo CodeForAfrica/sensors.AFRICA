@@ -331,3 +331,5 @@ $RECYCLE.BIN/
 
 # End of Custom
 .yarn
+# Readings fetched from Grafana by the Pages workflow
+redesign/data/
