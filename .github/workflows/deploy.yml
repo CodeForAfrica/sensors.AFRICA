@@ -5,7 +5,8 @@ on:
     branches: [2026-redesign]
     paths: [redesign/**, .github/workflows/deploy.yml, .github/scripts/grafana-data.mjs, .github/scripts/build-site.mjs]
   # Refreshes the Grafana readings every hour. GitHub runs schedules only from the
-  # default branch, so a copy of this file must also be on main.
+  # default branch, so this fires only once a copy of this file is on main. Until
+  # then hourly-refresh.yml starts this workflow every hour instead.
   schedule:
     - cron: '7 * * * *'
   workflow_dispatch:

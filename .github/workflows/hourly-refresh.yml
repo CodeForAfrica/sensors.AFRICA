@@ -1,0 +1,46 @@
+name: Hourly refresh (redesign)
+
+# GitHub runs `schedule:` triggers only from the default branch (main), and
+# deploy.yml lives on 2026-redesign, so its cron line never fires. This workflow
+# is the timer instead: it waits an hour, starts deploy.yml (which fetches fresh
+# readings and republishes), then starts itself again. The built-in GITHUB_TOKEN
+# may start workflow_dispatch runs, so no secret is needed.
+#
+# Pushing this file starts the chain. To restart it, run this workflow by hand;
+# to stop it, disable the workflow (Actions → Hourly refresh → Disable).
+# Remove it once deploy.yml, with its schedule, is on main.
+
+on:
+  push:
+    branches: [2026-redesign]
+    paths: [.github/workflows/hourly-refresh.yml]
+  workflow_dispatch:
+    inputs:
+      wait:
+        description: Seconds to wait before refreshing (for testing)
+        default: '3540'
+
+permissions:
+  actions: write
+
+# One timer at a time: a new run replaces the one waiting.
+concurrency:
+  group: hourly-refresh
+  cancel-in-progress: true
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wait
+        run: sleep "${{ inputs.wait || '3540' }}"
+      - name: Refresh the readings and redeploy
+        run: gh workflow run deploy.yml --ref 2026-redesign
+      # Runs even if starting the deploy failed, so one bad hour doesn't stop the chain.
+      - name: Start the next hour's timer
+        if: ${{ !cancelled() }}
+        run: gh workflow run hourly-refresh.yml --ref 2026-redesign
