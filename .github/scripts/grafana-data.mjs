@@ -8,10 +8,9 @@
 //     the last 24 hours of hourly means. The workflow fetches this every hour.
 //
 //   node .github/scripts/grafana-data.mjs --history redesign/data/history.json
-//     The 30 whole days (UTC) before today: hourly means for the last 7 of them and
-//     daily means for all 30. It changes only at midnight UTC, so the workflow fetches
-//     it once a day and keeps it in its cache until the next day. The page adds the
-//     hours since midnight from live.json, so the 7-day chart runs up to the hour.
+//     Daily means for the 30 whole days (UTC) before today, for the 7- and 30-day
+//     charts. It changes only at midnight UTC, so the workflow fetches it once a day
+//     and keeps it in its cache until the next day.
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
@@ -22,8 +21,8 @@ const WINDOW_DAYS = 30; // sensors silent for longer than this are left out
 const HISTORY = process.argv[2] === '--history';
 const out = process.argv[HISTORY ? 3 : 2] || (HISTORY ? 'redesign/data/history.json' : 'redesign/data/live.json');
 
-// History: the HISTORY_DAYS whole UTC days before today, hourly for the last HOURLY_DAYS.
-const HISTORY_DAYS = 30, HOURLY_DAYS = 7;
+// History: the HISTORY_DAYS whole UTC days before today.
+const HISTORY_DAYS = 30;
 const through = new Date(); through.setUTCHours(0, 0, 0, 0); // today, 00:00 UTC
 const since = new Date(through - HISTORY_DAYS * 864e5);
 const LAST_24H = `sd."timestamp" >= date_trunc('hour', NOW()) - INTERVAL '23 hours'`;
@@ -214,19 +213,14 @@ async function writeHistory() {
     if (!c.country && country) c.country = clean(country);
     c.hours[measure].push(p);
   });
-  const from = through - HOURLY_DAYS * 864e5;
   const list = [...cities.values()].map(c => {
-    const hourly = {}, daily = {};
-    for (const m in c.hours) {
-      const hs = c.hours[m].sort((a, b) => a.t - b.t);
-      hourly[m] = hs.filter(h => h.t >= from);
-      daily[m] = days(m, hs);
-    }
-    return { id: c.id, name: c.name, country: c.country, hourly, daily };
+    const daily = {};
+    for (const m in c.hours) daily[m] = days(m, c.hours[m]).sort((a, b) => a.t - b.t);
+    return { id: c.id, name: c.name, country: c.country, daily };
   }).sort((a, b) => a.name.localeCompare(b.name));
-  await writeJson({ source: GRAFANA, generatedAt: new Date().toISOString(), since: since.toISOString(), through: through.toISOString(), hourlyDays: HOURLY_DAYS, cities: list });
-  const n = g => list.reduce((s, c) => s + Object.values(c[g]).reduce((a, x) => a + x.length, 0), 0);
-  console.log(`Wrote ${out}: ${list.length} cities, ${n('hourly')} hourly and ${n('daily')} daily points, ${since.toISOString().slice(0, 10)} to ${new Date(through - 1).toISOString().slice(0, 10)}, in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  await writeJson({ source: GRAFANA, generatedAt: new Date().toISOString(), since: since.toISOString(), through: through.toISOString(), cities: list });
+  const n = list.reduce((s, c) => s + Object.values(c.daily).reduce((a, x) => a + x.length, 0), 0);
+  console.log(`Wrote ${out}: ${list.length} cities, ${n} daily points, ${since.toISOString().slice(0, 10)} to ${new Date(through - 1).toISOString().slice(0, 10)}, in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 }
 
 async function writeLive() {
