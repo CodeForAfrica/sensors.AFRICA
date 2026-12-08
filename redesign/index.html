@@ -637,9 +637,9 @@ html{transition:filter .3s}
     <div>
       <p style="margin:0 0 12px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#646366">Who we are part of</p>
       <p style="margin:0;max-width:480px;font:400 14px/1.7 Inter,system-ui,sans-serif;color:#424143">sensors.AFRICA is an initiative of Code for Africa (CfA), a network of civic technology and data journalism labs across the continent, run in partnership with PLUS.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
-        <div style="width:160px;height:64px;position:relative;border:1px solid #EBEBEB;border-radius:8px;overflow:hidden;filter:grayscale(1) contrast(1.1)"><image-slot id="footer-logo-cfa" shape="rounded" radius="8" fit="contain" placeholder="Code for Africa logo"></image-slot></div>
-        <div style="width:160px;height:64px;position:relative;border:1px solid #EBEBEB;border-radius:8px;overflow:hidden;filter:grayscale(1) contrast(1.1)"><image-slot id="footer-logo-plus" shape="rounded" radius="8" fit="contain" placeholder="PLUS logo"></image-slot></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:22px">
+        <img src="assets/code-for-africa-logo.png" alt="Code for Africa" width="267" height="120" style="height:44px;width:auto;display:block">
+        <img src="assets/plus-alliance-logo.png" alt="PLUS Alliance" width="123" height="125" style="height:44px;width:auto;display:block">
       </div>
     </div>
     </div>
@@ -947,6 +947,8 @@ class Component extends DCLogic {
       const map = this.map = L.map(el, { scrollWheelZoom: false, zoomControl: false, minZoom: 2, maxZoom: 15 }).setView([2, 22], 3);
       this.mapEl = el;
       L.control.zoom({ position: 'bottomright' }).addTo(map);
+      const attr = map.attributionControl;
+      attr.setPrefix(String(attr.options.prefix || '').replace(/<a /g, '<a target="_blank" rel="noopener" '));
       const Reset = L.Control.extend({ options: { position: 'bottomright' }, onAdd: () => {
         const w = L.DomUtil.create('div', 'leaflet-bar sa-reset'); const btn = L.DomUtil.create('a', '', w);
         btn.href = '#'; btn.title = 'Zoom out to Africa'; btn.setAttribute('aria-label', 'Zoom out to Africa'); btn.innerHTML = '<i class="ph ph-globe-hemisphere-east"></i>';
