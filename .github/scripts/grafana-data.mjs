@@ -1,12 +1,17 @@
-// Fetches current air (PM), noise and weather (temperature and humidity) readings,
-// plus the last 24 hours of hourly means, from the sensors.AFRICA Grafana and
-// writes them to one JSON file for the v2 page.
+// Fetches readings from the sensors.AFRICA Grafana and writes them to JSON for the
+// v2 page. The browser can't read Grafana directly (no CORS), so the Pages workflow
+// runs this. With GRAFANA_TOKEN set (a Grafana service-account token with the Viewer
+// role) it authenticates; without it, it relies on anonymous access.
 //
 //   node .github/scripts/grafana-data.mjs redesign/data/live.json
+//     Current air (PM), noise and weather (temperature and humidity) readings, plus
+//     the last 24 hours of hourly means. The workflow fetches this every hour.
 //
-// The browser can't read Grafana directly (no CORS), so the Pages workflow runs
-// this every hour. With GRAFANA_TOKEN set (a Grafana service-account token with
-// the Viewer role) it authenticates; without it, it relies on anonymous access.
+//   node .github/scripts/grafana-data.mjs --history redesign/data/history.json
+//     The 30 whole days (UTC) before today: hourly means for the last 7 of them and
+//     daily means for all 30. It changes only at midnight UTC, so the workflow fetches
+//     it once a day and keeps it in its cache until the next day. The page adds the
+//     hours since midnight from live.json, so the 7-day chart runs up to the hour.
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
@@ -14,7 +19,15 @@ import { dirname } from 'node:path';
 const GRAFANA = process.env.GRAFANA_URL || 'https://grafana.aq.sensors.africa';
 const DATASOURCE = { type: 'grafana-postgresql-datasource', uid: process.env.GRAFANA_DATASOURCE_UID || 'ceu2sej1lcohsd' };
 const WINDOW_DAYS = 30; // sensors silent for longer than this are left out
-const out = process.argv[2] || 'redesign/data/live.json';
+const HISTORY = process.argv[2] === '--history';
+const out = process.argv[HISTORY ? 3 : 2] || (HISTORY ? 'redesign/data/history.json' : 'redesign/data/live.json');
+
+// History: the HISTORY_DAYS whole UTC days before today, hourly for the last HOURLY_DAYS.
+const HISTORY_DAYS = 30, HOURLY_DAYS = 7;
+const through = new Date(); through.setUTCHours(0, 0, 0, 0); // today, 00:00 UTC
+const since = new Date(through - HISTORY_DAYS * 864e5);
+const LAST_24H = `sd."timestamp" >= date_trunc('hour', NOW()) - INTERVAL '23 hours'`;
+const HISTORY_SPAN = `sd."timestamp" >= '${since.toISOString()}'::timestamptz AND sd."timestamp" < '${through.toISOString()}'::timestamptz`;
 
 // Readings arrive as text: keep plain decimals only. Low-cost PM sensors report 0
 // or ~3000+ when they're faulty, so PM counts only above 0 and below 1000; noise
@@ -69,15 +82,15 @@ CROSS JOIN LATERAL (
 ) x
 WHERE ${PLACED} AND (x.has_pm OR x.has_noise OR x.has_th)`;
 
-// Per city, measure and hour, last 24 hours: the mean of each node's hourly mean
-// (PM2.5) or hourly Leq (noise).
-const HOURLY_SQL = `
+// Per city, measure and hour in the span: the mean of each node's hourly mean (PM2.5)
+// or hourly Leq (noise).
+const hourlySql = span => `
 WITH vals AS (
   SELECT ss.node_id, sdv.value_type AS vt, date_trunc('hour', sd."timestamp") AS h, ${NUM} AS num
   FROM sensors_sensordata sd
   JOIN sensors_sensor ss ON ss.id = sd.sensor_id
   JOIN sensors_sensordatavalue sdv ON sdv.sensordata_id = sd.id
-  WHERE sd."timestamp" >= date_trunc('hour', NOW()) - INTERVAL '23 hours' AND sdv.value_type IN ('P2', 'noise_Leq')
+  WHERE ${span} AND sdv.value_type IN ('P2', 'noise_Leq')
 ), per_node AS (
   SELECT node_id, vt, h, CASE WHEN vt = 'P2' THEN AVG(${PM}) ELSE ${LEQ} END AS v
   FROM vals GROUP BY node_id, vt, h
@@ -89,15 +102,15 @@ JOIN sensors_sensorlocation sl ON sl.id = sn.location_id
 WHERE ${PLACED} AND pn.v IS NOT NULL
 GROUP BY sl.city, sl.country, pn.vt, pn.h`;
 
-// Per node and hour, last 24 hours: mean temperature and humidity, averaged per city
-// below.
-const WEATHER_SQL = `
+// Per node and hour in the span: mean temperature and humidity, averaged per city in
+// cityHours().
+const weatherSql = span => `
 WITH vals AS (
   SELECT ss.node_id, sdv.value_type AS vt, date_trunc('hour', sd."timestamp") AS h, ${NUM} AS num
   FROM sensors_sensordata sd
   JOIN sensors_sensor ss ON ss.id = sd.sensor_id
   JOIN sensors_sensordatavalue sdv ON sdv.sensordata_id = sd.id
-  WHERE sd."timestamp" >= date_trunc('hour', NOW()) - INTERVAL '23 hours' AND sdv.value_type IN ('temperature', 'humidity')
+  WHERE ${span} AND sdv.value_type IN ('temperature', 'humidity')
 )
 SELECT sl.city, sl.country, EXTRACT(EPOCH FROM v.h) * 1000 AS hour,
        AVG(${TEMP}) FILTER (WHERE vt = 'temperature') AS temp,
@@ -130,13 +143,13 @@ function heatIndex(tc, rh) {
   return (hi - 32) * 5 / 9;
 }
 
-async function query(rawSql) {
+async function query(rawSql, timeoutSeconds = 120) {
   const headers = { 'content-type': 'application/json' };
   if (process.env.GRAFANA_TOKEN) headers.authorization = 'Bearer ' + process.env.GRAFANA_TOKEN;
   const res = await fetch(GRAFANA + '/api/ds/query', {
     method: 'POST', headers,
     body: JSON.stringify({ from: 'now-' + WINDOW_DAYS + 'd', to: 'now', queries: [{ refId: 'A', datasource: DATASOURCE, rawSql, format: 'table' }] }),
-    signal: AbortSignal.timeout(120_000)
+    signal: AbortSignal.timeout(timeoutSeconds * 1000)
   });
   const body = await res.json().catch(() => ({}));
   const r = body.results && body.results.A;
@@ -151,70 +164,120 @@ const slug = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').repl
 const round = v => v == null ? null : Math.round(v * 10) / 10;
 const round6 = v => Math.round(v * 1e6) / 1e6;
 const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+const cityId = name => slug(title(clean(name)));
 
-const t0 = Date.now();
-const [sensors, hourly, weather] = await Promise.all([query(SENSORS_SQL), query(HOURLY_SQL), query(WEATHER_SQL)]);
-
-const cities = new Map();
-const cityOf = (name, country) => {
-  const n = title(clean(name)), c = clean(country), id = slug(n);
-  if (!id) return null;
-  if (!cities.has(id)) cities.set(id, { id, name: n, country: c, nodes: new Map(), hourly: { air: [], sound: [], weather: [] } });
-  const city = cities.get(id);
-  if (!city.country && c) city.country = c;
-  return city;
-};
-
-// One entry per node, with an air, sound and/or weather reading. A measure's value is
-// null when the sensor sent only invalid readings in its last hour ("No valid
-// reading"). If a node has two sensors for one measure, the one that reported last
-// wins; for weather, a value the newer sensor lacks comes from the older one.
-for (const s of sensors) {
-  const city = cityOf(s.city, s.country); if (!city) continue;
-  const node = city.nodes.get(s.uid) || { id: s.uid, location: clean(s.location) || city.name, lat: s.lat, lng: s.lng, lastSeen: 0 };
-  city.nodes.set(s.uid, node);
-  const at = Math.round(s.last_seen);
-  node.lastSeen = Math.max(node.lastSeen, at);
-  if (s.has_pm && !(node.air && node.air.at > at)) node.air = { at, p2: round(s.p2), p1: round(s.p1) };
-  if (s.has_noise && !(node.sound && node.sound.at > at)) node.sound = { at, leq: round(s.leq) };
-  if (s.has_th) {
-    const w = node.weather, mine = { at, temp: round(s.temp), hum: round(s.hum) };
-    node.weather = !w ? mine : at > w.at ? { at, temp: mine.temp ?? w.temp, hum: mine.hum ?? w.hum } : { at: w.at, temp: w.temp ?? mine.temp, hum: w.hum ?? mine.hum };
-  }
-}
-// Weather's value is the air temperature; humidity (if plausible) and the heat index
-// go alongside it.
-for (const c of cities.values()) for (const n of c.nodes.values()) {
-  const w = n.weather;
-  if (w) { w.hum = plausibleHum(w.temp, w.hum); w.hi = w.hum != null ? round(heatIndex(w.temp, w.hum)) : null; }
-}
-for (const h of hourly) {
-  const city = cities.get(slug(title(clean(h.city))));
-  if (city) city.hourly[h.vt === 'P2' ? 'air' : 'sound'].push({ t: Math.round(h.hour), v: round(h.v), nodes: h.nodes });
-}
-// Weather per city and hour: the mean temperature of the nodes that sent one, and the
+// Hourly points per city from hourlySql and weatherSql rows: add(city, country, measure,
+// point) for each. Weather is the mean temperature of the nodes that sent one, and the
 // mean humidity and heat index of those whose humidity is plausible.
-const wx = new Map();
-for (const r of weather) {
-  if (r.temp == null) continue;
-  const city = cities.get(slug(title(clean(r.city)))); if (!city) continue;
-  const k = city.id + '|' + r.hour, a = wx.get(k) || { city, t: Math.round(r.hour), temp: 0, n: 0, hum: 0, hi: 0, nh: 0 };
-  const hum = plausibleHum(r.temp, r.hum);
-  a.temp += r.temp; a.n++;
-  if (hum != null) { a.hum += hum; a.hi += heatIndex(r.temp, hum); a.nh++; }
-  wx.set(k, a);
+function cityHours(hourly, weather, add) {
+  for (const h of hourly) add(h.city, h.country, h.vt === 'P2' ? 'air' : 'sound', { t: Math.round(h.hour), v: round(h.v), nodes: h.nodes });
+  const wx = new Map();
+  for (const r of weather) {
+    if (r.temp == null) continue;
+    const k = cityId(r.city) + '|' + r.hour, a = wx.get(k) || { city: r.city, country: r.country, t: Math.round(r.hour), temp: 0, n: 0, hum: 0, hi: 0, nh: 0 };
+    const hum = plausibleHum(r.temp, r.hum);
+    a.temp += r.temp; a.n++;
+    if (hum != null) { a.hum += hum; a.hi += heatIndex(r.temp, hum); a.nh++; }
+    wx.set(k, a);
+  }
+  for (const a of wx.values()) add(a.city, a.country, 'weather', { t: a.t, v: round(a.temp / a.n), nodes: a.n, hum: a.nh ? round(a.hum / a.nh) : null, hi: a.nh ? round(a.hi / a.nh) : null });
 }
-for (const a of wx.values()) a.city.hourly.weather.push({ t: a.t, v: round(a.temp / a.n), nodes: a.n, hum: a.nh ? round(a.hum / a.nh) : null, hi: a.nh ? round(a.hi / a.nh) : null });
 
-const list = [...cities.values()].map(c => {
-  const nodes = [...c.nodes.values()].sort((a, b) => b.lastSeen - a.lastSeen);
-  for (const k in c.hourly) c.hourly[k].sort((a, b) => a.t - b.t);
-  return { id: c.id, name: c.name, country: c.country, lat: round6(median(nodes.map(n => n.lat))), lng: round6(median(nodes.map(n => n.lng))), lastSeen: nodes[0].lastSeen, nodes, hourly: c.hourly };
-}).filter(c => c.nodes.length).sort((a, b) => a.name.localeCompare(b.name));
+// Daily points (UTC days) from a city's hourly points: the mean of the hourly means, or
+// for noise the energy mean of the hourly levels (the day's Leq). nodes is the most
+// sensors that reported in any one hour of the day.
+function days(measure, hours) {
+  const by = new Map();
+  for (const h of hours) if (h.v != null) { const d = Math.floor(h.t / 864e5) * 864e5; (by.get(d) || by.set(d, []).get(d)).push(h); }
+  return [...by].map(([t, hs]) => {
+    const vs = hs.map(h => h.v), p = { t, v: round(measure === 'sound' ? 10 * Math.log10(mean(vs.map(x => 10 ** (x / 10)))) : mean(vs)), nodes: Math.max(...hs.map(h => h.nodes)) };
+    if (measure === 'weather') { const w = hs.filter(h => h.hum != null); p.hum = w.length ? round(mean(w.map(h => h.hum))) : null; p.hi = w.length ? round(mean(w.map(h => h.hi))) : null; }
+    return p;
+  });
+}
 
-const data = { source: GRAFANA, generatedAt: new Date().toISOString(), windowDays: WINDOW_DAYS, cities: list };
-await mkdir(dirname(out), { recursive: true });
-await writeFile(out, JSON.stringify(data));
-const nodes = list.flatMap(c => c.nodes);
-const invalid = n => (n.air && n.air.p2 == null) || (n.sound && n.sound.leq == null) || (n.weather && n.weather.temp == null);
-console.log(`Wrote ${out}: ${list.length} cities, ${nodes.length} nodes (${nodes.filter(n => n.air).length} air, ${nodes.filter(n => n.sound).length} noise, ${nodes.filter(n => n.weather).length} weather; ${nodes.filter(invalid).length} with a measure that has no valid reading) in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+async function writeJson(data) {
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, JSON.stringify(data));
+}
+
+async function writeHistory() {
+  const t0 = Date.now();
+  // A month of readings takes about a minute to read.
+  const [hourly, weather] = await Promise.all([query(hourlySql(HISTORY_SPAN), 300), query(weatherSql(HISTORY_SPAN), 300)]);
+  const cities = new Map();
+  cityHours(hourly, weather, (name, country, measure, p) => {
+    const id = cityId(name); if (!id) return;
+    if (!cities.has(id)) cities.set(id, { id, name: title(clean(name)), country: clean(country), hours: { air: [], sound: [], weather: [] } });
+    const c = cities.get(id);
+    if (!c.country && country) c.country = clean(country);
+    c.hours[measure].push(p);
+  });
+  const from = through - HOURLY_DAYS * 864e5;
+  const list = [...cities.values()].map(c => {
+    const hourly = {}, daily = {};
+    for (const m in c.hours) {
+      const hs = c.hours[m].sort((a, b) => a.t - b.t);
+      hourly[m] = hs.filter(h => h.t >= from);
+      daily[m] = days(m, hs);
+    }
+    return { id: c.id, name: c.name, country: c.country, hourly, daily };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+  await writeJson({ source: GRAFANA, generatedAt: new Date().toISOString(), since: since.toISOString(), through: through.toISOString(), hourlyDays: HOURLY_DAYS, cities: list });
+  const n = g => list.reduce((s, c) => s + Object.values(c[g]).reduce((a, x) => a + x.length, 0), 0);
+  console.log(`Wrote ${out}: ${list.length} cities, ${n('hourly')} hourly and ${n('daily')} daily points, ${since.toISOString().slice(0, 10)} to ${new Date(through - 1).toISOString().slice(0, 10)}, in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+}
+
+async function writeLive() {
+  const t0 = Date.now();
+  const [sensors, hourly, weather] = await Promise.all([query(SENSORS_SQL), query(hourlySql(LAST_24H)), query(weatherSql(LAST_24H))]);
+
+  const cities = new Map();
+  const cityOf = (name, country) => {
+    const n = title(clean(name)), c = clean(country), id = slug(n);
+    if (!id) return null;
+    if (!cities.has(id)) cities.set(id, { id, name: n, country: c, nodes: new Map(), hourly: { air: [], sound: [], weather: [] } });
+    const city = cities.get(id);
+    if (!city.country && c) city.country = c;
+    return city;
+  };
+
+  // One entry per node, with an air, sound and/or weather reading. A measure's value is
+  // null when the sensor sent only invalid readings in its last hour ("No valid
+  // reading"). If a node has two sensors for one measure, the one that reported last
+  // wins; for weather, a value the newer sensor lacks comes from the older one.
+  for (const s of sensors) {
+    const city = cityOf(s.city, s.country); if (!city) continue;
+    const node = city.nodes.get(s.uid) || { id: s.uid, location: clean(s.location) || city.name, lat: s.lat, lng: s.lng, lastSeen: 0 };
+    city.nodes.set(s.uid, node);
+    const at = Math.round(s.last_seen);
+    node.lastSeen = Math.max(node.lastSeen, at);
+    if (s.has_pm && !(node.air && node.air.at > at)) node.air = { at, p2: round(s.p2), p1: round(s.p1) };
+    if (s.has_noise && !(node.sound && node.sound.at > at)) node.sound = { at, leq: round(s.leq) };
+    if (s.has_th) {
+      const w = node.weather, mine = { at, temp: round(s.temp), hum: round(s.hum) };
+      node.weather = !w ? mine : at > w.at ? { at, temp: mine.temp ?? w.temp, hum: mine.hum ?? w.hum } : { at: w.at, temp: w.temp ?? mine.temp, hum: w.hum ?? mine.hum };
+    }
+  }
+  // Weather's value is the air temperature; humidity (if plausible) and the heat index
+  // go alongside it.
+  for (const c of cities.values()) for (const n of c.nodes.values()) {
+    const w = n.weather;
+    if (w) { w.hum = plausibleHum(w.temp, w.hum); w.hi = w.hum != null ? round(heatIndex(w.temp, w.hum)) : null; }
+  }
+  cityHours(hourly, weather, (name, country, measure, p) => { const city = cities.get(cityId(name)); if (city) city.hourly[measure].push(p); });
+
+  const list = [...cities.values()].map(c => {
+    const nodes = [...c.nodes.values()].sort((a, b) => b.lastSeen - a.lastSeen);
+    for (const k in c.hourly) c.hourly[k].sort((a, b) => a.t - b.t);
+    return { id: c.id, name: c.name, country: c.country, lat: round6(median(nodes.map(n => n.lat))), lng: round6(median(nodes.map(n => n.lng))), lastSeen: nodes[0].lastSeen, nodes, hourly: c.hourly };
+  }).filter(c => c.nodes.length).sort((a, b) => a.name.localeCompare(b.name));
+
+  await writeJson({ source: GRAFANA, generatedAt: new Date().toISOString(), windowDays: WINDOW_DAYS, cities: list });
+  const nodes = list.flatMap(c => c.nodes);
+  const invalid = n => (n.air && n.air.p2 == null) || (n.sound && n.sound.leq == null) || (n.weather && n.weather.temp == null);
+  console.log(`Wrote ${out}: ${list.length} cities, ${nodes.length} nodes (${nodes.filter(n => n.air).length} air, ${nodes.filter(n => n.sound).length} noise, ${nodes.filter(n => n.weather).length} weather; ${nodes.filter(invalid).length} with a measure that has no valid reading) in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+}
+
+if (HISTORY) await writeHistory(); else await writeLive();

@@ -355,8 +355,8 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
           <div style="display:flex;gap:2px;padding:3px;background:#EDEDED;border-radius:8px"><sc-for list="{{ ranges }}" as="r" hint-placeholder-count="3"><button onClick="{{ r.onClick }}" style="border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font:500 12px/1 Inter,system-ui,sans-serif;background:{{ r.bg }};color:{{ r.fg }};box-shadow:{{ r.sh }}">{{ r.label }}</button></sc-for></div>
         </div>
         <sc-if value="{{ chart.has }}" hint-placeholder-val="{{ true }}">
-          <div style="position:relative;height:260px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid #DADADA">
-            <sc-for list="{{ chart.bars }}" as="b" hint-placeholder-count="24"><div onMouseEnter="{{ b.enter }}" onMouseLeave="{{ b.leave }}" aria-label="{{ b.title }}" style="flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;position:relative;cursor:default"><div style="width:100%;height:{{ b.h }}%;background:{{ b.bg }};border-radius:3px 3px 0 0;opacity:{{ b.op }};outline:{{ b.ol }};transition:opacity .12s"></div><sc-if value="{{ b.on }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;bottom:calc({{ b.h }}% + 8px);left:{{ b.tl }};transform:translateX({{ b.tx }});z-index:3;pointer-events:none;background:#2A2A2B;color:#FFFFFF;border-radius:6px;padding:8px 10px;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:5px"><span style="font:500 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.time }}</span><span style="display:flex;align-items:center;gap:6px;font:600 14px/1 Inter,system-ui,sans-serif"><i style="width:8px;height:8px;border-radius:50%;background:{{ b.bg }};display:block"></i>{{ b.val }}</span><span style="font:400 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.band }}</span><sc-if value="{{ b.hasExtra }}" hint-placeholder-val="{{ false }}"><span style="font:400 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.extra }}</span></sc-if></div></sc-if></div></sc-for>
+          <div style="position:relative;height:260px;display:flex;align-items:flex-end;gap:{{ chart.gap }};border-bottom:1px solid #DADADA">
+            <sc-for list="{{ chart.bars }}" as="b" hint-placeholder-count="24"><div onMouseEnter="{{ b.enter }}" onMouseLeave="{{ b.leave }}" aria-label="{{ b.title }}" style="flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;position:relative;cursor:default"><div style="width:100%;height:{{ b.h }}%;background:{{ b.bg }};border-radius:{{ chart.rad }};opacity:{{ b.op }};outline:{{ b.ol }};transition:opacity .12s"></div><sc-if value="{{ b.on }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;bottom:calc({{ b.h }}% + 8px);left:{{ b.tl }};transform:translateX({{ b.tx }});z-index:3;pointer-events:none;background:#2A2A2B;color:#FFFFFF;border-radius:6px;padding:8px 10px;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:5px"><span style="font:500 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.time }}</span><span style="display:flex;align-items:center;gap:6px;font:600 14px/1 Inter,system-ui,sans-serif"><i style="width:8px;height:8px;border-radius:50%;background:{{ b.bg }};display:block"></i>{{ b.val }}</span><span style="font:400 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.band }}</span><sc-if value="{{ b.hasExtra }}" hint-placeholder-val="{{ false }}"><span style="font:400 11px/1 Inter,system-ui,sans-serif;color:#CCCCCC">{{ b.extra }}</span></sc-if></div></sc-if></div></sc-for>
             <div style="position:absolute;left:0;right:0;bottom:{{ chart.gPos }}%;border-top:1.5px dashed #2A2A2B;pointer-events:none"><span style="position:absolute;right:0;bottom:4px;font:500 11px/1 Inter,system-ui,sans-serif;background:#FFFFFF;padding:2px 4px;border-radius:3px">{{ chart.gLabel }}</span></div>
           </div>
           <div style="display:flex;justify-content:space-between;margin-top:8px;font:400 11px/1 Inter,system-ui,sans-serif;color:#646366"><sc-for list="{{ chart.xl }}" as="x" hint-placeholder-count="5"><span>{{ x }}</span></sc-for></div>
@@ -681,7 +681,7 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;defaultLayer&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Air&quot;,&quot;Weather&quot;,&quot;Sound&quot;,&quot;Water&quot;,&quot;Radiation&quot;],&quot;default&quot;:&quot;Air&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;mapTiles&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Light&quot;,&quot;Street&quot;],&quot;default&quot;:&quot;Light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;headerGradient&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = Object.assign({ view: 'home', type: null, cityId: 'nairobi', range: '24h', q: '', xq: '', country: 'All', sent: false, faq: 0, storyTag: 'All', site: 'Home', measure: { air: true }, live: null, liveState: 'loading', liveAt: 0, theme: (() => { try { return localStorage.getItem('sa-theme') || 'light'; } catch (e) { return 'light'; } })() }, this.parseRoute());
+  state = Object.assign({ view: 'home', type: null, cityId: 'nairobi', range: '24h', q: '', xq: '', country: 'All', sent: false, faq: 0, storyTag: 'All', site: 'Home', measure: { air: true }, live: null, liveState: 'loading', liveAt: 0, history: null, historyState: 'idle', theme: (() => { try { return localStorage.getItem('sa-theme') || 'light'; } catch (e) { return 'light'; } })() }, this.parseRoute());
   mapRef = React.createRef();
 
   PAL = [
@@ -736,6 +736,7 @@ class Component extends DCLogic {
   get COUNTRIES() { return this.state.live ? this.state.live.countries : []; }
 
   DATA_URL = 'data/live.json';
+  HISTORY_URL = 'data/history.json'; // 7- and 30-day history, refreshed once a day
   ONLINE_HOURS = 24;
   STALE_HOURS = 3; // the file is refreshed hourly; older than this means the refresh has stopped
   TZ = { Kenya: 'Africa/Nairobi', Nigeria: 'Africa/Lagos', Ghana: 'Africa/Accra', Zambia: 'Africa/Lusaka', Tanzania: 'Africa/Dar_es_Salaam', Uganda: 'Africa/Kampala', Ethiopia: 'Africa/Addis_Ababa', 'South Africa': 'Africa/Johannesburg', Malawi: 'Africa/Blantyre', Rwanda: 'Africa/Kigali', Zimbabwe: 'Africa/Harare', Mozambique: 'Africa/Maputo', Senegal: 'Africa/Dakar', Cameroon: 'Africa/Douala', Morocco: 'Africa/Casablanca', Egypt: 'Africa/Cairo' };
@@ -745,6 +746,30 @@ class Component extends DCLogic {
       .then(r => { if (!r.ok) throw new Error(this.DATA_URL + ' answered ' + r.status); return r.json(); })
       .then(d => this.setState({ live: this.buildLive(d), liveState: 'ok', liveAt: Date.now() }))
       .catch(e => { console.warn('sensors.AFRICA readings:', e); this.setState(st => ({ liveState: st.live ? 'ok' : 'error' })); });
+    if (this.state.historyState !== 'idle') this.loadHistory();
+  }
+  // Loaded the first time a 7- or 30-day range is picked, and again once a new UTC day
+  // has begun (the file covers the whole days before the day it was made).
+  loadHistory() {
+    const h = this.state.history;
+    if (this._historyBusy || (h && h.through >= Math.floor(Date.now() / 864e5) * 864e5)) return;
+    this._historyBusy = true;
+    if (!h) this.setState({ historyState: 'loading' });
+    fetch(this.HISTORY_URL, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(this.HISTORY_URL + ' answered ' + r.status); return r.json(); })
+      .then(d => this.setState({ history: this.buildHistory(d), historyState: 'ok' }))
+      .catch(e => { console.warn('sensors.AFRICA history:', e); this.setState(st => ({ historyState: st.history ? 'ok' : 'error' })); })
+      .finally(() => { this._historyBusy = false; });
+  }
+  // Hourly and daily points per city, and per country with its cities weighted by sensors.
+  buildHistory(d) {
+    const cities = {}, byCountry = {}, countries = {};
+    (d.cities || []).forEach(c => { cities[c.id] = c; if (c.country) (byCountry[c.country] = byCountry[c.country] || []).push(c); });
+    Object.keys(byCountry).forEach(k => {
+      const o = countries[k] = { hourly: {}, daily: {} };
+      ['hourly', 'daily'].forEach(g => Object.keys(this.MEASURES).forEach(t => { o[g][t] = this.mergeHourly(byCountry[k].map(c => (c[g] || {})[t] || [])); }));
+    });
+    return { through: Date.parse(d.through) || 0, cities, countries };
   }
 
   // Each city keeps one block per measure in c.m (air from PM sensors, sound from noise
@@ -878,15 +903,25 @@ class Component extends DCLogic {
   updated(c, t) { return this.ago(this.lastAt(c, t)); }
   statusText(c, t) { return (this.stale(c, t) ? 'Last reading ' : 'Updated ') + this.updated(c, t); }
 
-  // The last 24 hours of hourly means (PM2.5) or levels (noise), one slot per hour, null
-  // where no sensor reported. There's hourly data only for the 24-hour range.
+  // Hourly means (PM2.5, temperature) or levels (noise) for the last 24 hours or 7 days,
+  // or daily ones for the last 30 whole UTC days: one slot each, null where no sensor
+  // reported. The last 24 hours come from live.json, older hours and the days from
+  // history.json.
   series(c, t, range) {
-    const lv = this.state.live, m = c.m[t];
-    if (range !== '24h' || !lv || !m || !m.hourly.length) return [];
-    const end = Math.floor(lv.at / 36e5) * 36e5, by = {};
-    m.hourly.forEach(h => { by[h.t] = h; });
-    const out = Array.from({ length: 24 }, (_, i) => { const at = end - (23 - i) * 36e5, h = by[at]; return { at, v: h ? h.v : null, n: h ? h.nodes : 0, hum: h ? h.hum : null, hi: h ? h.hi : null }; });
+    const lv = this.state.live, m = c.m[t], hs = this.state.history;
+    const hp = hs && (c.isCountry ? hs.countries[c.name] : hs.cities[c.id]);
+    if (!lv || (range === '24h' ? !m : !hp)) return [];
+    const daily = range === '30d', step = daily ? 864e5 : 36e5, n = daily ? 30 : range === '7d' ? 168 : 24, by = {};
+    if (range !== '24h') (hp[daily ? 'daily' : 'hourly'][t] || []).forEach(h => { by[h.t] = h; });
+    if (!daily && m) m.hourly.forEach(h => { by[h.t] = h; });
+    const end = daily ? hs.through - step : Math.floor(lv.at / step) * step;
+    const out = Array.from({ length: n }, (_, i) => { const at = end - (n - 1 - i) * step, h = by[at]; return { at, v: h ? h.v : null, n: h ? h.nodes : 0, hum: h ? h.hum : null, hi: h ? h.hi : null }; });
     return out.some(p => p.v != null) ? out : [];
+  }
+  dayLabel(at, tz) {
+    const o = { weekday: 'short', day: 'numeric', month: 'short' };
+    try { return new Date(at).toLocaleDateString('en-GB', Object.assign(o, { timeZone: tz || 'UTC' })); }
+    catch (e) { return new Date(at).toISOString().slice(0, 10); }
   }
   hourLabel(c, at) {
     const d = new Date(at);
@@ -899,25 +934,29 @@ class Component extends DCLogic {
 
   chartModel(c, t, range, hb) {
     const T = this.TYPES[t], s = this.state, pts = this.series(c, t, range), vals = pts.filter(p => p.v != null).map(p => p.v);
+    const span = range === '30d' ? '30 days' : range === '7d' ? '7 days' : '24 hours';
     if (!vals.length) {
       const noneText = !s.live ? (s.liveState === 'error' ? 'Readings could not be loaded.' : 'Loading readings…')
         : !c.m[t] ? 'No ' + T.name + ' sensors in ' + c.name + ' yet. Host one and this chart starts filling in within the hour.'
-        : c.v[t] == null ? 'None of the ' + T.name.toLowerCase() + ' sensors in ' + c.name + ' sent a valid reading in their last hour of data.'
-        : range !== '24h' ? '7-day and 30-day history isn’t available yet. The 24-hour view shows hourly readings.'
-        : 'No readings from ' + c.name + ' in the last 24 hours. Its sensors last reported ' + this.updated(c, t) + '.';
+        : range !== '24h' && !s.history ? (s.historyState === 'error' ? 'The 7-day and 30-day history could not be loaded.' : 'Loading history…')
+        : range === '24h' && c.v[t] == null ? 'None of the ' + T.name.toLowerCase() + ' sensors in ' + c.name + ' sent a valid reading in their last hour of data.'
+        : 'No readings from ' + c.name + ' in the last ' + span + '. Its sensors last reported ' + this.updated(c, t) + '.';
       return { has: false, none: true, noneText, noneHost: !!s.live && !c.m[t], bars: [], xl: [], keys: [], title: s.live ? T.metric + ' in ' + c.name : T.metric + ' by the hour', sub: '' };
     }
     const max = Math.max(...vals, T.guide) * 1.15;
     const peak = pts.reduce((a, p) => p.v != null && (!a || p.v > a.v) ? p : a, null);
-    const lbl = p => this.hourLabel(c, p.at);
+    const daily = range === '30d', week = range === '7d';
+    // 30 days: UTC days. 7 days: the day and hour, local time where known.
+    const lbl = p => daily ? this.dayLabel(p.at) : week ? this.dayLabel(p.at, c.tz) + ', ' + this.hourLabel(c, p.at) : this.hourLabel(c, p.at);
     const seen = {}; const keys = [];
     vals.forEach(v => { const b = this.band(t, v); if (!seen[b.label]) { seen[b.label] = 1; keys.push({ bg: b.bg, label: b.short, idx: b.idx }); } });
     keys.sort((a, b) => a.idx - b.idx);
     const n = pts.length, any = hb != null && hb < n;
     return {
       has: true, none: false, noneText: '', noneHost: false, keys,
-      title: T.metric + ' over the last 24 hours — ' + c.name,
-      sub: T.unit + (t === 'sound' ? ' · hourly levels' : ' · hourly means') + (c.tz ? ', local time' : '') + ' · peak ' + this.fmt(t, peak.v) + ' at ' + lbl(peak),
+      title: T.metric + ' over the last ' + span + ' — ' + c.name,
+      sub: T.unit + (t === 'sound' ? ' · ' + (daily ? 'daily' : 'hourly') + ' levels' : ' · ' + (daily ? 'daily' : 'hourly') + ' means') + (daily ? ', UTC days' : c.tz ? ', local time' : '') + ' · peak ' + this.fmt(t, peak.v) + (daily ? ' on ' : ' at ') + lbl(peak),
+      gap: week ? '0' : '3px', rad: week ? '1px 1px 0 0' : '3px 3px 0 0',
       bars: pts.map((p, i) => { const on = hb === i, b = p.v != null ? this.band(t, p.v) : null;
         const extra = b ? this.feels(t, p) : '';
         return { h: b ? (p.v / max * 100).toFixed(2) : '0', bg: b ? b.bg : 'transparent', title: lbl(p) + ': ' + (b ? this.fmt(t, p.v) + ' ' + T.unit + ' (' + b.short + ')' + (extra ? ', ' + extra.toLowerCase() : '') : 'no reading'), extra, hasExtra: !!extra,
@@ -925,7 +964,7 @@ class Component extends DCLogic {
           time: lbl(p), val: b ? this.fmt(t, p.v) + ' ' + T.unit : 'No reading', band: b ? b.short + ' · ' + p.n + (p.n === 1 ? ' sensor' : ' sensors') : '',
           tl: i < 3 ? '0' : i > n - 4 ? '100%' : '50%', tx: i < 3 ? '0' : i > n - 4 ? '-100%' : '-50%',
           enter: () => this.setState({ hb: i }), leave: () => this.setState({ hb: null }) }; }),
-      gPos: (T.guide / max * 100).toFixed(2), gLabel: T.guideLabel, xl: [0, 6, 12, 18, 23].map(i => lbl(pts[i]))
+      gPos: (T.guide / max * 100).toFixed(2), gLabel: T.guideLabel, xl: [0, 0.25, 0.5, 0.75, 1].map(f => { const p = pts[Math.round(f * (n - 1))]; return week ? this.dayLabel(p.at, c.tz) : lbl(p); })
     };
   }
 
@@ -1185,7 +1224,7 @@ class Component extends DCLogic {
 
     const cityTypes = this.ORDER.map(id => { const X = this.TYPES[id]; const v = city.v[id]; const on = id === t; const bb = v != null ? this.band(id, v) : null;
       return { name: X.name, icon: X.icon, value: v != null ? this.fmt(id, v) : '—', unit: v != null ? X.unit : 'No sensor yet', chip: bb ? bb.short : 'Not covered', chipBg: bb ? bb.bg : '#F3F3F3', chipFg: bb ? bb.fg : '#646366', bd: on ? '#2A2A2B' : '#E6E6E6', bw: on ? '2px' : '1px', op: v != null ? 1 : 0.7, onClick: () => this.setType(id) }; });
-    const ranges = ['24h', '7d', '30d'].map(r => { const on = r === s.range; return { label: r === '24h' ? '24 hours' : r === '7d' ? '7 days' : '30 days', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2A2A2B' : '#424143', sh: on ? '0 1px 2px rgba(0,0,0,.08)' : 'none', onClick: () => this.setState({ range: r }) }; });
+    const ranges = ['24h', '7d', '30d'].map(r => { const on = r === s.range; return { label: r === '24h' ? '24 hours' : r === '7d' ? '7 days' : '30 days', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2A2A2B' : '#424143', sh: on ? '0 1px 2px rgba(0,0,0,.08)' : 'none', onClick: () => { this.setState({ range: r, hb: null }); if (r !== '24h') this.loadHistory(); } }; });
     // Beside each sensor's reading: the temperature its node logs, or on the Weather tab
     // the humidity (with "feels like" under the temperature).
     const wxById = {}; this.sensors(city, 'weather').forEach(x => { wxById[x.id] = x; });

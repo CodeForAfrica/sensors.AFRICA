@@ -38,6 +38,33 @@ jobs:
         run: node .github/scripts/grafana-data.mjs redesign/data/live.json
         env:
           GRAFANA_TOKEN: ${{ secrets.GRAFANA_TOKEN }}
+      # The 7- and 30-day history covers whole UTC days, so it changes only at midnight
+      # UTC. The first run of each day fetches it (about a minute) and caches it; later
+      # runs that day reuse the cached copy. If the fetch fails, the latest older copy
+      # is published instead and the next run tries again.
+      - name: Note the date (UTC)
+        id: day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Restore the history
+        id: history
+        uses: actions/cache/restore@v6
+        with:
+          path: redesign/data/history.json
+          key: grafana-history-${{ steps.day.outputs.day }}
+          restore-keys: grafana-history-
+      - name: Fetch the 7- and 30-day history from Grafana
+        id: fetch-history
+        if: steps.history.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: node .github/scripts/grafana-data.mjs --history redesign/data/history.json
+        env:
+          GRAFANA_TOKEN: ${{ secrets.GRAFANA_TOKEN }}
+      - name: Cache the history for the rest of the day
+        if: steps.fetch-history.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: redesign/data/history.json
+          key: grafana-history-${{ steps.day.outputs.day }}
       - uses: actions/configure-pages@v6
         id: pages
       # One page per address (/air/, /explore/kenya/nairobi/ ...), redirects from the
