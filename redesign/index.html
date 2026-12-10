@@ -281,7 +281,7 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
       </sc-for>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;margin-top:40px;padding:32px;background:#FFFFFF;border:1px solid #E6E6E6;border-radius:8px">
-      <div style="max-width:620px"><h3 style="margin:0 0 8px;font:600 28px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em">Your city can't fix what it can't see.</h3><p style="margin:0;font:400 15px/1.6 Inter,system-ui,sans-serif;color:#424143">Host a sensor at your home, school or office and put your street on the map. No lab coat required — just a window ledge and Wi-Fi.</p></div>
+      <div style="max-width:620px"><h3 style="margin:0 0 8px;font:600 28px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em">Your city can't fix what it can't see.</h3><p style="margin:0;font:400 15px/1.6 Inter,system-ui,sans-serif;color:#424143">Host a sensor at your home, school or office and put your street on the map.</p></div>
       <span onClick="{{ nav.host }}" style="display:inline-flex;align-items:center;gap:8px;font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:15px 20px;background:#1A995B;color:#FFFFFF;border-radius:8px;cursor:pointer;white-space:nowrap" style-hover="opacity:.82">Get started — join the network<i class="ph ph-arrow-right" style="font-size:14px"></i></span>
     </div>
   </section>
@@ -532,7 +532,7 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
     <div style="padding:48px max(24px,calc((100% - 1280px)/2)) 48px">
       <p style="margin:0 0 16px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#646366">Host a sensor</p>
       <h1 style="margin:0 0 18px;max-width:20ch;font:600 clamp(40px,5.4vw,60px)/1.06 Inter,system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance">Your city can't fix what it can't see.</h1>
-      <p style="margin:0;max-width:56ch;font:400 18px/1.6 Inter,system-ui,sans-serif;color:#424143">Host a sensor at your home, school or office and put your street on the map. No lab coat required — just a window ledge and Wi-Fi.</p>
+      <p style="margin:0;max-width:56ch;font:400 18px/1.6 Inter,system-ui,sans-serif;color:#424143">Host a sensor at your home, school or office and put your street on the map.</p>
     </div>
   </section>
   <section style="padding:44px max(24px,calc((100% - 1280px)/2)) 56px">
@@ -1368,7 +1368,7 @@ class Component extends DCLogic {
 
     const steps = [
       { n: 1, img: 'assets/how/sensor-kit.jpg', alt: 'A sensors.AFRICA air sensor: a particulate sensor wired to a small circuit board in a metal case', credit: '', title: 'Get a sensor', body: 'We use open-source Luftdaten technology built around the SDS011 particulate sensor — cheap enough for a household, accurate enough for a newsroom.' },
-      { n: 2, img: 'assets/how/sensor-mounted.jpg', alt: 'An air quality sensor in a grey pipe housing, tied to a balcony railing', credit: '', title: 'Mount it & connect', body: 'Fix it outside a window or on a balcony, connect it to Wi-Fi, and it starts measuring PM2.5 and PM10 in the air around your home.' },
+      { n: 2, img: 'assets/how/sensor-mounted.jpg', alt: 'An air quality sensor in a grey pipe housing, tied to a balcony railing', credit: '', title: 'Mount it & connect', body: 'Fix it outside a window or on a balcony, switch it on, and it starts measuring PM2.5 and PM10 in the air around your home.' },
       { n: 3, img: 'assets/how/on-the-map.jpg', alt: 'Satellite view of central Nairobi with a green marker on a sensor at the University of Nairobi', credit: 'Nairobi · imagery Esri, Maxar', title: 'Your data goes public', body: 'Readings stream to the open sensors.AFRICA platform — mapped, archived and free for journalists, researchers and neighbours to use.' }
     ];
     const faqDefs = [
@@ -1424,7 +1424,7 @@ class Component extends DCLogic {
       faqs, siteChips, measureChips, sent: s.sent, notSent: !s.sent,
       submitHost: e => { e.preventDefault(); this.setState({ sent: true }); }, resetForm: () => this.setState({ sent: false }),
       pillars: [
-        { icon: 'ph-users-three', title: 'Citizens host the sensors', body: 'Homes, schools and offices host low-cost, open-source sensors on window ledges and rooftops. No lab coat required — just a window ledge and Wi-Fi.' },
+        { icon: 'ph-users-three', title: 'Citizens host the sensors', body: 'Homes, schools and offices host low-cost, open-source sensors on window ledges and rooftops.' },
         { icon: 'ph-database', title: 'Readings become open data', body: 'Every reading streams to the open platform, where it is mapped, archived and free to download, query and republish.' },
         { icon: 'ph-newspaper', title: 'Newsrooms turn data into stories', body: 'Journalists and researchers use the readings to report on pollution, hold authorities to account and help cities act.' }
       ],
