@@ -6,6 +6,11 @@
 <base href="./">
 <script>(function (b) { b.href = b.href; })(document.querySelector('base'));</script>
 <title>sensors.AFRICA · Open citizen data</title>
+<link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#0626A9">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -43,6 +48,7 @@ input,select,button,textarea{font-family:inherit}
 @keyframes sa-blink{0%,100%{opacity:1}50%{opacity:.25}}
 html[data-theme="dark"]{filter:invert(1) hue-rotate(180deg) contrast(.82);background:#FFFFFF}
 html[data-theme="dark"] img:not([src*="logo"]),html[data-theme="dark"] image-slot,html[data-theme="dark"] .leaflet-marker-pane,html[data-theme="dark"] .leaflet-tooltip-pane,html[data-theme="dark"] .leaflet-popup-pane{filter:contrast(1.22) hue-rotate(180deg) invert(1)}
+html[data-theme="dark"] .sa-brand{filter:contrast(1.22) hue-rotate(180deg) invert(1)}
 html{transition:filter .3s}
 .sa-staff-grid{container-type:inline-size}
 .sa-staff{flex:0 0 100%}
@@ -63,11 +69,11 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
 
 <div style="min-height:100vh;display:flex;flex-direction:column;background:#FFFFFF">
 
-<header style="position:sticky;top:0;z-index:1200;background:rgba(255,255,255,.94);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid #DADADA">
+<header class="sa-brand" style="position:sticky;top:0;z-index:1200;background:#0626A9;color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,.14)">
   <div style="display:flex;align-items:center;gap:20px;padding:0 max(24px,calc((100% - 1280px)/2))">
     <div onClick="{{ nav.home }}" style="display:grid;gap:7px;flex:none;padding:16px 0;cursor:pointer" style-hover="opacity:.7">
-      <div style="position:relative;line-height:0">{{ logoPing }}<img src="assets/sensors-africa-logo.png" alt="sensors.AFRICA" style="position:relative;height:36px;width:auto;display:block"></div>
-      <span style="display:inline-flex;align-items:center;gap:6px;font:500 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#646366;white-space:nowrap">{{ liveDot }}Open citizen data</span>
+      <div style="position:relative;line-height:0">{{ logoPing }}<img src="assets/sensors-africa-logo-white.png" alt="sensors.AFRICA" style="position:relative;height:36px;width:auto;display:block"></div>
+      <span style="display:inline-flex;align-items:center;gap:6px;font:500 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78);white-space:nowrap">{{ liveDotLight }}Open citizen data</span>
     </div>
     <nav aria-label="Main" style="display:flex;align-items:stretch;gap:0 18px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase">
       <div style="display:flex;align-items:stretch;gap:0 16px;flex:none">
@@ -75,14 +81,14 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
           <span onClick="{{ n.onClick }}" style="display:flex;align-items:center;gap:7px;padding:30px 0 28px;margin-bottom:-1px;border-bottom:2px solid {{ n.bd }};color:{{ n.fg }};font-weight:{{ n.fw }};white-space:nowrap;cursor:pointer" style-hover="opacity:.7"><sc-if value="{{ n.eq }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;gap:.1em;width:1em;height:1em;font-size:17px;letter-spacing:0"><i class="sa-anim" style="width:.1em;height:0.35em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.42s ease-in-out 0.00s 6"></i><i class="sa-anim" style="width:.1em;height:0.7em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.5s ease-in-out 0.05s 5"></i><i class="sa-anim" style="width:.1em;height:1em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.36s ease-in-out 0.10s 7"></i><i class="sa-anim" style="width:.1em;height:0.6em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.46s ease-in-out 0.15s 5"></i><i class="sa-anim" style="width:.1em;height:0.4em;border-radius:.05em;background:currentColor;display:block;animation:sa-eq 0.4s ease-in-out 0.20s 6"></i></span></sc-if><sc-if value="{{ n.noEq }}" hint-placeholder-val="{{ true }}"><i class="ph sa-anim {{ n.icon }}" style="display:inline-block;font-size:17px;letter-spacing:0;animation:{{ n.anim }}"></i></sc-if>{{ n.label }}</span>
         </sc-for>
       </div>
-      <span aria-hidden="true" style="width:1px;height:14px;align-self:center;background:#DADADA;flex:none"></span>
+      <span aria-hidden="true" style="width:1px;height:14px;align-self:center;background:rgba(255,255,255,.3);flex:none"></span>
       <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
         <span onClick="{{ n.onClick }}" style="display:flex;align-items:center;gap:7px;padding:30px 0 28px;margin-bottom:-1px;border-bottom:2px solid {{ n.bd }};color:{{ n.fg }};font-weight:{{ n.fw }};white-space:nowrap;cursor:pointer" style-hover="opacity:.7">{{ n.label }}</span>
       </sc-for>
     </nav>
     <div style="display:flex;align-items:center;gap:8px;flex:none">
-      <span onClick="{{ nav.explore }}" title="Search a city" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer;font-size:19px" style-hover="background:#EDEDED"><i class="ph ph-magnifying-glass"></i></span>
-      <span onClick="{{ toggleTheme }}" title="{{ themeLabel }}" aria-label="{{ themeLabel }}" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer;font-size:19px" style-hover="background:#EDEDED"><i class="ph {{ themeIcon }}"></i></span>
+      <span onClick="{{ nav.explore }}" title="Search a city" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer;font-size:19px" style-hover="background:rgba(255,255,255,.14)"><i class="ph ph-magnifying-glass"></i></span>
+      <span onClick="{{ toggleTheme }}" title="{{ themeLabel }}" aria-label="{{ themeLabel }}" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer;font-size:19px" style-hover="background:rgba(255,255,255,.14)"><i class="ph {{ themeIcon }}"></i></span>
       <span onClick="{{ nav.host }}" style="display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:8px;background:#1A995B;color:#FFFFFF;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer" style-hover="background:#164B3E">Host a sensor</span>
     </div>
   </div>
@@ -124,6 +130,7 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
       </div>
 
       <div style="border:1px solid #DADADA;border-radius:10px;background:#FFFFFF;padding:20px 20px 18px">
+        <sc-if value="{{ sel.picked }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
           <div><div style="font:600 20px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em">{{ sel.name }}</div><div style="font:500 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#646366;margin-top:5px">{{ sel.sub }}</div></div>
           <span style="display:inline-flex;align-items:center;gap:6px;font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:{{ sel.stFg }};padding:6px 8px;background:{{ sel.stBg }};border-radius:6px;white-space:nowrap"><i style="width:6px;height:6px;border-radius:50%;background:{{ sel.stFg }};display:block"></i>{{ sel.pill }}</span>
@@ -146,12 +153,25 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
           <span onClick="{{ openSelCity }}" style="display:inline-flex;align-items:center;gap:8px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;background:#1A995B;color:#FFFFFF;border-radius:8px;cursor:pointer;white-space:nowrap" style-hover="opacity:.82">Open city page<i class="ph ph-arrow-right" style="font-size:14px"></i></span>
           <span onClick="{{ nav.explore }}" style="font:500 12.5px/1.5 Inter,system-ui,sans-serif;color:#1A995B;letter-spacing:.03em;cursor:pointer;white-space:nowrap" style-hover="opacity:.7">Explore the data →</span>
         </div>
+        </sc-if>
+        <sc-if value="{{ sel.unpicked }}" hint-placeholder-val="{{ false }}">
+          <div style="font:600 20px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em">{{ ov.title }}</div>
+          <div style="font:500 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#646366;margin-top:5px">{{ ov.sub }}</div>
+          <sc-if value="{{ ov.top }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ ov.pickTop }}" style="display:flex;align-items:center;gap:12px;margin-top:14px;padding:11px 13px;border:1px solid #E6E6E6;border-radius:8px;cursor:pointer" style-hover="border-color:#2A2A2B">
+              <div style="flex:1;min-width:0"><div style="font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#646366">Highest reading now</div><div style="font:600 15px/1.3 Inter,system-ui,sans-serif;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ ov.topName }}</div></div>
+              <div style="text-align:right;flex:none"><div style="font:600 18px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap">{{ ov.topValue }} <span style="font:400 11px/1 Inter,system-ui,sans-serif;color:#646366">{{ ov.unit }}</span></div><span style="display:inline-block;margin-top:6px;font:600 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:{{ ov.topBg }};color:{{ ov.topFg }}">{{ ov.topBand }}</span></div>
+            </div>
+          </sc-if>
+          <p style="margin:14px 0 0;font:400 14px/1.6 Inter,system-ui,sans-serif;color:#424143">{{ ov.text }}</p>
+        </sc-if>
       </div>
       <p style="margin:auto 0 0;font:400 11px/1.5 Inter,system-ui,sans-serif;color:#8F8E91">{{ sourceNote }}</p>
     </div>
 
     <div style="flex:1 1 520px;min-height:560px;position:relative;background:#EFEFEF">
       <div ref="{{ mapRef }}" style="position:absolute;inset:0;z-index:0"></div>
+      <sc-if value="{{ ov.emptyMap }}" hint-placeholder-val="{{ false }}"><div role="status" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:450;width:min(380px,calc(100% - 48px));box-sizing:border-box;background:rgba(255,255,255,.97);border:1px solid #DADADA;border-radius:10px;padding:22px 24px;box-shadow:0 16px 32px -20px rgba(0,0,0,.3);text-align:center"><i class="ph {{ ov.icon }}" style="font-size:30px;color:{{ ov.color }}"></i><div style="font:600 17px/1.3 Inter,system-ui,sans-serif;margin-top:8px;color:#2A2A2B">{{ ov.emptyTitle }}</div><p style="margin:8px 0 0;font:400 13.5px/1.6 Inter,system-ui,sans-serif;color:#424143">{{ ov.emptyText }}</p></div></sc-if>
       <div style="position:absolute;left:16px;bottom:16px;z-index:500;background:rgba(255,255,255,.96);border:1px solid #DADADA;border-radius:8px;padding:12px 14px;max-width:calc(100% - 100px)">
         <div style="font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2A2A2B;margin-bottom:10px">{{ legendTitle }}</div>
         <div style="display:flex;flex-wrap:wrap;gap:7px 14px"><sc-for list="{{ legend }}" as="l" hint-placeholder-count="6"><span style="display:inline-flex;align-items:center;gap:6px;font:400 11.5px/1.2 Inter,system-ui,sans-serif;color:#424143"><i style="width:10px;height:10px;border-radius:3px;background:{{ l.bg }};display:block"></i>{{ l.label }} <span style="color:#8F8E91">{{ l.range }}</span></span></sc-for></div>
@@ -305,18 +325,34 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
           <div style="text-align:right"><div style="font:600 16px/1 Inter,system-ui,sans-serif;color:#2A2A2B;font-variant-numeric:tabular-nums">{{ c.value }}</div><div style="display:inline-flex;align-items:center;gap:4px;margin-top:5px;font:500 10.5px/1 Inter,system-ui,sans-serif;color:{{ c.band.ink }};white-space:nowrap"><i style="width:6px;height:6px;border-radius:50%;background:{{ c.band.bg }};display:block"></i>{{ c.band.short }}</div></div>
         </div>
       </sc-for>
-      <sc-if value="{{ xEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:24px;font:400 14px/1.6 Inter,system-ui,sans-serif;color:#646366">No cities match. Try another country or band, or clear the search.</p></sc-if>
+      <sc-if value="{{ xEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:24px;font:400 14px/1.6 Inter,system-ui,sans-serif;color:#646366">{{ xEmptyText }}</p></sc-if>
     </div>
     <div style="padding:12px 24px;border-top:1px solid #E6E6E6;display:flex;justify-content:space-between;align-items:center;gap:12px;font:400 12px/1.4 Inter,system-ui,sans-serif;color:#646366"><span>Open data · CC BY 4.0</span><button onClick="{{ nav.data }}" style="display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid #DADADA;border-radius:8px;background:#FFFFFF;color:#2A2A2B;font:500 13px/1 Inter,system-ui,sans-serif;cursor:pointer" style-hover="border-color:#2A2A2B"><i class="ph ph-download-simple" style="font-size:15px"></i>Download CSV</button></div>
   </aside>
   <div style="flex:1 1 480px;position:relative;min-height:600px;height:calc(100vh - 73px);background:#EFEFEF">
     <div ref="{{ mapRef }}" style="position:absolute;inset:0;z-index:0"></div>
+    <sc-if value="{{ ov.emptyMap }}" hint-placeholder-val="{{ false }}"><div role="status" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:450;width:min(380px,calc(100% - 48px));box-sizing:border-box;background:rgba(255,255,255,.97);border:1px solid #DADADA;border-radius:10px;padding:22px 24px;box-shadow:0 16px 32px -20px rgba(0,0,0,.3);text-align:center"><i class="ph {{ ov.icon }}" style="font-size:30px;color:{{ ov.color }}"></i><div style="font:600 17px/1.3 Inter,system-ui,sans-serif;margin-top:8px;color:#2A2A2B">{{ ov.emptyTitle }}</div><p style="margin:8px 0 0;font:400 13.5px/1.6 Inter,system-ui,sans-serif;color:#424143">{{ ov.emptyText }}</p></div></sc-if>
+    <sc-if value="{{ ov.mapCard }}" hint-placeholder-val="{{ true }}">
     <div style="position:absolute;top:16px;right:16px;z-index:500;width:min(300px,calc(100% - 32px));background:#FFFFFF;border:1px solid #DADADA;border-radius:10px;padding:18px;box-shadow:0 16px 32px -20px rgba(0,0,0,.3)">
+      <sc-if value="{{ sel.picked }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;justify-content:space-between;gap:10px"><div><div style="font:600 18px/1.2 Inter,system-ui,sans-serif">{{ sel.name }}</div><div style="font:500 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#646366;margin-top:4px">{{ sel.country }}</div></div><sc-if value="{{ sel.has }}" hint-placeholder-val="{{ true }}"><span style="align-self:flex-start;font:600 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:{{ sel.band.bg }};color:{{ sel.band.fg }}">{{ sel.band.short }}</span></sc-if></div>
       <sc-if value="{{ sel.has }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:baseline;gap:6px;margin:14px 0 4px"><span style="font:600 40px/1 Inter,system-ui,sans-serif;letter-spacing:-.03em">{{ sel.value }}</span><span style="font:400 12px/1 Inter,system-ui,sans-serif;color:#646366;white-space:nowrap">{{ sel.unit }} {{ sel.metric }}</span></div><div style="font:400 12.5px/1.5 Inter,system-ui,sans-serif;color:#424143">{{ sel.sensors }} · {{ sel.updated }}</div></sc-if>
       <sc-if value="{{ sel.none }}" hint-placeholder-val="{{ false }}"><p style="margin:12px 0 0;font:400 13px/1.55 Inter,system-ui,sans-serif;color:#424143">{{ sel.noneShort }}</p></sc-if>
       <span onClick="{{ openSelCity }}" style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;background:#1A995B;color:#FFFFFF;border-radius:8px;cursor:pointer" style-hover="opacity:.82">Open city page<i class="ph ph-arrow-right" style="font-size:14px"></i></span>
+      </sc-if>
+      <sc-if value="{{ sel.unpicked }}" hint-placeholder-val="{{ false }}">
+        <div style="font:600 18px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em">{{ ov.title }}</div>
+        <div style="font:500 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#646366;margin-top:5px">{{ ov.sub }}</div>
+        <sc-if value="{{ ov.top }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ ov.pickTop }}" style="display:flex;align-items:center;gap:12px;margin-top:14px;padding:11px 13px;border:1px solid #E6E6E6;border-radius:8px;cursor:pointer" style-hover="border-color:#2A2A2B">
+            <div style="flex:1;min-width:0"><div style="font:500 10px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#646366">Highest reading now</div><div style="font:600 15px/1.3 Inter,system-ui,sans-serif;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ ov.topName }}</div></div>
+            <div style="text-align:right;flex:none"><div style="font:600 18px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap">{{ ov.topValue }} <span style="font:400 11px/1 Inter,system-ui,sans-serif;color:#646366">{{ ov.unit }}</span></div><span style="display:inline-block;margin-top:6px;font:600 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;background:{{ ov.topBg }};color:{{ ov.topFg }}">{{ ov.topBand }}</span></div>
+          </div>
+        </sc-if>
+        <p style="margin:14px 0 0;font:400 13px/1.55 Inter,system-ui,sans-serif;color:#424143">{{ ov.text }}</p>
+      </sc-if>
     </div>
+    </sc-if>
     <div style="position:absolute;left:16px;bottom:16px;z-index:500;background:rgba(255,255,255,.96);border:1px solid #DADADA;border-radius:8px;padding:12px 14px;max-width:calc(100% - 100px)">
       <div style="font:600 10px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px">{{ legendTitle }}</div>
       <div style="display:flex;flex-wrap:wrap;gap:7px 14px"><sc-for list="{{ legend }}" as="l" hint-placeholder-count="6"><span style="display:inline-flex;align-items:center;gap:6px;font:400 11.5px/1.2 Inter,system-ui,sans-serif;color:#424143"><i style="width:10px;height:10px;border-radius:3px;background:{{ l.bg }};display:block"></i>{{ l.label }} <span style="color:#8F8E91">{{ l.range }}</span></span></sc-for></div>
@@ -652,37 +688,37 @@ html[data-theme="dark"] .sa-staff:hover img,html[data-theme="dark"] .sa-staff:fo
 </main>
 </sc-if>
 
-<footer style="margin-top:auto;border-top:1px solid #DADADA">
-  <div style="border-bottom:1px solid #DADADA;padding:36px max(24px,calc((100% - 1280px)/2));display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between">
-    <div><div style="font:700 32px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em">Subscribe</div><div style="font:400 15px/1.5 Inter,system-ui,sans-serif;color:#424143;margin-top:8px">Monthly readings and new stories from the network</div></div>
-    <div style="display:flex;align-items:center;gap:8px;padding:4px 4px 4px 20px;background:#F3F3F3;border:1px solid #E6E6E6;border-radius:999px;width:min(360px,100%);box-sizing:border-box"><input type="email" placeholder="you@example.org" aria-label="Email" style="flex:1;min-width:0;border:0;outline:none;background:transparent;font:400 14px/1 Inter,system-ui,sans-serif;color:#2A2A2B"><span style="flex:none;font:600 14px/1 Inter,system-ui,sans-serif;padding:13px 22px;background:#1A995B;color:#FFFFFF;border-radius:999px;cursor:pointer">Subscribe</span></div>
+<footer class="sa-brand" style="margin-top:auto;background:#0626A9;color:#FFFFFF">
+  <div style="border-bottom:1px solid rgba(255,255,255,.18);padding:36px max(24px,calc((100% - 1280px)/2));display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between">
+    <div><div style="font:700 32px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.025em">Subscribe</div><div style="font:400 15px/1.5 Inter,system-ui,sans-serif;color:rgba(255,255,255,.85);margin-top:8px">Monthly readings and new stories from the network</div></div>
+    <div style="display:flex;align-items:center;gap:8px;padding:4px 4px 4px 20px;background:#FFFFFF;border:1px solid #FFFFFF;border-radius:999px;width:min(360px,100%);box-sizing:border-box"><input type="email" placeholder="you@example.org" aria-label="Email" style="flex:1;min-width:0;border:0;outline:none;background:transparent;font:400 14px/1 Inter,system-ui,sans-serif;color:#2A2A2B"><span style="flex:none;font:600 14px/1 Inter,system-ui,sans-serif;padding:13px 22px;background:#1A995B;color:#FFFFFF;border-radius:999px;cursor:pointer">Subscribe</span></div>
   </div>
   <div style="padding:32px max(24px,calc((100% - 1280px)/2)) 24px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 64px;align-items:start">
     <div>
-    <img src="assets/sensors-africa-logo.png" alt="sensors.AFRICA" style="height:34px;width:auto;display:block">
-    <p style="margin:16px 0 0;max-width:560px;font:400 14px/1.7 Inter,system-ui,sans-serif;color:#424143">sensors.AFRICA is a pan-African citizen science initiative that uses low-cost sensors to monitor air, sound and water pollution, giving citizens actionable, open data about their cities. All data is released under a Creative Commons Attribution Licence.</p>
+    <img src="assets/sensors-africa-logo-white.png" alt="sensors.AFRICA" style="height:34px;width:auto;display:block">
+    <p style="margin:16px 0 0;max-width:560px;font:400 14px/1.7 Inter,system-ui,sans-serif;color:rgba(255,255,255,.85)">sensors.AFRICA is a pan-African citizen science initiative that uses low-cost sensors to monitor air, sound and water pollution, giving citizens actionable, open data about their cities. All data is released under a Creative Commons Attribution Licence.</p>
     </div>
     <div>
-      <p style="margin:0 0 12px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#646366">Who we are part of</p>
-      <p style="margin:0;max-width:480px;font:400 14px/1.7 Inter,system-ui,sans-serif;color:#424143">sensors.AFRICA is an initiative of Code for Africa (CfA), a network of civic technology and data journalism labs across the continent, run in partnership with PLUS.</p>
+      <p style="margin:0 0 12px;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)">Who we are part of</p>
+      <p style="margin:0;max-width:480px;font:400 14px/1.7 Inter,system-ui,sans-serif;color:rgba(255,255,255,.85)">sensors.AFRICA is an initiative of Code for Africa (CfA), a network of civic technology and data journalism labs across the continent, run in partnership with PLUS.</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:22px">
-        <a href="https://codeforafrica.org/" target="_blank" rel="noopener" title="Code for Africa" style="display:block" style-hover="opacity:.7"><img src="assets/code-for-africa-logo.png" alt="Code for Africa" width="267" height="120" style="height:44px;width:auto;display:block"></a>
-        <a href="https://theplusalliance.org/" target="_blank" rel="noopener" title="PLUS Alliance" style="display:block" style-hover="opacity:.7"><img src="assets/plus-alliance-logo.png" alt="PLUS Alliance" width="123" height="125" style="height:44px;width:auto;display:block"></a>
+        <a href="https://codeforafrica.org/" target="_blank" rel="noopener" title="Code for Africa" style="display:block" style-hover="opacity:.7"><img src="assets/code-for-africa-logo.png" alt="Code for Africa" width="267" height="120" style="height:44px;width:auto;display:block;filter:brightness(0) invert(1)"></a>
+        <a href="https://theplusalliance.org/" target="_blank" rel="noopener" title="PLUS Alliance" style="display:block" style-hover="opacity:.7"><img src="assets/plus-alliance-logo.png" alt="PLUS Alliance" width="123" height="125" style="height:44px;width:auto;display:block;filter:brightness(0) invert(1)"></a>
       </div>
     </div>
     </div>
-    <nav style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 30px;border-top:1px solid #EBEBEB;border-bottom:1px solid #EBEBEB;padding:20px 0;font:400 15px/1.3 Inter,system-ui,sans-serif">
-      <sc-for list="{{ footLinks }}" as="l" hint-placeholder-count="8"><span onClick="{{ l.onClick }}" style="color:#424143;cursor:pointer" style-hover="color:#2A2A2B">{{ l.label }}</span></sc-for>
+    <nav style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 30px;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);padding:20px 0;font:400 15px/1.3 Inter,system-ui,sans-serif">
+      <sc-for list="{{ footLinks }}" as="l" hint-placeholder-count="8"><span onClick="{{ l.onClick }}" style="color:rgba(255,255,255,.88);cursor:pointer" style-hover="color:#FFFFFF">{{ l.label }}</span></sc-for>
     </nav>
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:20px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:#646366"><span>© 2026 sensors.AFRICA · CC BY 4.0</span><span style="display:flex;gap:16px;font-size:18px"><a href="https://x.com/sensorsAFRICA" target="_blank" rel="noopener" aria-label="sensors.AFRICA on X" title="X" style="color:#424143;display:flex" style-hover="color:#1A995B"><i class="ph ph-x-logo"></i></a><a href="https://www.facebook.com/CodeForAfrica/" target="_blank" rel="noopener" aria-label="Code for Africa on Facebook" title="Facebook" style="color:#424143;display:flex" style-hover="color:#1A995B"><i class="ph ph-facebook-logo"></i></a><a href="https://medium.com/@sensors.AFRICA" target="_blank" rel="noopener" aria-label="sensors.AFRICA on Medium" title="Medium" style="color:#424143;display:flex" style-hover="color:#1A995B"><i class="ph ph-medium-logo"></i></a><a href="https://github.com/CodeForAfrica/sensors.AFRICA" target="_blank" rel="noopener" aria-label="sensors.AFRICA on GitHub" title="GitHub" style="color:#424143;display:flex" style-hover="color:#1A995B"><i class="ph ph-github-logo"></i></a><a href="https://www.instagram.com/sensorsAFRICA/" target="_blank" rel="noopener" aria-label="sensors.AFRICA on Instagram" title="Instagram" style="color:#424143;display:flex" style-hover="color:#1A995B"><i class="ph ph-instagram-logo"></i></a></span></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:20px;font:400 13px/1.4 Inter,system-ui,sans-serif;color:rgba(255,255,255,.72)"><span>© 2026 sensors.AFRICA · CC BY 4.0</span><span style="display:flex;gap:16px;font-size:18px"><a href="https://x.com/sensorsAFRICA" target="_blank" rel="noopener" aria-label="sensors.AFRICA on X" title="X" style="color:rgba(255,255,255,.88);display:flex" style-hover="color:#FFFFFF"><i class="ph ph-x-logo"></i></a><a href="https://www.facebook.com/CodeForAfrica/" target="_blank" rel="noopener" aria-label="Code for Africa on Facebook" title="Facebook" style="color:rgba(255,255,255,.88);display:flex" style-hover="color:#FFFFFF"><i class="ph ph-facebook-logo"></i></a><a href="https://medium.com/@sensors.AFRICA" target="_blank" rel="noopener" aria-label="sensors.AFRICA on Medium" title="Medium" style="color:rgba(255,255,255,.88);display:flex" style-hover="color:#FFFFFF"><i class="ph ph-medium-logo"></i></a><a href="https://github.com/CodeForAfrica/sensors.AFRICA" target="_blank" rel="noopener" aria-label="sensors.AFRICA on GitHub" title="GitHub" style="color:rgba(255,255,255,.88);display:flex" style-hover="color:#FFFFFF"><i class="ph ph-github-logo"></i></a><a href="https://www.instagram.com/sensorsAFRICA/" target="_blank" rel="noopener" aria-label="sensors.AFRICA on Instagram" title="Instagram" style="color:rgba(255,255,255,.88);display:flex" style-hover="color:#FFFFFF"><i class="ph ph-instagram-logo"></i></a></span></div>
   </div>
 </footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;defaultLayer&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Air&quot;,&quot;Weather&quot;,&quot;Sound&quot;,&quot;Water&quot;,&quot;Radiation&quot;],&quot;default&quot;:&quot;Air&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;mapTiles&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Light&quot;,&quot;Street&quot;],&quot;default&quot;:&quot;Light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;headerGradient&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = Object.assign({ view: 'home', type: null, cityId: 'nairobi', range: '24h', q: '', xq: '', country: 'All', sent: false, faq: 0, storyTag: 'All', site: 'Home', measure: { air: true }, live: null, liveState: 'loading', liveAt: 0, history: null, historyState: 'idle', theme: (() => { try { return localStorage.getItem('sa-theme') || 'light'; } catch (e) { return 'light'; } })() }, this.parseRoute());
+  state = Object.assign({ view: 'home', type: null, cityId: null, range: '24h', q: '', xq: '', country: 'All', sent: false, faq: 0, storyTag: 'All', site: 'Home', measure: { air: true }, live: null, liveState: 'loading', liveAt: 0, history: null, historyState: 'idle', theme: (() => { try { return localStorage.getItem('sa-theme') || 'light'; } catch (e) { return 'light'; } })() }, this.parseRoute());
   mapRef = React.createRef();
 
   PAL = [
@@ -1066,11 +1102,11 @@ class Component extends DCLogic {
       const Reset = L.Control.extend({ options: { position: 'bottomright' }, onAdd: () => {
         const w = L.DomUtil.create('div', 'leaflet-bar sa-reset'); const btn = L.DomUtil.create('a', '', w);
         btn.href = '#'; btn.title = 'Zoom out to Africa'; btn.setAttribute('aria-label', 'Zoom out to Africa'); btn.innerHTML = '<i class="ph ph-globe-hemisphere-east"></i>';
-        L.DomEvent.on(btn, 'click', e => { L.DomEvent.stop(e); map.closePopup(); map.flyTo([2, 22], 3, { duration: 0.8 }); });
+        L.DomEvent.on(btn, 'click', e => { L.DomEvent.stop(e); this.setState({ cityId: null }); map.closePopup(); map.flyTo([2, 22], 3, { duration: 0.8 }); });
         return w; } });
       new Reset().addTo(map);
       map.createPane('labels'); map.getPane('labels').style.zIndex = 350; map.getPane('labels').style.pointerEvents = 'none';
-      this.tiles = L.tileLayer(tileUrl, { attribution: '&copy; OpenStreetMap contributors &copy; Esri', maxZoom: 15 }).addTo(map);
+      this.tiles = new (this.seaTiles())(tileUrl, { attribution: '&copy; OpenStreetMap contributors &copy; Esri', maxZoom: 15, tint: !street }).addTo(map);
       this.labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 15, pane: 'labels' });
       this.cluster = L.markerClusterGroup({ maxClusterRadius: 44, showCoverageOnHover: false, spiderfyOnMaxZoom: true, disableClusteringAtZoom: 14, iconCreateFunction: cl => this.clusterIcon(cl) }).addTo(map);
       this.layer = L.layerGroup().addTo(map);
@@ -1087,13 +1123,44 @@ class Component extends DCLogic {
       this._lvl = 0;
       setTimeout(() => this.map && this.map.invalidateSize(), 250);
     }
-    if (this._tileUrl !== tileUrl) { this._tileUrl = tileUrl; this.tiles.setUrl(tileUrl); if (street) this.labels.remove(); else this.labels.addTo(this.map); }
+    if (this._tileUrl !== tileUrl) { this._tileUrl = tileUrl; this.tiles.options.tint = !street; this.tiles.setUrl(tileUrl); if (street) this.labels.remove(); else this.labels.addTo(this.map); }
     const sig = this.typeId() + '|' + this.state.cityId + '|' + this.state.liveAt;
     if (sig !== this._sig) { this._sig = sig; this.drawMarkers(); }
     if (this._fit) {
       const f = this._fit; this._fit = null;
       setTimeout(() => { const map = this.map; if (!map) return; map.invalidateSize(); if (f.bounds) map.fitBounds(f.bounds, { padding: [60, 60], maxZoom: 11 }); else map.setView(f.center, f.zoom); }, 300);
     }
+  }
+  // The grey basemap draws sea and lakes in a flat grey (208,207,212) next to land at 239.
+  // Tiles are redrawn on a canvas with that grey turned light blue; the blend at the coast
+  // is kept by shifting each pixel by how close it is to the water grey.
+  seaTiles() {
+    return this._SeaTiles || (this._SeaTiles = L.TileLayer.extend({
+      createTile(coords, done) {
+        if (!this.options.tint) return L.TileLayer.prototype.createTile.call(this, coords, done);
+        const tile = document.createElement('canvas'), img = new Image();
+        tile.width = tile.height = 256;
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          const g = tile.getContext('2d', { willReadFrequently: true });
+          g.drawImage(img, 0, 0, 256, 256);
+          try {
+            const d = g.getImageData(0, 0, 256, 256), a = d.data, dr = 196 - 208, dg = 222 - 207, db = 241 - 212;
+            for (let i = 0; i < a.length; i += 4) {
+              const l = (a[i] + a[i + 1] + a[i + 2]) / 3;
+              if (l < 200 || l > 237) continue;
+              const w = Math.min(1, (237 - l) / 29);
+              a[i] += dr * w; a[i + 1] += dg * w; a[i + 2] += db * w;
+            }
+            g.putImageData(d, 0, 0);
+          } catch (e) {}
+          done(null, tile);
+        };
+        img.onerror = e => done(e, tile);
+        img.src = this.getTileUrl(coords);
+        return tile;
+      }
+    }));
   }
   sensorPopup(c, s, t) {
     const T = this.TYPES[t], ok = s.v != null, b = ok ? this.band(t, s.v) : this.NO_BAND, d = document.createElement('div');
@@ -1184,6 +1251,26 @@ class Component extends DCLogic {
       vsGuide: !has ? '' : T.diff ? (cv > T.guide ? 'This is ' + this.fmt(t, cv - T.guide) + ' ' + T.unit + ' above the ' + T.guideLabel.replace(/^Heat/, 'heat') + '.' : 'This is within the ' + T.guideLabel.replace(/^Heat/, 'heat') + '.') + (t === 'weather' ? ' ' + this.feels(t, city.m.weather) + '.' : '')
         : ratio >= 1.05 ? 'This is ' + ratio.toFixed(1) + '× the ' + T.guideLabel + '.' : 'This is within the ' + T.guideLabel + '.'
     };
+    // With no city picked the map cards give an overview of the measure instead of a city.
+    // Measures with no data source yet (water, radiation) are still in R&D: their maps say so.
+    sel.picked = isCountry || this.CITIES.some(c => c.id === s.cityId); sel.unpicked = !sel.picked;
+    const top = withT.reduce((a, c) => !a || c.v[t] > a.v[t] ? c : a, null), topB = top && this.band(t, top.v[t]);
+    const rnd = !this.MEASURES[t], what = (t === 'water' ? 'Water quality' : T.name) + ' monitoring', lower = T.name.toLowerCase();
+    const emptyMap = ready && !withT.length;
+    const ov = {
+      title: emptyMap ? (rnd ? what + ' is coming' : 'No ' + lower + ' readings right now') : ready ? 'Pick a city' : T.name,
+      sub: ready ? (rnd && emptyMap ? 'In research and development' : withT.length + ' ' + (withT.length === 1 ? 'city' : 'cities') + ' · ' + sensorsTotal + ' sensors') : '',
+      top: !!top, topName: top ? top.name + ', ' + top.country : '', topValue: top ? this.fmt(t, top.v[t]) : '', unit: T.unit,
+      topBand: topB ? topB.short : '', topBg: topB ? topB.bg : '#EDEDED', topFg: topB ? topB.fg : '#2A2A2B',
+      pickTop: () => top && this.selectCity(top.id, true),
+      emptyMap, mapCard: !emptyMap, icon: T.icon, color: T.color,
+      emptyTitle: rnd ? what + ' is still in R&D' : 'No ' + lower + ' readings right now',
+      emptyText: rnd ? what + ' is still in its research and development phase. Readings will be added to this map as soon as they are available.'
+        : 'None of the ' + lower + ' sensors has sent a reading recently. Readings will appear on this map as soon as they report.'
+    };
+    const live = this.ORDER.filter(k => this.CITIES.some(c => c.v[k] != null)).map(k => this.TYPES[k].name);
+    const liveList = live.length > 1 ? live.slice(0, -1).join(', ') + ' and ' + live[live.length - 1] : live[0];
+    ov.text = !ready ? sel.noneText : emptyMap ? (rnd ? 'No sensors report this yet, so the map is empty for now.' : 'The map will fill in as soon as sensors report.') + (liveList ? ' ' + liveList + ' readings are live: pick one above.' : '') : 'Click a marker on the map, or search for a city, to see its latest ' + T.metric + ' reading.';
 
     const typeTabs = this.ORDER.map(id => { const on = id === t; const X = this.TYPES[id]; return { name: X.name, icon: X.icon, eq: on && id === 'sound', noEq: !(on && id === 'sound'), anim: on ? this.ANIM[id] : 'none', ic: on ? X.color : 'currentColor', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2A2A2B' : '#424143', sh: on ? '0 1px 2px rgba(0,0,0,.08),0 0 0 1px rgba(42,42,43,.08)' : 'none', onClick: () => this.setType(id) }; });
 
@@ -1265,9 +1352,9 @@ class Component extends DCLogic {
 
     const nT = this.ORDER.length;
     const navDefs = this.ORDER.map(k => [this.TYPES[k].name, k]).concat([['Explore data', 'explore'], ['Stories', 'stories'], ['About', 'about'], ['Open data', 'data']]);
-    const typeNav = this.ORDER.map(k => { const on = ['topic', 'explore', 'home'].includes(s.view) && t === k, col = this.TYPES[k].color; return { label: this.TYPES[k].name, eq: on && k === 'sound', noEq: !(on && k === 'sound'), anim: on ? this.ANIM[k] : 'none', icon: (on ? 'ph-fill ' : '') + this.TYPES[k].icon, bd: on ? col : 'transparent', fg: on ? col : '#424143', fw: on ? 700 : 500, onClick: () => this.setState({ view: 'topic', type: k }) }; });
+    const typeNav = this.ORDER.map(k => { const on = ['topic', 'explore', 'home'].includes(s.view) && t === k, col = this.TYPES[k].color; return { label: this.TYPES[k].name, eq: on && k === 'sound', noEq: !(on && k === 'sound'), anim: on ? this.ANIM[k] : 'none', icon: (on ? 'ph-fill ' : '') + this.TYPES[k].icon, bd: on ? '#FFFFFF' : 'transparent', fg: on ? '#FFFFFF' : 'rgba(255,255,255,.8)', fw: on ? 700 : 500, onClick: () => this.setState({ view: 'topic', type: k }) }; });
     const navItems = navDefs.slice(nT).map(([label, k]) => { const on = s.view === k;
-      return { label, bd: on ? '#1A995B' : 'transparent', fg: on ? '#1A995B' : '#424143', fw: on ? 700 : 500, onClick: () => this.setState({ view: k }) }; });
+      return { label, bd: on ? '#FFFFFF' : 'transparent', fg: on ? '#FFFFFF' : 'rgba(255,255,255,.8)', fw: on ? 700 : 500, onClick: () => this.setState({ view: k }) }; });
     const footLinks = navDefs.map(([label, k], i) => ({ label, onClick: i < nT ? () => this.setState({ view: 'topic', type: k }) : () => this.setState({ view: k }) })).concat([{ label: 'Host a sensor', onClick: () => this.setState({ view: 'host' }) }]);
 
     const steps = [
@@ -1300,8 +1387,9 @@ class Component extends DCLogic {
       v: { home: s.view === 'home', explore: s.view === 'explore', city: s.view === 'city' || isCountry, topic: s.view === 'topic', host: s.view === 'host', stories: s.view === 'stories', about: s.view === 'about', data: s.view === 'data' },
       spectrum: this.props.headerGradient ?? true,
       logoPing: this._ping || (this._ping = React.createElement('span', { 'aria-hidden': true, style: { position: 'absolute', left: 13.5, top: 14, width: 0, height: 0, pointerEvents: 'none' } },
-        [0, 1.1].map(d => React.createElement('span', { key: d, style: { position: 'absolute', left: 0, top: 0, width: 46, height: 46, borderRadius: '50%', border: '1.5px solid #164B3E', transform: 'translate(-50%,-50%) scale(.3)', opacity: 0, animationFillMode: 'backwards', animation: 'sa-ping 2.2s cubic-bezier(.2,.6,.3,1) ' + d + 's infinite' } })))),
+        [0, 1.1].map(d => React.createElement('span', { key: d, style: { position: 'absolute', left: 0, top: 0, width: 46, height: 46, borderRadius: '50%', border: '1.5px solid #FFFFFF', transform: 'translate(-50%,-50%) scale(.3)', opacity: 0, animationFillMode: 'backwards', animation: 'sa-ping 2.2s cubic-bezier(.2,.6,.3,1) ' + d + 's infinite' } })))),
       liveDot: this._dot || (this._dot = React.createElement('i', { style: { width: 5, height: 5, borderRadius: '50%', background: '#164B3E', display: 'block', animation: 'sa-blink 2.2s ease-in-out infinite' } })),
+      liveDotLight: this._dotL || (this._dotL = React.createElement('i', { style: { width: 5, height: 5, borderRadius: '50%', background: '#7FE0A8', display: 'block', animation: 'sa-blink 2.2s ease-in-out infinite' } })),
       themeIcon: s.theme === 'dark' ? 'ph-sun' : 'ph-moon',
       themeLabel: s.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
       toggleTheme: () => this.setState(st => { const theme = st.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('sa-theme', theme); } catch (e) {} return { theme }; }),
@@ -1312,11 +1400,11 @@ class Component extends DCLogic {
       hostLine: withT.length ? 'Homes, schools, clinics and newsrooms already host sensors in ' + withT.length + (withT.length === 1 ? ' city.' : ' cities.') : 'No ' + T.name.toLowerCase() + ' sensors are hosted yet, so yours would be among the first.',
       legendTitle: T.metric + ' (' + T.unit + ')', legend,
       q: s.q, onQ: e => this.setState({ q: e.target.value }), results, hasResults: results.length > 0,
-      xq: s.xq, onXq: e => this.setState({ xq: e.target.value }), countryChips, xlist, xEmpty: xlist.length === 0, xDist, xSorts, xTabs, xSum, xBandOn: !!xBand, clearBand: () => this.setState({ xBand: null }),
+      xq: s.xq, onXq: e => this.setState({ xq: e.target.value }), countryChips, xlist, xEmpty: xlist.length === 0, xEmptyText: ov.emptyMap ? ov.emptyText : 'No cities match. Try another country or band, or clear the search.', xDist, xSorts, xTabs, xSum, xBandOn: !!xBand, clearBand: () => this.setState({ xBand: null }),
       xCount: xlist.length + (xlist.length === 1 ? ' city' : ' cities'), country: s.country, onCountry: e => this.setState({ country: e.target.value, xBand: null }),
       countryOpts: countries.map(c => ({ v: c, label: c === 'All' ? 'All countries' : c })),
-      sel, openSelCity: () => this.openCity(city.id),
-      resetMap: () => this.map && this.map.flyTo([2, 22], 3, { duration: 0.8 }),
+      sel, ov, openSelCity: () => this.openCity(city.id),
+      resetMap: () => { this.setState({ cityId: null }); if (this.map) { this.map.closePopup(); this.map.flyTo([2, 22], 3, { duration: 0.8 }); } },
       tiles, streams, day, dayCity: ready ? dayC.name : 'Your city', dayNav, steps,
       storiesAll: this.STORIES, storiesShown, storyChips, storiesEmpty: storiesShown.length === 0,
       cityTypes, ranges, chart: this.chartModel(city, t, s.range, s.hb), sensorRows, extraCol, sensorsNone: sensorRows.length === 0, cityTotal, cityTotalLabel,
