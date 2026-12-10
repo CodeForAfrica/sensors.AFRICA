@@ -1089,7 +1089,7 @@ class Component extends DCLogic {
     }
   }
 
-  destroyMap() { if (this.map) { try { this.map.off(); this.map.remove(); } catch (e) {} this.map = null; this.mapEl = null; this._sig = null; this.layer = null; this.cluster = null; this.tiles = null; this.labels = null; } }
+  destroyMap() { if (this.map) { try { this.map.off(); this.map.remove(); } catch (e) {} this.map = null; this.mapEl = null; this._sig = null; this.layer = null; this.cluster = null; this.tiles = null; } }
   zoomLevel() { const z = this.map.getZoom(); return z >= 11 ? 2 : z >= 6 ? 1 : 0; }
   syncMap() {
     const el = this.mapRef.current;
@@ -1116,9 +1116,7 @@ class Component extends DCLogic {
         L.DomEvent.on(btn, 'click', e => { L.DomEvent.stop(e); this.setState({ cityId: null }); map.closePopup(); map.flyTo([2, 22], 3, { duration: 0.8 }); });
         return w; } });
       new Reset().addTo(map);
-      map.createPane('labels'); map.getPane('labels').style.zIndex = 350; map.getPane('labels').style.pointerEvents = 'none';
       this.tiles = new (this.seaTiles())(tileUrl, { attribution: '&copy; OpenStreetMap contributors &copy; Esri', maxZoom: 15, tint: !street }).addTo(map);
-      this.labels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 15, pane: 'labels' });
       this.cluster = L.markerClusterGroup({ maxClusterRadius: 44, showCoverageOnHover: false, spiderfyOnMaxZoom: true, disableClusteringAtZoom: 14, iconCreateFunction: cl => this.clusterIcon(cl) }).addTo(map);
       this.layer = L.layerGroup().addTo(map);
       map.on('click focus', () => map.scrollWheelZoom.enable());
@@ -1134,7 +1132,7 @@ class Component extends DCLogic {
       this._lvl = 0;
       setTimeout(() => this.map && this.map.invalidateSize(), 250);
     }
-    if (this._tileUrl !== tileUrl) { this._tileUrl = tileUrl; this.tiles.options.tint = !street; this.tiles.setUrl(tileUrl); if (street) this.labels.remove(); else this.labels.addTo(this.map); }
+    if (this._tileUrl !== tileUrl) { this._tileUrl = tileUrl; this.tiles.options.tint = !street; this.tiles.setUrl(tileUrl); }
     const sig = this.typeId() + '|' + this.selId() + '|' + this.state.liveAt;
     if (sig !== this._sig) { this._sig = sig; this.drawMarkers(); }
     if (this._fit) {
